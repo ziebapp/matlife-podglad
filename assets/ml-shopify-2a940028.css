@@ -1,0 +1,1702 @@
+/* MatLife w Shopify: poprawki wynikające z budowy motywu (nie zmieniają wyglądu prototypu) */
+
+/* sekcje Shopify są opakowane w dodatkowy <div>; nie może on wpływać na układ */
+.ml .shopify-section{display:contents}
+
+/* link „Przejdź do treści” widoczny dopiero po wejściu klawiaturą */
+.ml a.vh:focus{position:fixed;z-index:100;left:16px;top:16px;width:auto;height:auto;clip-path:none;padding:10px 14px;background:#131314;color:#fff}
+
+/* kolory produktu jako linki do osobnych produktów (ten sam wygląd co przyciski w prototypie) */
+.pdp__colors a{display:block;position:relative;aspect-ratio:1/1.12;border-radius:var(--r);overflow:hidden;background:var(--photo);transition:background .25s}
+.pdp__colors a::after{content:"";position:absolute;left:8px;top:8px;width:7px;height:7px;background:var(--ink);opacity:0;transform:scale(.4);transition:opacity .2s,transform .3s var(--out)}
+.pdp__colors a[aria-pressed="true"]{background:var(--dust)}
+.pdp__colors a[aria-pressed="true"]::after{opacity:1;transform:none}
+.pdp__colors a:hover{background:var(--dust)}
+
+/* rozmiar niedostępny na karcie produktu */
+.card__sizes span.off{opacity:.35;text-decoration:line-through}
+
+/* opis produktu z edytora Shopify */
+.acc .rte>*+*{margin-top:.8em}
+.acc .rte ul{list-style:disc;padding-left:1.2em}
+.acc .rte a{text-decoration:underline}
+
+/* komunikat koszyka */
+.cart__msg{padding:10px 20px;font-size:13px}
+
+/* formularze: błędy z Shopify i potwierdzenie zapisu w popupie */
+.form__err{grid-column:1/-1;border-radius:var(--r);border:1px solid currentColor;padding:14px 18px;font-size:15px}
+.form__err ul{list-style:none}
+.pop__ok{font-size:15px;margin-bottom:10px}
+.pop form#ml-pop-state{display:contents}
+
+/* treść zwykłych stron i polityk sklepu */
+.ml-rte,.shopify-policy__container{font-size:17px;line-height:1.55}
+.ml-rte>*+*,.shopify-policy__body .rte>*+*{margin-top:1em}
+.ml-rte h2,.ml-rte h3,.shopify-policy__body h2,.shopify-policy__body h3{font-weight:500;letter-spacing:-.02em;line-height:1.1;margin-top:1.6em}
+.ml-rte h2,.shopify-policy__body h2{font-size:28px}
+.ml-rte h3,.shopify-policy__body h3{font-size:21px}
+.ml-rte ul,.shopify-policy__body ul{list-style:disc;padding-left:1.2em}
+.ml-rte ol,.shopify-policy__body ol{padding-left:1.4em}
+.ml-rte a,.shopify-policy__body a{text-decoration:underline}
+.shopify-policy__container{max-width:820px;margin:0;padding:clamp(160px,14vw,220px) var(--m) clamp(72px,7.5vw,144px)}
+.shopify-policy__title h1{font-weight:500;font-size:clamp(36px,4.4vw,84px);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;text-align:left;margin-bottom:32px}
+
+/* wyszukiwarka i strona koszyka */
+.ml-search{display:flex;gap:8px;max-width:820px}
+.ml-search input[type=search]{flex:1;height:48px;padding:0 16px;border:1px solid var(--grey);border-radius:var(--r);font:inherit;background:var(--white);color:var(--ink)}
+.ml-cartp__q{width:72px;height:36px;margin-top:8px;padding:0 8px;border:1px solid var(--grey);border-radius:4px;font:inherit;background:var(--white)}
+.ml-cartp .cline{background:var(--white)}
+
+/* Kroje Blaze Type (licencja Przemka, pliki z folderu „website”).
+   Rules Serif Normal Regular Italic: szeryf w słowie RESPECT (zastępuje próbny TT Ricordi z prototypu).
+   Quadro Moderate Bold Slanted: rodzina "ML Quadro" zostaje w motywie, ale nie jest już nigdzie używana (zastąpił ją Review Wide). */
+@font-face{font-family:"ML Serif";font-weight:400;font-style:normal;font-display:swap;src:url("ml-rules-serif-italic-99f1527c.woff2") format("woff2")}
+@font-face{font-family:"ML Serif";font-weight:400;font-style:italic;font-display:swap;src:url("ml-rules-serif-italic-99f1527c.woff2") format("woff2")}
+@font-face{font-family:"ML Quadro";font-weight:700;font-style:italic;font-display:swap;src:url("ml-quadro-bold-slanted-9e61e8a2.woff2") format("woff2")}
+@font-face{font-family:"ML Quadro";font-weight:700;font-style:normal;font-display:swap;src:url("ml-quadro-bold-slanted-9e61e8a2.woff2") format("woff2")}
+
+
+/* cena w kaflu promowanym */
+.ptile__price{font-size:15px}
+.ptile__price s{opacity:.6}
+/* etykieta u góry kafla czytelna także na jasnym zdjęciu produktu */
+.ptile::after{background:linear-gradient(0deg,rgba(10,10,11,.7),rgba(10,10,11,0) 55%),linear-gradient(180deg,rgba(10,10,11,.45),rgba(10,10,11,0) 30%)}
+
+
+/* Review Wide Heavy Italic (Commercial Type) z pliku w motywie — decyzja Przemka z 5.12.2026.
+   Licencja na dysku jest desktopowa: przed publikacją sklepu potrzebna licencja web. Nadpisuje wcześniejsze local() z ml-site.css. */
+@font-face{font-family:"ML Wide";font-weight:900;font-style:italic;font-display:swap;src:url("ml-review-wide-heavy-italic-7ce10dca.otf") format("opentype")}
+
+/* Taśma: napisy wyśrodkowane w pionie wg kształtu liter (od góry wersalików do linii bazowej), nie wg interlinii.
+   Wszystkie pozycje stoją na jednej linii bazowej; przesunięcie .044em zmierzone dla Mona Sans 600. */
+.belt{padding:8px 0}
+.belt__track{align-items:baseline}
+.belt__track span,.belt__s{line-height:1}
+.belt__track span{position:relative;top:.044em}
+
+/* Kafle MAT/LIFE: powiększony napis z rozjazdem jak logotyp w stopce (górna połowa stoi, dolna odsunięta; obie reagują na kursor przez --gl) */
+.cat__big .cbg{display:block;transition:transform .4s var(--out)}
+.cat__big .cbg--a{-webkit-clip-path:inset(0 -40% 47% -40%);clip-path:inset(0 -40% 47% -40%);transform:translate3d(calc(var(--gl,0) * -.9%),0,0)}
+.cat__big .cbg--b{position:absolute;left:0;top:0;-webkit-clip-path:inset(calc(53% - .5px) -40% 0 -40%);clip-path:inset(calc(53% - .5px) -40% 0 -40%);transform:translate3d(calc(1.7% + var(--gl,0) * 2.6%),0,0)}
+
+/* ===== System fontów z Figmy (MatLife-Strategy, 587:3241) — Przemek, 5.12.2026 =====
+   Nagłówki: Mona Sans SemiExpanded Medium (decyzja Przemka z 5.12.2026 — zamiast Archivo).
+   Display: Review Wide Heavy Italic (THE GRIND, MAT/LIFE, wielki napis na banerze).
+   Body: Mona Sans Medium, szerokość 100. Caption: Review Condensed Medium, wersaliki, światło 8%.
+   Znaczniki sekcji (.lbl) zostają w Mona Sans. */
+/* Review Condensed Medium (Commercial Type) z pliku w motywie; licencja na dysku jest desktopowa — przed publikacją potrzebna licencja web */
+@font-face{font-family:"ML Cond";font-weight:500;font-style:normal;font-display:swap;src:url("ml-review-condensed-medium-38e978a5.otf") format("opentype")}
+
+/* body: Mona Sans z pliku motywu (bez lokalnych krojów z komputera), szerokość 100, Medium */
+:root{--sans:"Mona Sans",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--cap:"ML Cond","Mona Sans",system-ui,sans-serif}
+body.ml{font-stretch:100%;font-weight:500}
+/* znaczniki sekcji [numer][nazwa] bez zmian: Mona Sans w dotychczasowej szerokości */
+.lbl{font-family:var(--sans);font-stretch:112.5%}
+
+/* nagłówki */
+.ml :is(h1,h2,h3),.title,.thesis,.xl,.cat__word,.idea__t--grind .cut,.ptile__txt b,.pdp__title,.menu__links a,.quote,.ppl__q blockquote,.foot__say p,.cart__empty p,.shopify-policy__title h1{font-family:var(--sans);font-stretch:112.5%;font-weight:500;font-style:normal;font-synthesis:none}
+
+/* caption */
+.mi,.chip,.card__badge,.pdp__new,.menu__side h4,.foot__col h4,.menu__lock,.tag__row a,.fld>label,.fld>legend,.stable thead th,.shopcats button small,.shopcats::before,.drawer__top h2,.card__sizes span,.pdp__sizes button,.fsz button,.qadd__sizes button{font-family:var(--cap);font-stretch:normal;font-weight:500;font-style:normal;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-synthesis:none}
+.card__sizes span,.fsz button,.qadd__sizes button{font-size:11px}
+
+/* display: wielki napis na banerze w Review Wide Heavy Italic */
+.ml .hero__word,.ml .hb__word,.ml .phero__word{font-family:"ML Wide",var(--sans);font-weight:900;font-style:italic;font-stretch:normal;letter-spacing:-.06em;font-synthesis:none}
+/* Review Wide jest szerszy od dotychczasowego kroju: napis pomniejszony tak, żeby mieścił się w tej samej szerokości */
+.ml .hero__word .slice,.ml .hb__word .slice,.ml .phero__word .slice{font-size:.92em}
+
+/* Apla z produktem w hero: większa, w układzie pionowym (zdjęcie u góry, pod nim nazwa i cena) — Przemek, 5.12.2026 */
+@media (min-width:901px){
+  .hpanel{height:auto;min-height:0;grid-template-rows:auto auto auto;padding:14px;gap:12px}
+  .hpanel__view{aspect-ratio:auto;height:min(calc(var(--pw) * 1.12),50dvh)}
+  .hpanel__it{grid-template-columns:none;grid-template-rows:minmax(0,1fr) auto;gap:12px}
+  .hpanel__meta{grid-template-columns:1fr auto;align-content:start;gap:2px 10px;font-size:16px}
+  .hpanel__meta span:nth-child(2){margin-bottom:0}
+}
+
+/* Kafle MAT/LIFE: szeryfowe „Mat”/„Life” ma tę samą wysokość wersalików, tę samą linię bazową i tę samą krawędź liter co gruby bezszeryf
+   (Mat do prawej, Life do lewej) — liczone od kształtu liter, nie od interlinii (wartości zmierzone dla Rules Serif i Review Wide). */
+.cat__big .cb--s{font-size:1.005em;bottom:-.169em;right:-.127em}
+.cat__tile--life .cat__big .cb--s{right:auto;left:-.011em}
+/* napis nie jest przycinany na linii bazowej ani u góry: łuki liter (a, t, e, f) są widoczne w całości; boki dalej przycina kafel */
+.cat__big,.cat__tile--life .cat__big{overflow:visible;-webkit-clip-path:inset(-25% 0 -10% 0);clip-path:inset(-25% 0 -10% 0)}
+/* krawędź liter (nie pola tekstu) stoi na krawędzi kafla: Mat do prawej, Life do lewej — żaden łuk nie jest ucięty z boku */
+.cat__big .cb--s{right:.009em}
+.cat__big .cb--q{right:.13em}
+.cat__tile--life .cat__big .cb--s{right:auto;left:-.004em}
+.cat__tile--life .cat__big .cb--q{right:auto;left:.007em}
+
+/* Promowany produkt: klatki obrotu modela przełączają się na sztywno, bez przenikania */
+.zoom__c[data-rot] img{transition:none}
+.spec dd s{opacity:.55;margin-right:6px}
+
+/* Kategorie, wariant 2: napisy Mat/Life leżą w tle, pod modelem (zdjęcie nad napisem) */
+.cat--under .cat__big,.cat--under .cat__tile--life .cat__big{z-index:0;mix-blend-mode:normal;color:inherit}
+.cat--under .cat__media{z-index:1;pointer-events:none}
+.cat--under .cat__media>.cat__ph{background:none!important}
+.cat--under .cat__top,.cat--under .cat__links{z-index:2}
+@media (hover:hover){.cat--under .cat__tile:hover,.cat--under .cat__tile:focus-within{color:#EDEDED}}
+.cat--under .cat__links{color:inherit}
+.cat--under .cat__links a,.cat--under .cat__links a>span{mix-blend-mode:normal;color:inherit}
+.cat--under .cat__top{mix-blend-mode:normal;color:inherit}
+
+/* Nagłówki sekcji: mniejsze, cieńsze i węższe (uwaga Przemka z 5.12.2026: „za duzym fontem i zbyt gruby, moze byc troche wezszy”).
+   Było: grubość 720, szerokość 110, do 48 px. Jest: grubość 600, szerokość 100, do 40 px. */
+.title{font-size:clamp(24px,2.1vw,40px)}
+
+/* Hasło RESPECT / THE GRIND: litery wyśrodkowane w belce wg wysokości wersalików (jak w Figmie, gdzie tekst jest przycięty do wersalików),
+   a nie wg interlinii kroju — nic nie wystaje ponad belkę. Wartości zmierzone dla Rules Serif i Review Wide. */
+.kv__lock .kv__bar--serif .slice{position:relative;top:.178em}
+.kv__lock .kv__bar--wide .slice{position:relative;top:-.025em}
+
+/* Promowany produkt: prawa kolumna to pionowy, zapętlony slider zdjęć produktu (flatlay / detal), bez podpisów */
+.zoom__r[data-vslide]{display:block;position:relative;overflow:hidden;border-radius:var(--r);min-height:0}
+.zoom__r .zr__track{position:absolute;left:0;right:0;top:0;display:none;flex-direction:column;gap:var(--g);will-change:transform}
+.zoom__r .zr__track.on{display:flex}
+.zoom__r .zr__track figure{flex:none;aspect-ratio:auto;min-height:0;background:var(--photo)}
+.zoom__r .zr__track figure img{position:static;display:block;width:100%;height:auto;max-width:100%}
+@media (max-width:900px){.zoom__r[data-vslide]{height:min(120vw,560px)}}
+
+/* Liczby w „O marce”: podpis nad cyframi, cyfry większe i szeryfem (Rules Serif) — Przemek, 5.12.2026 */
+.num{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.num b{font-family:"ML Serif",serif;font-style:italic;font-weight:400;font-stretch:100%;font-synthesis:none;font-size:clamp(64px,5.6vw,108px);line-height:.9;letter-spacing:-.03em}
+.num span{margin:0 0 20px}
+
+/* Dla klubów: dłuższy opis (doświadczenie) mieści się w trzech wierszach */
+.clubs__l p{max-width:40ch}
+
+/* ===== Wysokość sekcji (Przemek, 5.12.2026): treść do czytania i klikania mieści się w 820 px;
+   sekcja może być wyższa, jeśli ma zdjęcie albo grafikę, której nie trzeba czytać.
+   Wcześniejsza próba z niskimi sekcjami dawała wrażenie pasków jeden pod drugim. ===== */
+@media (min-width:901px){
+  .sec:not(.kv){min-height:820px;padding-top:clamp(64px,5vw,96px);padding-bottom:clamp(64px,5vw,96px)}
+  .sec.cat{padding-top:clamp(40px,3.4vw,64px)}
+  .sec.gal{padding-bottom:clamp(72px,6.5vw,128px)}
+  /* kategorie: kafle najwyżej 820 px, krótszy dojazd przy przewijaniu */
+  .cat__pin{height:calc(min(80vh,820px) + 45vh)}
+  .cat__row{height:min(80vh,820px)}
+  /* o marce: nagłówek, kafle, liczby i przycisk razem w 820 px */
+  .about__top{margin-bottom:clamp(32px,3vw,56px)}
+  .idea__t{min-height:clamp(320px,25vw,480px)}
+  .about__nums{margin-top:clamp(32px,2.8vw,52px)}
+  /* promowany produkt: nagłówek + zdjęcie modela + przycisk pod próbkami kolorów razem w 820 px */
+  .zoom__c{max-height:min(78vh,720px)}
+}
+
+/* Kolorystyka sekcji wg układu Przemka z Figmy (5.12.2026): Sklep, Manifest i O marce na tym samym szarym tle;
+   kafle MAT i LIFE w ciemniejszej szarości, GRIND czarny; „Co dostajesz” zostaje beżowe */
+#sklep,#marka{background:var(--grey)}
+#marka .idea__t--mat,#marka .idea__t--life{background:linear-gradient(180deg,#C1C1C1,#B5B5B5)}
+/* promowany produkt na tym samym beżowym tle co poprzednia sekcja „Co dostajesz” */
+#edge{background:var(--beige)}
+
+/* ===== „Co dostajesz” wg układu Przemka (5.12.2026): czysta siatka bez kropek, kafle ze zdjęciami.
+   Po najechaniu na kafel zdjęcie wjeżdża od lewej do prawej, apla z numerem i podpis zmieniają kolor. ===== */
+.wt{--lg:clamp(20px,1.9vw,36px);--row:clamp(220px,20.6vw,396px);position:relative;display:grid;grid-template-columns:minmax(0,.8fr) repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,var(--row));margin-top:calc(var(--lg) * -1 - 1px)}
+.wt__h{grid-column:1;grid-row:1/3;padding:var(--lg) 20px 0 0}
+.wt__h p{margin-top:20px;color:var(--mute);max-width:26ch;font-size:clamp(15px,1.05vw,20px);line-height:1.4}
+.wt__more{display:inline-flex;gap:8px;align-items:center;margin-top:24px}
+.wt__cell{border-left:1px solid var(--ln);border-top:1px solid var(--ln)}
+.wt__t{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;overflow:hidden;color:var(--ink)}
+.wt__t--hi{grid-row:1}.wt__t--lo{grid-row:2}
+.wt__ph{position:absolute;inset:0;-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--out),-webkit-clip-path .9s var(--out)}
+.wt__ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);transition:transform 1.4s var(--out)}
+.wt__t b{position:relative;display:grid;place-items:center;min-width:clamp(56px,4.9vw,94px);height:clamp(52px,4.5vw,86px);padding:0 14px;background:var(--grey);color:var(--ink);font-family:"ML Serif",serif;font-style:italic;font-weight:400;font-synthesis:none;font-size:clamp(26px,2.2vw,42px);letter-spacing:-.02em;line-height:1;transition:background .4s .1s,color .4s .1s}
+.wt__t p{position:relative;margin:0 0 6px 8px;font-size:clamp(12px,.95vw,18px);font-weight:500;line-height:1.2;text-transform:uppercase;letter-spacing:0}
+.wt__t p span{padding:1px 8px 0 0;background:linear-gradient(#0A0A0B,#0A0A0B) 0 0/0% 100% no-repeat;transition:background-size .5s var(--out) .12s,color .3s .16s,padding .3s .12s}
+/* odsłonięcie tylko po najechaniu na kafel (decyzja Przemka: bez animacji przy przewijaniu); na ekranach dotykowych kafle są od razu odsłonięte */
+@media (hover:hover){
+  .wt__t:hover .wt__ph,.wt__t:focus-within .wt__ph{-webkit-clip-path:inset(0);clip-path:inset(0)}
+  .wt__t:hover .wt__ph img{transform:none}
+  .wt__t:hover b{background:#EDEDED}
+  .wt__t:hover p span{background-size:100% 100%;color:#EDEDED;padding-left:8px}
+  .wt__t:hover p{margin-left:0}
+}
+@media (hover:none){
+  .wt__ph{-webkit-clip-path:inset(0);clip-path:inset(0)}
+  .wt__ph img{transform:none}
+  .wt__t b{background:#EDEDED}
+  .wt__t p span{background-size:100% 100%;color:#EDEDED;padding-left:8px}
+  .wt__t p{margin-left:0}
+}
+@media (max-width:900px){
+  .wt{grid-template-columns:1fr 1fr;grid-template-rows:auto;--row:auto;margin-top:0;gap:0}
+  .wt__h{grid-column:1/-1;grid-row:auto;padding:0 0 24px}
+  .wt__cell{display:none}
+  .wt__t{grid-column:auto!important;grid-row:auto;aspect-ratio:1/1;border-left:1px solid var(--ln);border-top:1px solid var(--ln)}
+}
+@media (prefers-reduced-motion:reduce){.wt__ph,.wt__ph img,.wt__t b,.wt__t p span{transition:none}}
+
+/* ===== Przycisk ze strzałką wg Figmy 595:3654 (Przemek, 5.12.2026) =====
+   Spoczynek: czarny przycisk, napis w Review Wide Heavy Italic, po prawej limonkowy kwadrat z cienką strzałką.
+   Najechanie: limonka zalewa przycisk od prawej do lewej, z punktu pod strzałką rośnie znak ●× (koło + X) na pełną wysokość, strzałka przechodzi do koła i robi się limonkowa. */
+.ml .btn{--bh:48px;position:relative;overflow:hidden;isolation:isolate;gap:0;height:var(--bh);padding:0 0 0 18px;border-radius:0;background:var(--ink);color:#fff;font-family:"ML Wide",var(--sans);font-style:italic;font-weight:900;font-stretch:normal;font-size:10px;letter-spacing:.05em;font-synthesis:none;transition:color .25s .14s,transform .25s var(--out)}
+.ml .hpanel .btn{--bh:40px;padding:0 0 0 14px;background:var(--ink);color:#fff}
+.ml .pbar .btn{--bh:56px}
+.ml .thx__nlf .btn{--bh:52px}
+.ml .dark .btn,.ml .btn--inv,.ml .set--hot .btn,.ml .hslide--b .btn,.ml .pbar .btn{background:#fff;color:var(--ink)}
+.ml .dark .hpanel .btn{background:var(--ink);color:#fff}
+.ml .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--lime);-webkit-clip-path:inset(0 0 0 calc(100% - var(--bh)));clip-path:inset(0 0 0 calc(100% - var(--bh)));transition:clip-path .55s var(--out),-webkit-clip-path .55s var(--out)}
+.ml .btn i{position:relative;flex:none;display:block;width:var(--bh);height:100%;margin-left:calc(var(--bh) * 1.65);border-radius:0;background:none!important;font-size:0;color:var(--ink);transform:none;transition:color .3s .12s}
+.ml .btn i::before,.ml .btn:hover i::before{content:"";position:absolute;inset:auto;right:0;top:0;left:auto;bottom:auto;width:200%;height:100%;z-index:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 46'%3E%3Cpath fill='%23131314' d='M0 0H6.4128L48 39.8544V46H41.5872L0 6.1456V0Z'/%3E%3Cpath fill='%23131314' d='M48 0V6.1456L6.4128 46H0V39.8544L41.5872 0H48Z'/%3E%3C/svg%3E") right center/50% 96% no-repeat,radial-gradient(circle closest-side,#131314 97%,rgba(19,19,20,0) 100%) left center/50% 100% no-repeat;transform-origin:75% 50%;transition:transform .55s var(--out)}
+.ml .btn i::before{transform:scale(.022)}
+.ml .btn i::after{content:"";position:absolute;left:50%;top:50%;width:34%;aspect-ratio:16.17/11.94;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16.17 11.94'%3E%3Cpath d='M0 5.43H14.49L10.5 0H11.73L16.17 5.97L11.73 11.94H10.5L14.49 6.51H0V5.43Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16.17 11.94'%3E%3Cpath d='M0 5.43H14.49L10.5 0H11.73L16.17 5.97L11.73 11.94H10.5L14.49 6.51H0V5.43Z'/%3E%3C/svg%3E") center/contain no-repeat;transform:translate(-50%,-50%);transition:transform .55s var(--out)}
+@media (hover:hover){
+  .ml .btn:hover,.ml .btn:has(i):hover{color:var(--ink)}
+  .ml .btn:hover::before{-webkit-clip-path:inset(0);clip-path:inset(0)}
+  .ml .btn:hover i{color:var(--lime);transform:none}
+  .ml .btn:hover i::before{transform:scale(1)}
+  .ml .btn:hover i::after{transform:translate(calc(-50% - var(--bh)),-50%) scale(1.25)}
+}
+@media (max-width:900px){.ml .pbar .btn{--bh:48px}}
+@media (prefers-reduced-motion:reduce){.ml .btn::before,.ml .btn i::before,.ml .btn i::after{transition:none}}
+
+/* numer na znaczniku sekcji w Review Wide, jak tagi [MAT]/[LIFE] */
+.lbl b{font-family:"ML Wide",var(--sans);font-style:italic;font-weight:900;font-stretch:normal;font-synthesis:none;letter-spacing:-.04em}
+
+/* ===== Promowany produkt — układ z mikrotypografią wg szkicu Przemka (5.12.2026):
+   jeden jasny panel (tytuł, próbki kolorów, dane drobnym drukiem, rozmiary jako kafelki, przycisk, model), obok pionowy slider zdjęć ===== */
+.pp__grid{display:grid;grid-template-columns:minmax(0,2.07fr) minmax(0,1fr);gap:var(--g);margin-top:calc(clamp(20px,1.9vw,36px) * -1 - 1px)}
+.pp__panel{position:relative;background:var(--photo);height:min(78vh,720px);min-height:540px;padding:clamp(24px,2.3vw,44px);overflow:hidden}
+.pp__sku{position:absolute;z-index:3;right:clamp(24px,2.3vw,44px);top:clamp(20px,1.9vw,36px);display:flex;gap:8px;align-items:center}
+.pp__info{position:relative;z-index:2;width:min(41%,470px);height:100%;display:flex;flex-direction:column;padding-top:clamp(36px,4.4vw,84px)}
+.pp__head{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.ml .pp__title{font-family:var(--sans);font-stretch:112.5%;font-weight:700;font-size:clamp(34px,2.9vw,56px);line-height:1;letter-spacing:-.045em;white-space:nowrap}
+.pp__title em{font-family:"ML Serif",serif;font-style:italic;font-weight:400;font-stretch:100%;font-synthesis:none;letter-spacing:-.03em;margin-left:-.06em}
+.pp .sw{gap:8px}
+.pp .sw button{width:38px;height:38px;border-radius:50%;background:none;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .2s}
+.pp .sw button i{width:28px;height:28px}
+.pp .sw button[aria-pressed="true"]{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pp__spec{margin-top:clamp(36px,4.2vw,80px);display:grid}
+.pp__spec>div{display:grid;grid-template-columns:clamp(110px,8.2vw,156px) minmax(0,1fr) auto;align-items:center;gap:0 12px;min-height:clamp(44px,2.9vw,56px);font-family:var(--cap);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2}
+.pp__spec dt{color:var(--ink)}
+.pp__spec dd s{opacity:.5;margin-right:6px}
+.pp__sizes{grid-column:2/4;display:flex;flex-wrap:wrap;gap:4px}
+.pp__sizes span{min-width:clamp(40px,2.8vw,54px);height:clamp(32px,2.1vw,40px);padding:0 8px;display:grid;place-items:center;background:rgba(19,19,20,.06);transition:background .2s,color .2s;cursor:default}
+.pp__sizes span:hover{background:#fff}
+.pp__sizes span.off{opacity:.38;text-decoration:line-through}
+.pp .btn{align-self:flex-start;margin-top:clamp(32px,3.6vw,68px)}
+.pp .zoom__c{position:absolute;z-index:1;left:36%;right:0;top:0;bottom:0;width:64%;height:100%;max-height:none;aspect-ratio:auto;justify-self:stretch;grid-column:auto;border-radius:0;background:none}
+.pp .zoom__c img{padding:5% 4% 3%}
+.pp .zoom__r[data-vslide]{grid-column:auto;height:auto;border-radius:var(--r)}
+.pp .zr__track figure{border-radius:var(--r);overflow:hidden}
+@media (max-width:900px){
+  .pp__grid{grid-template-columns:1fr;margin-top:0}
+  .pp__panel{height:auto;min-height:0;display:flex;flex-direction:column}
+  .pp__info{width:100%;height:auto;padding-top:44px}
+  .pp .zoom__c{position:relative;left:auto;height:auto;aspect-ratio:4/5;margin-top:24px}
+  .pp .zoom__r[data-vslide]{height:min(120vw,560px)}
+}
+
+/* „Brak obietnic”: numer i podpis przyklejone do linii siatki (bez odstępów); numer bez tła, po najechaniu czarne tło i biały napis — tak jak podpis */
+.wt__t b{background:none;color:var(--ink)}
+.wt__t p{margin:0}
+.wt__t p span{padding:1px 8px 0 8px}
+@media (hover:hover){.wt__t:hover b{background:#0A0A0B;color:#EDEDED}}
+@media (hover:none){.wt__t b{background:#0A0A0B;color:#EDEDED}}
+
+/* Przycisk — poprawki ruchu (Przemek, 5.12.2026): strzałka jest widoczna przez cały czas i to ta sama strzałka skaluje się i jedzie w lewo;
+   koło wyrasta spod strzałki i przesuwa się w lewo, ciągnąc za sobą X; wszystko jednym tempem i docięte do pola przycisku.
+   Strzałka jest limonkowa z mieszaniem „difference”: na limonce wychodzi czarna, na czarnym kole limonkowa — bez przeskoku koloru. */
+.ml .btn{--bt:.7s cubic-bezier(.22,.8,.2,1);-webkit-clip-path:inset(0);clip-path:inset(0);transition:color .3s .18s,transform .25s var(--out)}
+.ml .btn::before{transition:clip-path var(--bt),-webkit-clip-path var(--bt)}
+.ml .btn i,.ml .btn:hover i{color:var(--lime);transition:none}
+.ml .btn i::before,.ml .btn:hover i::before{transition:transform var(--bt)}
+.ml .btn i::after{background:var(--lime);mix-blend-mode:difference;transition:transform var(--bt)}
+
+/* napis przycisku zmienia kolor dokładnie na krawędzi limonki: limonkowa warstwa niesie czarną kopię napisu (data-l ustawia skrypt) */
+.ml .btn[data-l]::before{content:attr(data-l);z-index:0;display:flex;align-items:center;padding-left:inherit;color:var(--ink);white-space:nowrap}
+@media (hover:hover){
+  .ml .btn[data-l]:hover,.ml .btn[data-l]:has(i):hover{color:#fff}
+  .ml .dark .btn[data-l]:hover,.ml .btn--inv[data-l]:hover,.ml .set--hot .btn[data-l]:hover,.ml .hslide--b .btn[data-l]:hover,.ml .pbar .btn[data-l]:hover{color:var(--ink)}
+  .ml .dark .hpanel .btn[data-l]:hover{color:#fff}
+}
+
+/* strona produktu: zdjęcia w galerii bez etykiet z numerem i opisem (Przemek, 5.12.2026); opis zostaje w atrybucie alt zdjęcia */
+.pdp__gal figcaption{display:none}
+
+/* ===== Strona produktu: „przełamany” układ zdjęć wg schematu Przemka (5.12.2026), siatka 4 kolumn; po 14 zdjęciach układ zaczyna się od początku.
+   1 pełne · 2 połówka z lewej + 3,4 ćwiartki z prawej · 5 pełne · 6,7 dwie połówki · 8,9 ćwiartki z prawej + 10 połówka z lewej rząd niżej · 11 pełne · 12,13 ćwiartki z lewej + 14 połówka z prawej ===== */
+@media (min-width:901px){
+  .ml .pdp__gal{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row;align-items:start}
+  .ml .pdp__gal figure,.ml .pdp__gal .g-hero,.ml .pdp__gal .g-model,.ml .pdp__gal .g-close,.ml .pdp__gal .g-flat{grid-column:auto;grid-row:auto;height:auto;min-height:0;aspect-ratio:8/9}
+  .ml .pdp__gal figure img{padding:0}
+  .ml .pdp__gal .g-hero img,.ml .pdp__gal .g-model img{padding:6% 0 4%}
+  .ml .pdp__gal figure:nth-child(14n+1),.ml .pdp__gal figure:nth-child(14n+5),.ml .pdp__gal figure:nth-child(14n+11){grid-column:1/-1}
+  .ml .pdp__gal figure:nth-child(14n+2){grid-column:1/3;grid-row:span 2}
+  .ml .pdp__gal figure:nth-child(14n+3){grid-column:3}
+  .ml .pdp__gal figure:nth-child(14n+4){grid-column:4}
+  .ml .pdp__gal figure:nth-child(14n+6){grid-column:1/3}
+  .ml .pdp__gal figure:nth-child(14n+7){grid-column:3/5}
+  .ml .pdp__gal figure:nth-child(14n+8){grid-column:3}
+  .ml .pdp__gal figure:nth-child(14n+9){grid-column:4}
+  .ml .pdp__gal figure:nth-child(14n+10){grid-column:1/3}
+  .ml .pdp__gal figure:nth-child(14n+12){grid-column:1}
+  .ml .pdp__gal figure:nth-child(14n+13){grid-column:2}
+  .ml .pdp__gal figure:nth-child(14n){grid-column:3/5;grid-row:span 2}
+}
+
+/* „Brak obietnic”: kolor numeru i podpisu zmienia się maską — czarna apla wjeżdża od lewej i niesie jasną kopię napisu,
+   więc napis jest w nowym kolorze dokładnie tam, gdzie apla już jest (bez przenikania przez przezroczystość) */
+.wt__t b,.wt__t p span{position:relative;background:none!important;color:var(--ink)!important;transition:none}
+.wt__t p span{display:inline-block;padding:1px 8px 0 8px!important;white-space:nowrap}
+.wt__t b::after,.wt__t p span::after{content:attr(data-t);position:absolute;inset:0;background:#0A0A0B;color:#EDEDED;-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0);transition:clip-path .55s var(--out),-webkit-clip-path .55s var(--out)}
+.wt__t b::after{display:grid;place-items:center}
+.wt__t p span::after{padding:inherit}
+.wt__t p span:nth-of-type(2)::after{transition-delay:.06s}
+@media (hover:hover){.wt__t:hover b::after,.wt__t:hover p span::after,.wt__t:focus-within b::after,.wt__t:focus-within p span::after{-webkit-clip-path:inset(0);clip-path:inset(0)}}
+@media (hover:none){.wt__t b::after,.wt__t p span::after{-webkit-clip-path:inset(0);clip-path:inset(0)}}
+
+/* ===== Strona produktu: opis i informacje o dostawie jako osobna sekcja niżej (zamiast zwiniętych pod przyciskiem) ===== */
+.pdp__more{margin-top:18px}
+.pdp__more a{border-bottom:1px solid currentColor;padding-bottom:2px}
+.pdp__guide{cursor:pointer}
+.pinfo__l{grid-column:1/5}
+.pinfo__l p{margin-top:14px}
+.pinfo__r{grid-column:5/13}
+.pinfo__txt{columns:2;column-gap:var(--g);font-size:16px;line-height:1.5;color:#3E3F42}
+.pinfo__txt>*{break-inside:avoid;margin:0 0 1em}
+.pinfo__usp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(32px,3.4vw,64px);border-top:1px solid var(--ln)}
+.pinfo__usp li{display:grid;gap:6px;padding:16px 16px 18px 0;border-left:1px solid var(--ln);padding-left:14px}
+.pinfo__usp li:first-child{border-left:0;padding-left:0}
+.pinfo__usp b{font-weight:500;font-size:clamp(18px,1.3vw,24px);letter-spacing:-.02em}
+.pinfo__usp li>span:last-child{color:var(--mute);font-size:15px}
+.pinfo__blk{margin-top:clamp(28px,3vw,56px);max-width:60ch}
+.pinfo__blk h3{margin-bottom:10px}
+/* ===== Tabela rozmiarów: przerysowany rysunek i tabela w stylu strony ===== */
+.psize__l{grid-column:1/5}
+.psize__l>p{margin-top:16px;color:var(--mute);max-width:34ch}
+.psize__ill{display:grid;grid-template-columns:1.35fr 1fr;gap:var(--g);align-items:end;margin-top:clamp(28px,3vw,56px);max-width:420px;color:var(--ink)}
+.psize__ill svg{width:100%;height:auto;overflow:visible}
+.psize__ill text{font-family:var(--cap);font-size:13px;font-weight:500;letter-spacing:.08em}
+.psize__r{grid-column:5/13;min-width:0}
+.psize__scroll{overflow-x:auto}
+.psize__t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.psize__t th,.psize__t td{padding:0 10px;height:clamp(46px,3.3vw,60px);text-align:center;border-top:1px solid var(--ln);white-space:nowrap}
+.psize__t thead th{border-top:0;font-family:var(--cap);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.psize__t th:first-child{text-align:left;padding-left:0}
+.psize__t tbody th[scope="row"]{display:flex;align-items:center;gap:12px;font-weight:400;border-top:1px solid var(--ln)}
+.psize__t tbody th b{display:grid;place-items:center;width:28px;height:28px;background:var(--ink);color:#fff;font-family:"ML Wide",var(--sans);font-style:italic;font-weight:900;font-size:11px}
+.psize__t tbody th span{color:var(--mute);font-size:14px}
+.psize__t td{font-size:clamp(15px,1.15vw,20px);font-weight:500;transition:background .2s}
+.psize__t tbody tr:not(.psize__g):hover td{background:#fff}
+.psize__g th{height:44px;text-align:left;border-top:1px solid var(--ink)!important;vertical-align:bottom;padding-bottom:8px}
+.psize__t tbody tr:last-child td,.psize__t tbody tr:last-child th{border-bottom:1px solid var(--ln)}
+.psize__note{margin-top:16px}
+@media (max-width:900px){
+  .pinfo__l,.pinfo__r,.psize__l,.psize__r{grid-column:1/-1}
+  .pinfo__txt{columns:1}
+  .pinfo__usp{grid-template-columns:1fr}
+  .pinfo__usp li{border-left:0;padding-left:0;border-top:1px solid var(--ln)}
+  .pinfo__usp li:first-child{border-top:0}
+}
+
+/* Przycisk — ruch w dwóch krokach (Przemek, 5.12.2026):
+   1) koło wyrasta pod strzałką, w miejscu, do 3/4 wysokości przycisku;
+   2) dopiero wtedy z prawej wlatuje X i przepycha koło ze strzałką w lewo, a limonka zalewa przycisk.
+   Przy zjechaniu kursora kroki idą w odwrotnej kolejności. */
+.ml .btn{--b1:.3s;--b2:.5s;--be:cubic-bezier(.3,.7,.2,1)}
+.ml .btn::before{transition:clip-path var(--b2) var(--be),-webkit-clip-path var(--b2) var(--be)}
+.ml .btn::after{content:"";position:absolute;right:0;top:0;width:var(--bh);height:100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 46'%3E%3Cpath fill='%23131314' d='M0 0H6.4128L48 39.8544V46H41.5872L0 6.1456V0Z'/%3E%3Cpath fill='%23131314' d='M48 0V6.1456L6.4128 46H0V39.8544L41.5872 0H48Z'/%3E%3C/svg%3E") center/100% 96% no-repeat;transform:translateX(102%);transition:transform var(--b2) var(--be)}
+.ml .btn i::before,.ml .btn:hover i::before{inset:0;width:auto;height:auto;border-radius:50%;background:#131314;transform-origin:50% 50%;scale:0;transform:none;transition:transform var(--b2) var(--be),scale var(--b1) var(--be) var(--b2)}
+.ml .btn i::after{transition:transform var(--b2) var(--be)}
+@media (hover:hover){
+  .ml .btn:hover::before{transition-delay:var(--b1)}
+  .ml .btn:hover::after{transform:none;transition-delay:var(--b1)}
+  .ml .btn:hover i::before{scale:.75;transform:translateX(calc(var(--bh) * -1.3333)) scale(1.3333);transition:scale var(--b1) var(--be),transform var(--b2) var(--be) var(--b1)}
+  .ml .btn:hover i::after{transition-delay:var(--b1)}
+}
+@media (prefers-reduced-motion:reduce){.ml .btn::after{transition:none}}
+
+/* przycisk „Dodaj do koszyka” ma tę samą wysokość co pole liczby sztuk obok (56 px); limonkowa warstwa wychodzi 1 px poza krawędź, żeby nad przyciskiem nie zostawała ciemna kreska */
+.ml .pdp__cta{--bh:56px;height:56px;padding:0 0 0 22px;justify-content:flex-start}
+.ml .pdp__cta i{margin-left:auto}
+.ml .pdp__add{align-items:stretch;border-top:0}
+.ml .pdp__add .qty{height:56px;margin-top:0;border-radius:0}
+.ml .btn::before{inset:-1px;-webkit-clip-path:inset(0 0 0 calc(100% - var(--bh) - 1px));clip-path:inset(0 0 0 calc(100% - var(--bh) - 1px));padding-left:calc(1px + 18px)}
+.ml .btn[data-l]::before{padding-left:calc(1px + 18px)}
+.ml .hpanel .btn[data-l]::before{padding-left:15px}
+.ml .pdp__cta[data-l]::before{padding-left:23px}
+
+/* ===== Tabela rozmiarów: układ 50/50 (rysunki | tabela), podświetlanie wymiaru na rysunku, kalkulator rozmiaru ===== */
+.psize__head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:end;margin-bottom:clamp(28px,3vw,56px)}
+.psize__head h2{grid-column:1/7}
+.psize__head p{grid-column:7/11;color:var(--mute)}
+.psize__half{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);align-items:center}
+.psize .psize__ill{grid-template-columns:1.3fr 1fr;gap:clamp(24px,3vw,56px);align-items:center;max-width:none;margin:0;padding:clamp(24px,3vw,56px);background:var(--photo);min-height:clamp(300px,26vw,460px)}
+.psize .psize__r{grid-column:auto}
+.psize__ill .ps-d text{stroke:none;fill:currentColor}
+.psize__ill .ps-d path{stroke-width:1}
+.psize__ill .ps-hl{stroke:var(--lime);stroke-width:9!important;opacity:0;transition:opacity .2s}
+.psize__ill .ps-g,.psize__ill .ps-d{transition:opacity .2s}
+.psize[data-hl] .ps-g{opacity:.35}
+.psize[data-hl] .ps-d{opacity:.2}
+.psize[data-hl="a"] .ps-a,.psize[data-hl="b"] .ps-b,.psize[data-hl="c"] .ps-c,.psize[data-hl="dd"] .ps-dd{opacity:1}
+.psize[data-hl="a"] .ps-a .ps-hl,.psize[data-hl="b"] .ps-b .ps-hl,.psize[data-hl="c"] .ps-c .ps-hl,.psize[data-hl="dd"] .ps-dd .ps-hl{opacity:1}
+.psize[data-hl="a"] .ps-a path:not(.ps-hl),.psize[data-hl="b"] .ps-b path:not(.ps-hl),.psize[data-hl="c"] .ps-c path:not(.ps-hl),.psize[data-hl="dd"] .ps-dd path:not(.ps-hl){stroke-width:1.8}
+.psize__t tr[data-dim]{cursor:default;outline:0}
+.psize__t tr[data-dim]:focus-visible td{background:#fff}
+.pcalc{margin-top:clamp(40px,5vw,96px);padding-top:clamp(28px,3vw,56px);border-top:1px solid var(--ln);align-items:start}
+.pcalc__l p{margin-top:14px;color:var(--mute);max-width:36ch}
+.pcalc__f{display:grid;grid-template-columns:1fr 1fr;gap:16px var(--g)}
+.pcalc__body{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.pcalc__body legend{grid-column:1/-1}
+.pcalc__body label{position:relative;display:grid;justify-items:center;gap:8px;padding:16px 8px 12px;background:rgba(19,19,20,.05);cursor:pointer;transition:background .2s,color .2s;font-family:var(--cap);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.pcalc__body input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.pcalc__body svg{height:64px;width:auto;fill:currentColor}
+.pcalc__body label:hover{background:#fff}
+.pcalc__body label:has(input:checked){background:var(--ink);color:#fff}
+.pcalc__body label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.pcalc__f .btn{grid-column:1/-1;justify-self:start}
+.pcalc__out{margin-top:clamp(24px,2.6vw,48px);display:grid;gap:6px;justify-items:start}
+.pcalc__out b{font-family:"ML Wide",var(--sans);font-style:italic;font-weight:900;font-size:clamp(56px,6vw,112px);line-height:.9;letter-spacing:-.05em}
+.pcalc__out p{margin:6px 0 4px;max-width:40ch;color:var(--mute);font-size:15px}
+.pdp__links{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+.pdp__links .pdp__guide{margin-left:0}
+@media (max-width:900px){
+  .psize__head{grid-template-columns:1fr}.psize__head h2,.psize__head p{grid-column:1/-1}
+  .psize__half{grid-template-columns:1fr}
+  .pcalc__f{grid-template-columns:1fr 1fr}
+}
+
+/* tabela rozmiarów: podświetla się cały wiersz (razem z nazwą wymiaru); klik w rozmiar u góry zaznacza kolumnę; komórka na przecięciu jest limonkowa */
+.psize__t tbody tr[data-dim]:hover th,.psize__t tbody tr[data-dim]:hover td,.psize__t tr[data-dim]:focus-visible th{background:#fff}
+.psize__t tbody th[scope="row"]{padding-left:10px;margin-left:-10px}
+.psize__t thead th[role="button"]{cursor:pointer;transition:background .2s,color .2s}
+.psize__t thead th[role="button"]:hover{background:#fff}
+.psize__t thead th.is-col{background:var(--ink);color:#fff}
+.psize__t td.is-col{background:#fff}
+.psize__t tbody tr[data-dim]:hover td.is-col{background:var(--lime)}
+.psize__ill svg{overflow:visible}
+.psize__ill .ps-d text{font-variant-numeric:tabular-nums;transition:font-size .2s}
+.psize.has-val .ps-d text{font-size:15px;letter-spacing:.04em}
+.psize[data-hl="a"] .ps-a text,.psize[data-hl="b"] .ps-b text,.psize[data-hl="c"] .ps-c text,.psize[data-hl="dd"] .ps-dd text{font-weight:700}
+.pcalc__out[hidden],.pcalc__out [hidden]{display:none!important}
+
+/* Kalkulator rozmiaru jako mały, symboliczny moduł (Przemek, 5.12.2026): jedna linia, sylwetki w małych kółkach, bez limonki i bez czerni */
+.pcalc{display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px clamp(24px,3vw,56px);margin-top:clamp(28px,3vw,48px);padding-top:20px}
+.pcalc__l{flex:1 1 240px;max-width:360px}
+.pcalc__l h3{color:#3E3F42}
+.pcalc__l p{margin-top:8px;font-size:13px;line-height:1.4;max-width:34ch}
+.pcalc__f{flex:0 1 auto;display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 16px}
+.pcalc__f .fld{width:104px;gap:6px}
+.pcalc__f .fld>label,.pcalc__f .fld>legend{color:var(--mute)}
+.pcalc__f .fld input[type=number]{height:40px;padding:0 12px;border-radius:999px;border:1px solid #BFC0C3;background:transparent;font-size:14px}
+.pcalc__body{width:auto!important;display:flex;gap:6px;grid-template-columns:none}
+.pcalc__body legend{float:left;width:100%;margin-bottom:6px}
+.pcalc__body label{width:40px;height:40px;padding:0;border-radius:50%;background:none;border:1px solid #BFC0C3;place-items:center;color:#9A9B9F;transition:border-color .2s,color .2s,background .2s}
+.pcalc__body label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pcalc__body svg{height:24px}
+.pcalc__body label:hover{background:none;border-color:#707174;color:#707174}
+.pcalc__body label:has(input:checked){background:#fff;border-color:#3E3F42;color:#3E3F42}
+.pcalc__go{height:40px;align-self:flex-end;color:#3E3F42}
+.pcalc__out{margin-top:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.pcalc__out .mi{color:var(--mute)}
+.pcalc__out b{font-family:var(--sans);font-style:normal;font-weight:600;font-stretch:112.5%;font-size:26px;line-height:1;letter-spacing:-.03em;color:#3E3F42}
+.pcalc__out p{flex:1 1 100%;margin:4px 0 2px;font-size:13px}
+.pcalc__f .pcalc__body{flex-direction:row;flex-wrap:nowrap;align-items:center}
+.pcalc__body legend{float:none;width:auto;padding:0;margin-bottom:6px}
+
+/* ===== Strona produktu, kolumna zakupu: mała tabelka materiałów i „Dobierz do zestawu” (3 produkty z ceną i plusem) ===== */
+.pmat{width:100%;margin-top:22px;border-collapse:collapse;font-family:var(--cap);font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.3}
+.pmat caption{text-align:left;color:var(--mute);padding-bottom:8px}
+.pmat th,.pmat td{padding:9px 0;border-top:1px solid var(--ln);text-align:left;vertical-align:top;font-weight:500}
+.pmat th{width:34%;color:var(--mute);padding-right:12px}
+.pmat tr:last-child th,.pmat tr:last-child td{border-bottom:1px solid var(--ln)}
+.pdp__more{margin-top:14px}
+.pset{margin-top:26px}
+.pset__h{color:var(--mute);margin-bottom:10px}
+.pset__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.pset__c{min-width:0;display:grid;gap:2px;align-content:start}
+.pset__ph{position:relative;aspect-ratio:4/5;background:var(--photo);overflow:hidden;margin-bottom:6px}
+.pset__ph a{position:absolute;inset:0;display:block}
+.pset__ph img{width:100%;height:100%;object-fit:contain;padding:8% 6% 6%}
+.pset__plus{position:absolute;right:6px;bottom:6px;width:30px;height:30px;display:grid;place-items:center;background:#fff;color:var(--ink);transition:background .2s,color .2s}
+.pset__plus svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5;transition:transform .35s var(--out)}
+.pset__plus:hover{background:var(--ink);color:#fff}
+.pset__c.open .pset__plus svg{transform:rotate(45deg)}
+.pset__sizes{position:absolute;left:6px;right:40px;bottom:6px;display:flex;flex-wrap:wrap-reverse;gap:2px;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s,transform .3s var(--out)}
+.pset__c.open .pset__sizes{opacity:1;transform:none;pointer-events:auto}
+.pset__sizes button{min-width:30px;height:30px;padding:0 6px;background:#fff;font-family:var(--cap);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,color .2s}
+.pset__sizes button:hover{background:var(--ink);color:#fff}
+.pset__sizes button.off{opacity:.45;text-decoration:line-through;pointer-events:none}
+.pset__n{font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pset__p{font-size:13px;color:var(--mute)}
+.pset__p s{opacity:.6}
+.pset button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+
+/* tytuł produktu: typ i kolor („BJJ GI / BIAŁE”) o połowę mniejsze, szeryfem; nazwa-cecha („FUNDAMENTAL”) bez cudzysłowu, 2 px mniejsza niż dotąd */
+.pdp__title{display:grid;gap:.16em}
+.pdp__kind{font-family:"ML Serif",serif;font-style:italic;font-weight:400;font-stretch:100%;font-synthesis:none;font-size:.5em;line-height:1;letter-spacing:-.01em}
+.pdp__name{font-size:calc(1em - 2px)}
+
+/* kolumna zakupu bywa wyższa niż ekran (tabelka materiałów + zestaw): przykleja się wtedy dolną krawędzią, więc da się ją przewinąć do końca */
+
+
+/* wybór rozmiaru: pod rozmiarami pytanie i dwa przyciski w stylu kafelków rozmiaru (kalkulator, tabela) */
+.pdp__help{margin-top:16px}
+.pdp__help p{color:var(--mute);margin-bottom:8px}
+.pdp__helpb{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.pdp__helpb a{height:48px;display:grid;place-items:center;border-radius:var(--r);background:var(--paper);font-family:var(--cap);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:background .2s,color .2s}
+.pdp__helpb a:hover{background:var(--dust)}
+
+/* materiały: 3 kolumny, nazwa nad wartością — żeby kolumna zakupu razem z zestawem mieściła się na jednym ekranie */
+.pmat{margin-top:16px}
+.pmat tbody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.pmat tr{display:grid;align-content:start;gap:3px;padding:9px 0 10px}
+.pmat th,.pmat td{display:block;width:auto;padding:0;border:0!important}
+.pmat td{font-size:11px;letter-spacing:.08em}
+/* ciaśniejsza kolumna zakupu */
+.pdp__title{margin-top:clamp(14px,1.5vw,26px)}
+.pdp__more{margin-top:10px}
+.pset{margin-top:16px}
+.pset__ph{aspect-ratio:1/1}
+.pdp__help{margin-top:12px}
+
+/* kolumna zakupu mieści się na jednym ekranie (ok. 880 px): niższe kafelki, link do opisu w linii nagłówka zestawu, zdjęcia zestawu poziome */
+.pmat caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pdp__more:has(+ .pset){display:none}
+.pset__h{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.pset__h a{color:var(--ink);border-bottom:1px solid currentColor;padding-bottom:1px}
+.pdp__sizes button,.pdp__helpb a{height:40px}
+.pset__ph{aspect-ratio:5/4;margin-bottom:4px}
+.pset__n{-webkit-line-clamp:1}
+.pset{margin-top:14px}
+
+/* Przycisk — dwa ruchy nachodzą na siebie (Przemek: podział był za widoczny): X rusza, gdy koło jest w połowie wzrostu; ruch drugi ma łagodny start, więc całość czyta się jako jeden płynny gest */
+.ml .btn{--b1:.36s;--b2:.6s;--bd:.14s;--be:cubic-bezier(.4,0,.15,1);--be1:cubic-bezier(.2,.7,.3,1)}
+.ml .btn i::before,.ml .btn:hover i::before{transition:transform var(--b2) var(--be),scale var(--b1) var(--be1) calc(var(--b2) - .26s)}
+@media (hover:hover){
+  .ml .btn:hover::before,.ml .btn:hover::after,.ml .btn:hover i::after{transition-delay:var(--bd)}
+  .ml .btn:hover i::before{transition:scale var(--b1) var(--be1),transform var(--b2) var(--be) var(--bd)}
+}
+
+/* pod „Dodaj do koszyka”: po lewej link do pełnego opisu, po prawej lista płatności (do decyzji, czy zamienić ją na przyciski) */
+.pdp__pay{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pdp__pay a{color:var(--ink);border-bottom:1px solid currentColor;padding-bottom:1px}
+
+/* ===== Wybór widoku strony (Przemek, 5.12.2026): apla u góry po prawej; wide = pełny ekran, narrow = sekcje do 1440 px. Pokazuje się tylko na ekranach szerszych niż 1440 px ===== */
+.vsw{display:none}
+@media (min-width:1441px){
+  /* przełącznik jak toggle: same strzałki, biały suwak przesuwa się pod aktywny tryb */
+  .vsw{position:fixed;z-index:45;top:0;right:var(--m);display:flex;padding:3px;background:var(--grey);border-radius:0 0 3px 3px}
+  .vsw::before{content:"";position:absolute;top:3px;left:3px;width:24px;height:16px;background:var(--white);border-radius:2px;transform:translateX(24px);transition:transform .34s cubic-bezier(.3,.7,.2,1)}
+  body.ml-narrow .vsw::before{transform:none}
+  .vsw button{position:relative;display:flex;align-items:center;justify-content:center;width:24px;height:16px;padding:0;color:#8a8b8e;transition:color .2s}
+  .vsw svg{width:14px;height:7px;fill:currentColor}
+  .vsw button:hover,.vsw button[aria-pressed="true"]{color:var(--ink)}
+  .hero__tr{top:36px}
+  /* tło sekcji biegnie przez cały ekran (opakowanie .ml-nw dostaje kolor sekcji ze skryptu w theme.liquid), do 1440 px ograniczone jest tylko okno z treścią */
+  body.ml-narrow .ml-nw{display:block;background:var(--nwbg,transparent)}
+  body.ml-narrow .ml-nw > :not(script):not(style):not(.ml-fx){max-width:1440px;margin-left:auto;margin-right:auto;overflow:clip}
+  /* paski animowane (.belt) idą przez cały ekran: sekcja z paskiem nie jest zwężana, zwężane są jej pozostałe części */
+  body.ml-narrow .ml-nw > :has(> .belt):not(script):not(style){max-width:none}
+  /* pionowe linie siatki tej sekcji zostają przy krawędziach okna treści */
+  body.ml-narrow .ml-nw > :has(> .belt)::before{left:50%;right:auto;width:1440px;margin-left:-720px}
+  body.ml-narrow .ml-nw > :has(> .belt) > :not(.belt){max-width:1440px;margin-left:auto;margin-right:auto;overflow:clip}
+  /* wielki napis na banerze liczony od 1440 px, nie od szerokości ekranu */
+  body.ml-narrow .hero__word{font-size:min(calc((1440px - var(--pw) - 3*var(--m)) / 2.84),calc((var(--safe) - 14px) / .72))}
+  body.ml-narrow .hslide--c .hero__word{font-size:min(calc((1440px - var(--pw) - 3*var(--m)) / 3.34),calc((var(--safe) - 14px) / .72))}
+  body.ml-narrow .hb__word{font-size:min(calc((1440px - var(--pw) - 3*var(--m)) / 3.95),calc((var(--safe) - 14px) / .72))}
+  body.ml-narrow .hero{--pw:330px}
+}
+@media (min-width:1441px){
+  /* widok narrow: hasło RESPECT / THE GRIND liczone od 1440 px, żeby belka nie wchodziła na zdjęcie */
+  body.ml-narrow .kv__lock{--u:84px}
+  /* nagłówek „Dla klubów” liczony od 1440 px, żeby nie wchodził pod zdjęcie */
+  body.ml-narrow .clubs__l h2{font-size:60px}
+}
+
+/* ===== O nas / Zespół (Przemek, 5.12.2026): dwie osoby na 50% szerokości, druga połowa to duże zdjęcie sklepu tej samej wysokości ===== */
+.ppl2--shop .mate{display:flex;flex-direction:column}
+.ppl2--shop .mate .ph{overflow:hidden}
+.ppl2--shop .mate .ph img{width:100%;height:100%;object-fit:cover;display:block}
+@media (min-width:900px){
+  .ppl2--shop .mate--shop{grid-column:span 2}
+  .ppl2--shop .mate--shop .ph{aspect-ratio:auto;flex:1 1 0;min-height:0}
+}
+@media (max-width:899px){
+  .ppl2--shop .mate--shop{grid-column:1/-1}
+  .ppl2--shop .mate--shop .ph{aspect-ratio:8/5}
+}
+
+/* ===== Baner: znacznik NOWOŚĆ nad tytułem (zamiast tagu w lewym górnym rogu); znika sam 7 dni po publikacji produktu ===== */
+.hero__new{margin:0 0 14px;line-height:1}
+.hero__new .chip{display:inline-flex}
+
+/* ===== Manifest: za T w RESPECT 2 px światła do końca apli (kursywa wystaje za swoją szerokość o ok. .067 u) ===== */
+.kv__lock .kv__bar--serif{padding-right:calc(var(--u) * .067 + 2px)}
+
+/* ===== Preloader (Przemek, 5.12.2026): czarne tło → wjeżdża szare z lewej → oczy proste (koło + X) rysują się i mrugają → logotyp i podpisy → oczy z podstawowego logo → proste logo jako maska skalowana na cały ekran. Markup i skrypt w layout/theme.liquid ===== */
+.pl{display:none}
+.pl-on .pl{display:block;position:fixed;inset:0;z-index:9999;background:#0A0A0B;color:#0A0A0B;--ew:clamp(84px,7.4vw,128px);--po:cubic-bezier(.2,.8,.2,1)}
+.pl__panel{position:absolute;inset:0;display:grid;place-items:center;background:#CBCBCB;clip-path:inset(0 100% 0 0);animation:pl-wipe .5s cubic-bezier(.7,0,.2,1) .05s forwards}
+.pl__in{display:grid;justify-items:center}
+.pl__eyes{position:relative;display:block;width:var(--ew);aspect-ratio:204/111}
+.pl__eyes svg{position:absolute;inset:0;width:100%;height:100%;fill:currentColor;overflow:visible}
+.pl__simple{transform-origin:50% 50%;animation:pl-blink .9s ease-in-out 1.2s,pl-off .2s linear 1.8s forwards,pl-on .2s linear 2.45s forwards}
+.pl__o{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pl-pop .55s var(--po) .4s forwards}
+.pl__x{clip-path:inset(0 100% 0 0);animation:pl-wipe .42s var(--po) .6s forwards}
+.pl__full{opacity:0;transform:scale(.82);animation:pl-full .32s var(--po) 1.8s forwards,pl-fullout .22s ease-in 2.45s forwards}
+.pl__txt{display:grid;justify-items:center;animation:pl-txtout .3s ease-in 2.38s forwards}
+.pl__logo{display:block;width:calc(var(--ew) * 2.5);margin-top:calc(var(--ew) * .24);overflow:hidden}
+.pl__logo svg{display:block;width:100%;fill:currentColor;transform:translateY(108%);animation:pl-up .6s var(--po) .78s forwards}
+.pl__serif,.pl__wide{display:block;opacity:0;transform:translateY(10px);white-space:nowrap}
+.pl__serif{margin-top:calc(var(--ew) * .2);font-family:"ML Serif",serif;font-style:italic;font-weight:400;font-synthesis:none;font-size:clamp(17px,1.45vw,25px);line-height:1;letter-spacing:.005em;animation:pl-fade .5s var(--po) 1.02s forwards}
+.pl__wide{margin-top:12px;font-family:"ML Wide",var(--sans);font-style:italic;font-weight:900;font-synthesis:none;font-size:11px;line-height:1;letter-spacing:.02em;text-transform:uppercase;animation:pl-fade .5s var(--po) 1.14s forwards}
+.pl__hole{display:none}
+.pl-on .pl.pl-hole{background:none;pointer-events:none}
+.pl-hole .pl__panel{display:none}
+.pl-hole .pl__hole{display:block;position:absolute;inset:0;width:100%;height:100%}
+@keyframes pl-wipe{to{clip-path:inset(0)}}
+@keyframes pl-pop{to{transform:scale(1)}}
+@keyframes pl-up{to{transform:none}}
+@keyframes pl-fade{to{opacity:1;transform:none}}
+@keyframes pl-blink{0%,38%,62%,100%{transform:scaleY(1)}19%,81%{transform:scaleY(.06)}}
+@keyframes pl-off{to{opacity:0}}
+@keyframes pl-on{from{opacity:0}to{opacity:1}}
+@keyframes pl-full{to{opacity:1;transform:none}}
+@keyframes pl-fullout{from{opacity:1;transform:none}to{opacity:0;transform:scale(.82)}}
+@keyframes pl-txtout{to{opacity:0;transform:translateY(-8px)}}
+
+/* ===== Przycisk: strzałka pogrubiona o 0,2 px na zewnątrz (obrys 0,4 px na kształcie) ===== */
+.ml .btn i::after{width:34.84%;aspect-ratio:16.57/12.34;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-0.2 -0.2 16.57 12.34'%3E%3Cpath stroke='%23000' stroke-width='.4' stroke-linejoin='miter' d='M0 5.43H14.49L10.5 0H11.73L16.17 5.97L11.73 11.94H10.5L14.49 6.51H0V5.43Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-0.2 -0.2 16.57 12.34'%3E%3Cpath stroke='%23000' stroke-width='.4' stroke-linejoin='miter' d='M0 5.43H14.49L10.5 0H11.73L16.17 5.97L11.73 11.94H10.5L14.49 6.51H0V5.43Z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* ===== Liczby: większy odstęp podpisu od cyfr ===== */
+.num span{margin:0 0 clamp(30px,2.2vw,42px)}
+
+/* ===== Najnowszy produkt: sekcja i slider wyższe (ok. 1000 px na dużym ekranie), treść panelu — kolumna z tekstem i model — zostaje w dotychczasowej wysokości, wyśrodkowana w pionie ===== */
+@media (min-width:901px){
+  .pp__panel{--pc:min(78vh,720px);height:clamp(820px,52vw,1000px)}
+  .pp__info{height:var(--pc);top:50%;transform:translateY(-50%)}
+  .pp .zoom__c{top:50%;bottom:auto;height:var(--pc);transform:translateY(-50%)}
+}
+
+/* ===== Najnowszy produkt: tabela danych w wersji minimal — cienkie linie między wierszami, etykiety szare, wartości czarne, rozmiary jako komórki z cienką ramką (białe po najechaniu) ===== */
+.pp__spec{border-top:1px solid rgba(19,19,20,.16)}
+.pp__spec>div{min-height:clamp(44px,2.6vw,50px);border-bottom:1px solid rgba(19,19,20,.16);font-size:12px;letter-spacing:.08em}
+.pp__spec dt{color:#77787B}
+.pp__spec dd:nth-child(3):not(.pp__sizes){text-align:right}
+.pp__sizes{gap:0;padding-left:1px}
+.pp__sizes span{min-width:clamp(38px,2.5vw,48px);height:28px;background:none;box-shadow:inset 0 0 0 1px rgba(19,19,20,.16);margin-left:-1px}
+.pp__sizes span:hover{background:#fff}
+
+/* ===== Kafle kategorii: model i zdjęcia pojawiają się na ostro, bez przenikania i bez dojazdu skali (Przemek, 5.12.2026) ===== */
+.cat__media>*,.cat__tile--life .cat__media>.cat__ph{transition:background-color .45s var(--out);transform:none}
+.cat__pin .cat__media{transition:opacity 0s linear}
+.cat__pin .cat__row.in-l .cat__tile--life .cat__media,.cat__pin .cat__row.in-m .cat__tile:not(.cat__tile--life) .cat__media{transition:opacity 0s linear .1s}
+.cat__pin .cat__row:not(.in-l) .cat__tile--life .cat__media,.cat__pin .cat__row:not(.in-m) .cat__tile:not(.cat__tile--life) .cat__media{transition:opacity 0s linear}
+
+/* ===== Przycisk, wersja z 5.12.2026 wieczór (Przemek): biały napis i biała apla pod strzałką; po najechaniu spod strzałki wjeżdża limonkowe koło pod cały przycisk (napis zmienia kolor maską), a kaskadowo za nim animacja logo pod strzałką (czarne koło + X).
+   Na jasnych przyciskach (ciemne tła) odwrotnie: czarna apla pod strzałką. Strzałka ma mieszanie „difference”: biała w spoczynku (na bieli czarna, na czerni biała), limonkowa po wjeździe koła ===== */
+.ml .btn{--sq:#fff;--bc:.62s;--bd:.26s;color:#fff;background:linear-gradient(var(--sq),var(--sq)) right center/var(--bh) 100% no-repeat var(--ink)}
+.ml .dark .btn,.ml .btn--inv,.ml .set--hot .btn,.ml .hslide--b .btn,.ml .pbar .btn{--sq:var(--ink);color:var(--ink);background:linear-gradient(var(--sq),var(--sq)) right center/var(--bh) 100% no-repeat #fff}
+.ml .btn::before,.ml .btn[data-l]::before{-webkit-clip-path:circle(0 at calc(100% - var(--bh) / 2 - 1px) 50%);clip-path:circle(0 at calc(100% - var(--bh) / 2 - 1px) 50%);transition:clip-path var(--bc) var(--be),-webkit-clip-path var(--bc) var(--be)}
+.ml .btn i::after{background:#fff;transition:transform var(--b2) var(--be),background-color 0s linear calc(var(--bc) - .09s)}
+@media (hover:hover){
+  .ml .btn:hover,.ml .btn:has(i):hover,.ml .btn[data-l]:hover,.ml .btn[data-l]:has(i):hover{color:#fff}
+  .ml :is(.dark .btn,.btn--inv,.set--hot .btn,.hslide--b .btn,.pbar .btn):hover:hover:hover{color:var(--ink)}
+  .ml .btn:hover::before,.ml .btn[data-l]:hover::before{-webkit-clip-path:circle(160% at calc(100% - var(--bh) / 2 - 1px) 50%);clip-path:circle(160% at calc(100% - var(--bh) / 2 - 1px) 50%);transition-delay:0s}
+  .ml .btn:hover i::after{background:var(--lime);transition:transform var(--b2) var(--be) var(--bd),background-color 0s linear .05s}
+}
+
+/* ===== Znaczniki sekcji bez numeracji: sam prostokąt z tytułem sekcji (Przemek, 5.12.2026) ===== */
+.lbl b{display:none}
+
+/* ===== Pytania: sekcja w ciemniejszym szarym (#CBCBCB, jak sklep i manifest); otwarte pytanie z odpowiedzią podświetlone białym tłem ===== */
+#pytania{background:var(--grey)}
+.faq details{transition:background-color .25s}
+.ml .sec.faq .faq__r details[open]{background:#fff!important}
+
+/* ===== Baner EDGE (slajd 1) wg banera Przemka z Figmy 596:3851: jasnoszare tło, białe słowo EDGE z tyłu, przed nim rząd sylwetek modela w obrocie (wycięty PNG → ml-hero-edge-row.webp) ===== */
+.hslide--a{background:#E1E1E1;color:var(--ink)}
+.hslide--a .hero__claim p{color:#3E3F42}
+.hslide--a .hero__claim{top:clamp(96px,15dvh,190px)}
+.hslide.hslide--a>.hero__bottom{z-index:auto}
+.hslide--a::after{content:none}
+.hslide--a .hero__word{position:relative;z-index:1;top:-.47em;color:#fff}
+.hslide.hslide--a>.hero__row{position:absolute;left:0;bottom:0;width:100%;height:auto;max-width:none;z-index:2;pointer-events:none}
+.hslide--a .hero__idx{visibility:hidden}
+.hslide.hslide--a>.hero__claim,.hslide.hslide--a>.hero__tr{z-index:4}
+@media (max-width:900px){
+  .hslide.hslide--a>.hero__row{width:260%;left:-80%;bottom:150px}
+}
+
+/* ===== Baner: slajd 4 (wideo z walczącymi sylwetkami, ciemny) i slajd 5 (grafika z wężem, jasny) ===== */
+.hslide--d{background:#2A2A28;color:#F1F1F3}
+.hslide--d .hero__claim p{color:#C9CACD}
+.hslide--d .hslide__bg{object-position:50% 56%}
+.hslide--d .hero__word{color:#F1F1F3;mix-blend-mode:difference}
+.hslide--e{background:#C5C3C6;color:var(--ink)}
+.hslide--e .hero__claim p{color:#3E3F42}
+.hslide--e .hslide__bg{object-position:50% 30%}
+.hpanel__it[data-slide="3"] img,.hpanel__it[data-slide="4"] img{padding:0;object-fit:cover}
+@media (prefers-reduced-motion:reduce){.hslide--d video{display:none}}
+
+/* ===== Baner EDGE: rząd sylwetek w połowie wysokości ekranu (Przemek, 5.12.2026 „Wyżej, środek w pionie”); słowo EDGE za nimi na wysokości tułowia, tekst i przycisk w jednym rzędzie pod stopami ===== */
+@media (min-width:901px){
+  .hslide.hslide--a>.hero__row{bottom:auto;top:50%;transform:translateY(-50%)}
+  .hslide.hslide--a>.hero__bottom{bottom:50%;transform:translateY(56%)}
+  .hslide--a .hero__idx{display:none}
+  .hslide--a .hero__word{top:0}
+  .hslide.hslide--a>.hero__claim{top:auto;bottom:clamp(28px,4.6dvh,56px);right:calc(var(--pw) + 2*var(--m));max-width:none;display:flex;align-items:flex-end;gap:clamp(24px,3vw,56px)}
+  .hslide--a .hero__claim>*{margin-top:0;margin-bottom:0}
+}
+
+/* ===== Baner, slajdy 2–5: nagłówek z tekstem i przyciskiem niżej — tuż nad wielkim słowem, początek nagłówka trochę poniżej środka ekranu (Przemek, 5.12.2026). Dolne znaczniki „001 Czarne…” schowane, bo wchodziły w ten blok ===== */
+@media (min-width:901px){
+}
+
+/* UWAGA: wszystko w tym bloku dotyczy tylko układu alternatywnego (.hero--k, sekcja ml-index-01c-hero-kaskada). Główny baner ma aplę z produktem 3:4 w rogu. */
+/* ===== Apla produktów w banerze wg Figmy 597:4001 (Przemek, 5.12.2026): wysoka karta przy prawej krawędzi, za nią kaskada kolejnych kart slidera w malejącej skali, pod spodem czarny pasek ze strzałkami i limonkowy „Sklep”.
+   Zmiana slajdu: przednia karta wyjeżdża w prawo, kolejne przeskalowują się o miejsce do przodu, a ta, która wyjechała, ląduje na końcu kaskady (skrypt w ml-site.js ustawia data-pos). ===== */
+.hpanel__shop,.hpanel__buy{display:none}
+@media (min-width:901px){
+  .hero--k{--pw:clamp(300px,23.2vw,446px);--hph:77.5%}
+  .hero--k .hpanel{top:0;bottom:0;right:0;width:var(--pw);height:auto;min-height:0;padding:0;gap:0;display:block;background:none;border-radius:0;overflow:visible}
+  .hero--k .hero__tr{right:calc(var(--pw) + var(--m))}
+  .hero--k .hpanel__top{position:absolute;z-index:7;right:16px;top:20%;pointer-events:none}
+  .hero--k .hpanel__top>span:first-child{display:none}
+  .hero--k .hpanel__view{position:absolute;left:0;right:0;top:0;height:var(--hph);aspect-ratio:auto}
+  .hero--k .hpanel__it{position:absolute;inset:0;display:block;opacity:1;visibility:visible;overflow:hidden;background:#F7F7F7;color:var(--ink);transform-origin:0 100%;transform:none;transition:transform .85s cubic-bezier(.3,.7,.2,1),filter .85s,opacity .45s;will-change:transform}
+  .hero--k .hpanel__it[data-pos="0"]{z-index:5}
+  .hero--k .hpanel__it[data-pos="1"]{z-index:4;transform:translateX(calc(var(--pw) * -.159)) scale(.81);filter:brightness(.43)}
+  .hero--k .hpanel__it[data-pos="2"]{z-index:3;transform:translateX(calc(var(--pw) * -.328)) scale(.462);filter:brightness(.28)}
+  .hero--k .hpanel__it[data-pos="3"]{z-index:2;transform:translateX(calc(var(--pw) * -.44)) scale(.25);filter:brightness(.2)}
+  .hero--k .hpanel__it[data-pos="4"]{z-index:1;transform:translateX(calc(var(--pw) * -.51)) scale(.13);filter:brightness(.14)}
+  .hero--k .hpanel__it:not([data-pos="0"]):not([data-pos="1"]):not([data-pos="2"]):not([data-pos="3"]):not([data-pos="4"]){z-index:0;transform:translateX(calc(var(--pw) * -.55)) scale(.05);opacity:0}
+  .hero--k .hpanel__it.is-out{z-index:6;transform:translateX(106%);filter:none}
+  .hero--k .hpanel__it.is-land{transform:translateX(calc(var(--pw) * -.55)) scale(0);opacity:0}
+  .hero--k .hpanel__it.no-tr{transition:none}
+  .hero--k .hpanel__lnk{position:absolute;inset:0;display:block}
+  .hero--k .hpanel__it img{position:absolute;left:7%;top:13%;width:86%;height:74%;padding:0;border-radius:0;background:none;object-fit:contain;object-position:50% 50%}
+  .hero--k .hpanel__it--brand{background:#1c1c1b}
+  .hero--k .hpanel__it--brand img{left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;}
+  .hero--k .hpanel__meta{position:absolute;z-index:2;left:16px;top:16px;display:block;pointer-events:none;opacity:0;transition:opacity .3s}
+  .hero--k .hpanel__it[data-pos="0"] .hpanel__meta{opacity:1;transition-delay:.4s}
+  .hero--k .hpanel__meta>*:not(b){display:none}
+  .hero--k .hpanel__meta b{font-family:var(--cap);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .hero--k .hpanel__it--brand .hpanel__meta{color:#F1F1F3}
+  .hero--k .hpanel__it[data-slide="4"] .hpanel__meta{color:var(--ink)}
+  /* kup z karty: mały plus i cena, widoczne po najechaniu na przednią kartę; rozmiary otwierają się nad plusem */
+  .hero--k .hpanel__buy{position:absolute;z-index:3;left:16px;bottom:16px;display:flex;align-items:center;gap:2px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .35s cubic-bezier(.3,.7,.2,1);pointer-events:none}
+  .hero--k .hpanel__it[data-pos="0"]:hover .hpanel__buy,.hero--k .hpanel__it[data-pos="0"]:focus-within .hpanel__buy,.hero--k .hpanel__it[data-pos="0"].open .hpanel__buy{opacity:1;transform:none;pointer-events:auto}
+  .hero--k .hpanel__plus{flex:none;width:36px;height:36px;display:grid;place-items:center;background:var(--ink);color:#fff;transition:background .2s,color .2s}
+  .hero--k .hpanel__plus svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.4;transition:transform .3s}
+  .hero--k .hpanel__plus:hover{background:var(--lime);color:var(--ink)}
+  .hero--k .hpanel__it.open .hpanel__plus svg{transform:rotate(45deg)}
+  .hero--k .hpanel__price{height:36px;padding:0 12px;display:flex;align-items:center;background:#fff;font-family:var(--cap);font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+  .hero--k .hpanel__sizes{position:absolute;left:0;bottom:calc(100% + 2px);display:none;flex-direction:column;gap:2px}
+  .hero--k .hpanel__it.open .hpanel__sizes{display:flex}
+  .hero--k .hpanel__sizes>*{min-width:36px;height:28px;padding:0 6px;display:grid;place-items:center;background:#fff;color:var(--ink);font-family:var(--cap);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:background .2s,color .2s}
+  .hero--k .hpanel__sizes>*:hover{background:var(--ink);color:#fff}
+  .hero--k .hpanel__sizes>.off{opacity:.4;text-decoration:line-through;pointer-events:none}
+  /* pasek pod kartą: dwie strzałki i limonkowy „Sklep” */
+  .hero--k .hpanel__bot{position:absolute;z-index:6;left:0;right:0;top:var(--hph);height:clamp(60px,5.85vw,96px);display:grid;grid-template-columns:1fr 1fr 2fr;align-items:stretch;gap:0;background:#000}
+  .hero--k .hpanel__nav{display:contents}
+  .hero--k .hpanel__nav button{width:auto;height:100%;border-radius:0;background:#000;color:#fff;font-size:15px;transition:background .2s,color .2s}
+  .hero--k .hpanel__nav button:hover{background:#1E1E1F;color:var(--lime)}
+  .hero--k .hpanel__shop{display:grid;place-items:center;background:var(--lime);color:var(--ink);font-family:var(--cap);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:background .2s,color .2s}
+  .hero--k .hpanel__shop:hover{background:#fff}
+  .hero--k .hpanel__ticks i{background:var(--ink)}
+}
+
+/* cienkie linie z projektu (Figma 597:4001, aktualizacja): dwie poziome przez cały baner — na 41,7% wysokości (górna krawędź trzeciej karty) i na linii paska pod kartą — oraz dwie pionowe na lewych krawędziach kart w kaskadzie. Mieszanie „difference”, żeby były widoczne na jasnych i ciemnych slajdach */
+@media (min-width:901px){
+  .hero--k .hpanel::before,.hero--k .hpanel::after{content:"";position:absolute;z-index:8;pointer-events:none;mix-blend-mode:difference}
+  .hero--k .hpanel::before{right:0;top:0;bottom:0;width:100vw;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)) 0 41.7%/100% 1px no-repeat,linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)) 0 var(--hph)/100% 1px no-repeat}
+  .hero--k .hpanel::after{top:0;bottom:0;left:calc(var(--pw) * -.328);width:calc(var(--pw) * .169 + 1px);background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)) 0 0/1px 100% no-repeat,linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)) 100% 0/1px 100% no-repeat}
+}
+
+/* ===== Baner — typografia i zakres elementów wg ramki Figma 597:4001 (Przemek, 5.12.2026):
+   blok tekstu zaczyna się na poziomej linii (41,7% wysokości): znacznik NOWOŚĆ, tytuł z akcentem szeryfowym, pod nim w jednym rzędzie krótki opis i przycisk „Sklep” (sam napis + kwadrat ze strzałką);
+   znaczniki slajdów 001–005 stoją nad dolną linią, wielkie słowo zaczyna się pod nią. Slajd z rzędem sylwetek ma tekst pod stopami (osobne reguły wyżej) ===== */
+.hero--k .hero__claim h2{font-weight:500;font-size:clamp(28px,2.81vw,54px);line-height:.98;letter-spacing:-.035em}
+.hero--k .hero__claim h2 em{font-family:"ML Serif",serif;font-style:italic;font-weight:400;font-synthesis:none;text-transform:none;letter-spacing:-.02em}
+.hero--k .hero__claim p{font-size:clamp(14px,1.12vw,21px);line-height:1.02;max-width:9.6em;margin:0}
+.hero--k .hero__new{margin:0 0 14px}
+/* przycisk w banerze: bez czarnej apli — napis w kolorze slajdu i kwadrat ze strzałką; po najechaniu limonkowe koło jak w pozostałych przyciskach */
+.ml .hero--k .hero__cta .btn{--bh:40px;--sq:currentColor;padding:0;background:linear-gradient(var(--sq),var(--sq)) right center/var(--bh) 100% no-repeat transparent;color:inherit}
+.ml .hero--k .hero__cta .btn i{margin-left:14px}
+.ml .hero--k .hero__cta .btn[data-l]::before{padding-left:0}
+.ml .hero--k .hero__cta .btn i::after{background:#fff}
+@media (hover:hover){.ml .hero--k .hero__cta .btn:hover,.ml .hero--k .hero__cta .btn[data-l]:hover,.ml .hero--k .hero__cta .btn[data-l]:has(i):hover{color:inherit}}
+@media (min-width:901px){
+  .hero--k .hslide:not(.hslide--a)>.hero__claim{top:41.7%;bottom:auto;max-width:none;display:grid;grid-template-columns:auto auto;justify-content:start;align-items:end;column-gap:clamp(28px,3.1vw,60px)}
+  .hero--k .hslide:not(.hslide--a)>.hero__claim>h2,.hero--k .hslide:not(.hslide--a)>.hero__claim>.hero__new{grid-column:1/-1}
+  .hero--k .hslide:not(.hslide--a)>.hero__claim>h2{margin-bottom:clamp(28px,4.4dvh,48px)}
+  .hero--k .hslide:not(.hslide--a)>.hero__claim:not(:has(.hero__new)){padding-top:34px}
+  /* znaczniki nad dolną linią, słowo pod nią */
+  .hero--k .hslide:not(.hslide--a)>.hero__bottom{top:calc(var(--hph) - 34px);bottom:auto}
+  .hero--k .hero__idx{grid-template-columns:repeat(5,1fr);margin:0 0 calc(16px + 3.6dvh)}
+  .hero--k .hslide--a .hero__idx{display:none}
+}
+@media (min-width:901px){
+  /* znaczniki slajdów kończą się przed kaskadą kart */
+  .hero--k .hero__idx{margin-right:calc(var(--pw) * .56)}
+  /* slajd z rzędem sylwetek: tekst w jednym rzędzie pod stopami — tytuł, opis w dwóch wierszach, przycisk */
+  .hero--k .hslide--a .hero__claim p{max-width:15em}
+  .hero--k .hslide.hslide--a>.hero__claim{align-items:center;bottom:clamp(20px,3.4dvh,40px)}
+}
+
+/* ===== Hero „film” (sekcja ml-index-01b-hero-film) — kopia robocza banera wg planszy Przemka: szare tło, hasło, kaskada kadrów rosnąca w prawo, duży kadr z filmem przy prawej krawędzi; Play przesuwa układ w lewo i film wypełnia ekran ===== */
+.hf{position:relative;height:100dvh;min-height:640px;overflow:hidden;background:#CBCBCB;color:var(--ink);--hfm:32.45%;--hfe:cubic-bezier(.3,.7,.2,1);--hft:.9s}
+.hf__left{position:absolute;inset:0 var(--hfm) 0 0;transition:transform var(--hft) var(--hfe),opacity .5s}
+.hf__left::after{content:"";position:absolute;left:0;right:0;bottom:0;height:19%;background:#B6B6B7;z-index:0}
+.hf__nav{position:absolute;z-index:3;left:5.8%;top:5.2%;display:grid;gap:clamp(12px,1.2vw,22px);color:var(--ink)}
+.hf__brand{display:flex;align-items:center;gap:clamp(12px,1.1vw,20px);color:inherit}
+.hf__brand svg{display:block;fill:currentColor}
+.hf__eyes{height:clamp(22px,2vw,38px);width:auto;aspect-ratio:204/111}
+.hf__logo{height:clamp(17px,1.5vw,29px);width:auto;aspect-ratio:215/29}
+.hf__menu{display:flex;align-items:center;gap:14px}
+.hf__menu a,.hf__menu button{color:inherit;display:inline-flex;align-items:center}
+.hf__menu a{border-bottom:1px solid transparent;transition:border-color .2s}
+.hf__menu a:hover{border-color:currentColor}
+.hf__menu span{opacity:.4}
+.hf__menu svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.3}
+.hf__burger{flex-direction:column;gap:4px;width:20px;height:16px;justify-content:center}
+.hf__burger i{display:block;width:18px;height:2px;background:currentColor}
+/* nad tą sekcją główna nawigacja (środkowa apla) jest schowana, dopóki nie zostanie otwarta */
+body.hf-on .tag[data-open="false"]{opacity:0;pointer-events:none}
+.tag{transition:opacity .3s}
+.hf__head{position:absolute;left:37%;top:5.6%;display:grid;justify-items:end;font-stretch:112.5%;font-weight:500;text-transform:uppercase;letter-spacing:-.045em;line-height:.9}
+.hf__head b{font-weight:500;font-size:clamp(18px,1.62vw,32px)}
+.hf__head span{font-size:clamp(11px,.86vw,17px);letter-spacing:-.03em}
+.hf__lock{position:absolute;left:5.8%;top:45%;transform:translateY(-50%);grid-column:auto;--u:calc(clamp(44px,5.7vw,112px) * var(--us,1))}
+.hf__ox{display:grid;place-items:center;width:calc(var(--u) * 1.08);height:calc(var(--u) * .66);background:var(--lime)}
+.hf__ox svg{width:62%;fill:var(--ink)}
+.hf__foot{position:absolute;left:0;right:0;bottom:0;height:19%;display:grid;align-content:start;font-stretch:112.5%;font-weight:500;text-transform:uppercase;letter-spacing:-.045em}
+.hf__tiny{position:absolute;left:9.4%;bottom:100%;font-size:clamp(8px,.56vw,11px);letter-spacing:0;line-height:1.1}
+.hf__tiny span{background:#fff;padding:0 2px}
+.hf__info{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;font-size:clamp(16px,1.6vw,31px);line-height:.94}
+.hf__sign{text-align:right}
+.hf__row{display:grid;grid-template-columns:8.2em 3.2em 4em 1.9em auto;justify-content:start}
+.hf__micro{position:absolute;left:20%;bottom:16%;display:grid;gap:0;font-size:clamp(8px,.6vw,12px);letter-spacing:0;line-height:1.05}
+.hf__micro div{display:grid;grid-template-columns:23.6vw auto}
+/* kaskada kadrów: data-pos 0 = duży kadr przy prawej krawędzi, kolejne coraz mniejsze w lewo, wyśrodkowane na wysokości hasła */
+.hf__it{position:absolute;display:block;overflow:hidden;background:#111;transition:left var(--hft) var(--hfe),top var(--hft) var(--hfe),width var(--hft) var(--hfe),height var(--hft) var(--hfe),opacity .4s}
+.hf__it img,.hf__it video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hf__it[data-pos="0"]{z-index:4;left:67.55%;top:0;width:32.45%;height:100%}
+.hf__it[data-pos="1"]{z-index:3;left:57.8%;top:24.2%;width:9.75%;height:41.9%;cursor:pointer}
+.hf__it[data-pos="2"]{z-index:2;left:52.55%;top:34.6%;width:5.25%;height:21%;cursor:pointer}
+.hf__it[data-pos="3"]{z-index:1;left:49.3%;top:40.4%;width:3.25%;height:9.2%;cursor:pointer}
+.hf__it:not([data-pos="0"]):not([data-pos="1"]):not([data-pos="2"]):not([data-pos="3"]){left:49.3%;top:45%;width:0;height:0;opacity:0}
+.hf__it.is-out{z-index:5;left:100%}
+.hf__it.is-land{left:49.3%;top:45%;width:0;height:0;opacity:0}
+.hf__it.no-tr{transition:none}
+.hf__cap{position:absolute;left:14px;bottom:14px;padding:0 8px;height:22px;display:flex;align-items:center;background:#fff;color:var(--ink);opacity:0;transition:opacity .3s}
+.hf__it[data-pos="0"] .hf__cap{opacity:1;transition-delay:.5s}
+.hf__play{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;height:48px;padding:0 20px 0 18px;background:#fff;color:var(--ink);font-family:"ML Wide",var(--sans);font-style:italic;font-weight:900;font-size:11px;letter-spacing:.02em;text-transform:uppercase;transition:background .2s,opacity .3s}
+.hf__play svg{width:11px;height:13px;fill:currentColor}
+.hf__play:hover{background:var(--lime)}
+.hf__it:not([data-pos="0"]) .hf__play{opacity:0;pointer-events:none}
+.hf__ctl{position:absolute;z-index:3;right:var(--m);top:var(--m);display:flex;gap:2px;opacity:0;pointer-events:none;transition:opacity .3s}
+.hf__ctl button{height:40px;min-width:40px;padding:0 14px;display:grid;place-items:center;background:#fff;color:var(--ink);font-family:var(--cap);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:background .2s}
+.hf__ctl button:hover{background:var(--lime)}
+.hf__close{padding:0!important}
+.hf__close svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.4}
+/* odtwarzanie: układ odjeżdża w lewo, film zajmuje cały ekran */
+.hf.is-play .hf__left{transform:translateX(-100%)}
+.hf.is-play .hf__it--film{z-index:6;left:0;width:100%;top:0;height:100%}
+.hf.is-play .hf__it:not(.hf__it--film){left:-12%;opacity:0}
+.hf.is-play .hf__play{opacity:0;pointer-events:none}
+.hf.is-play .hf__ctl{opacity:1;pointer-events:auto;transition-delay:.5s}
+.hf.is-play .hf__it--film video{object-fit:contain;background:#000}
+@media (max-width:900px){
+  .hf{height:auto;min-height:0;display:grid}
+  .hf__left{position:relative;inset:auto;min-height:78dvh}
+  .hf__nav{left:var(--m)}
+  .hf__head{left:var(--m);top:auto;bottom:calc(19% + 40px);justify-items:start}
+  .hf__lock{left:var(--m);--u:13vw}
+  .hf__micro{display:none}
+  .hf__stack{position:relative;height:70dvh}
+  .hf__it[data-pos="0"]{left:0;width:100%}
+  .hf__it:not([data-pos="0"]){display:none}
+}
+@media (prefers-reduced-motion:reduce){.hf{--hft:0s}}
+
+/* ===== Główny baner (Przemek, 5.12.2026: „wróćmy do układu pierwotnego z produktem 3:4 w rogu”): biała apla w prawym dolnym rogu, zdjęcie produktu w proporcji 3:4; nagłówki slajdów 2–5 tuż nad wielkim słowem ===== */
+@media (min-width:901px){
+  .hero:not(.hero--k){--pw:clamp(250px,16.4vw,320px)}
+  .hero:not(.hero--k) .hpanel{height:auto;min-height:0;grid-template-rows:auto auto auto}
+  .hero:not(.hero--k) .hpanel__view{aspect-ratio:auto;height:auto}
+  .hero:not(.hero--k) .hpanel__it{position:relative;inset:auto;display:none;grid-template-columns:none;grid-template-rows:auto auto;gap:10px}
+  .hero:not(.hero--k) .hpanel__it.on{display:grid}
+  .hero:not(.hero--k) .hpanel__it img{width:100%;height:auto;aspect-ratio:3/4}
+  .hero:not(.hero--k) .hslide:not(.hslide--a)>.hero__claim{top:min(51dvh,calc(100% - 14vw - 215px));bottom:auto}
+  .hero:not(.hero--k) .hero__idx{display:none}
+}
+
+/* ===== Karty produktów (Przemek, 5.12.2026): pierwsze zdjęcie to zestaw flatlay (bluza + spodnie), po najechaniu podmienia się na modela przodem — na ostro, bez przenikania ===== */
+.card figure{position:relative}
+.card img.card__flat{padding:0;object-fit:contain}
+.card .card__alt{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+@media (hover:hover){
+  .card:hover .card__alt,.card:focus-visible .card__alt{opacity:1}
+  .card:hover figure>img:first-child:not(:only-of-type),.card:focus-visible figure>img:first-child:not(:only-of-type){opacity:0}
+}
+
+/* ===== Menu, wersja 2 „klocki” (Przemek, 5.12.2026, szkic Figma 597:4211): osobne bloki — oczy na bieli, logotyp na czerni, pod spodem koszyk (szary, w pustym polu pod oczami), Sklep (czarny), Kluby (biały) i burger (limonka).
+   Włączana klasą body.ml-menu-k (przycisk .msw obok przełącznika widoku). Po otwarciu menu apla wraca do zwykłego wyglądu i rozwija się jak dotąd. ===== */
+.msw{display:none}
+@media (min-width:901px){
+  .msw{position:fixed;z-index:45;top:0;right:calc(var(--m) + 62px);width:26px;height:22px;display:grid;place-items:center;background:var(--grey);color:#8a8b8e;border-radius:0 0 3px 3px;transition:color .2s}
+  .msw svg{width:14px;height:10px;fill:currentColor}
+  .msw:hover,.msw[aria-pressed="true"]{color:var(--ink)}
+}
+@media (max-width:1440px) and (min-width:901px){.msw{right:var(--m)}}
+body.ml-menu-k .tag[data-open="false"]{height:96px;background:none;border-radius:0;color:var(--ink);mix-blend-mode:normal}
+body.ml-menu-k .tag[data-open="false"] .tag__head{position:relative;left:0;transform:none;width:252px;padding:0;display:grid;grid-template-columns:72px 180px;grid-template-rows:56px 40px;align-items:stretch}
+body.ml-menu-k .tag[data-open="false"] .tag__eyes{grid-column:1;grid-row:1;width:auto;height:auto;margin:0;background:#fff;color:var(--ink)}
+body.ml-menu-k .tag[data-open="false"] .tag__eyes svg{inset:auto;left:13px;top:15px;width:46px;height:26px}
+body.ml-menu-k .tag[data-open="false"] .tag__logo{grid-column:2;grid-row:1;width:auto;display:grid;place-items:center;background:#0A0A0B;color:#fff}
+body.ml-menu-k .tag[data-open="false"] .tag__logo svg{width:136px}
+body.ml-menu-k .tag[data-open="false"] .tag__row{grid-column:1/-1;grid-row:2;margin:0;height:40px;grid-template-columns:72px 1fr 1fr 40px;align-items:stretch}
+body.ml-menu-k .tag[data-open="false"] .tag__row>*{height:40px;width:auto;opacity:1;transition:background .2s,color .2s}
+body.ml-menu-k .tag[data-open="false"] .tag__row a{font-family:var(--cap);font-weight:500;font-size:13px;letter-spacing:.1em}
+body.ml-menu-k .tag[data-open="false"] .tag__row a:nth-of-type(1){background:#0A0A0B;color:#CFCFD1}
+body.ml-menu-k .tag[data-open="false"] .tag__row a:nth-of-type(2){background:#fff;color:var(--ink)}
+body.ml-menu-k .tag[data-open="false"] .tag__cart{order:-1;background:#CBCBCB;color:var(--ink)}
+body.ml-menu-k .tag[data-open="false"] .tag__cart b{top:7px;right:16px}
+body.ml-menu-k .tag[data-open="false"] .tag__burger{background:var(--lime);color:var(--ink);border-radius:0;place-content:center}
+@media (hover:hover){
+  body.ml-menu-k .tag[data-open="false"] .tag__row a:hover,body.ml-menu-k .tag[data-open="false"] .tag__cart:hover{background:var(--lime);color:var(--ink)}
+  body.ml-menu-k .tag[data-open="false"] .tag__burger:hover{background:#0A0A0B;color:var(--lime)}
+}
+body.ml-menu-k .tag[data-open="false"] .tag__row a::before,body.ml-menu-k .tag[data-open="false"] .tag__row a::after{content:none}
+
+/* przełącznik wersji menu pokazuje numer wersji (1 klasyczne, 2 klocki, 3 pasek) */
+@media (min-width:901px){
+  .msw{width:auto;padding:0 6px;display:flex;align-items:center;gap:5px;color:var(--ink)}
+  .msw b{font-family:var(--cap);font-weight:500;font-size:11px;line-height:1}
+}
+/* ===== Menu, wersja 3 „pasek” (Przemek, 5.12.2026, szkic Figma 597:4258): jeden niski pasek — oczy na bieli, logotyp na czerni, kolumna „FIGHTWEAR EST. 2019” nad „Sklep”, po prawej burger na limonce, a pod nim, przy samej prawej krawędzi, koszyk.
+   Włączana klasą body.ml-menu-3. „Kluby” są w rozwijanym menu. Po otwarciu menu apla wraca do zwykłego wyglądu. ===== */
+body.ml-menu-3 .tag{width:390px;height:56px;background:none;border-radius:0;color:var(--ink);mix-blend-mode:normal}
+body.ml-menu-3 .tag .tag__head{position:relative;left:0;transform:none;width:390px;padding:0;display:grid;grid-template-columns:82px 196px 68px 44px;grid-template-rows:31px 25px;align-items:stretch}
+body.ml-menu-3 .tag .tag__eyes{grid-column:1;grid-row:1/3;width:auto;height:auto;margin:0;background:#fff;color:var(--ink)}
+body.ml-menu-3 .tag .tag__eyes svg{inset:auto;left:16px;top:14px;width:50px;height:28px}
+body.ml-menu-3 .tag .tag__logo{grid-column:2;grid-row:1/3;width:auto;display:grid;place-items:center;background:#0A0A0B;color:#fff}
+body.ml-menu-3 .tag .tag__logo svg{width:146px}
+body.ml-menu-3 .tag .tag__row{display:contents}
+body.ml-menu-3 .tag .tag__row>*{height:auto;width:auto;opacity:1;transition:background .2s,color .2s}
+body.ml-menu-3 .tag .tag__head::after{content:"FIGHTWEAR\A EST.   2019";white-space:pre;grid-column:3;grid-row:1;display:grid;place-items:center;background:#0A0A0B;color:#fff;font-family:var(--cap);font-weight:500;font-size:9.5px;line-height:1.12;letter-spacing:.14em}
+body.ml-menu-3 .tag .tag__row a{font-family:var(--cap);font-weight:500;font-size:13px;letter-spacing:.1em}
+body.ml-menu-3 .tag .tag__row a::before,body.ml-menu-3 .tag .tag__row a::after{content:none}
+body.ml-menu-3 .tag .tag__row a:nth-of-type(1){grid-column:3;grid-row:2;background:#fff;color:var(--ink)}
+body.ml-menu-3 .tag .tag__row a:nth-of-type(2){display:none}
+body.ml-menu-3 .tag .tag__burger{grid-column:4;grid-row:1;background:var(--lime);color:var(--ink);border-radius:0;place-content:center;gap:4px}
+body.ml-menu-3 .tag .tag__cart{grid-column:4;grid-row:2;background:#CBCBCB;color:var(--ink)}
+body.ml-menu-3 .tag .tag__cart svg{width:14px;height:14px}
+body.ml-menu-3 .tag .tag__cart b{top:2px;right:4px}
+@media (hover:hover){
+  body.ml-menu-3 .tag .tag__row a:hover,body.ml-menu-3 .tag .tag__cart:hover{background:var(--lime);color:var(--ink)}
+  body.ml-menu-3 .tag .tag__burger:hover{background:#0A0A0B;color:var(--lime)}
+}
+
+/* Hero „film”: przewijanie kadrów kursorem — nad lewą połową dużego kadru kursor zmienia się w strzałkę w lewo, nad prawą w strzałkę w prawo; kliknięcie przewija */
+.hf[data-nav="prev"] .hf__it[data-pos="0"]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='46' viewBox='0 0 50 46'%3E%3Cpath transform='translate(46%209)%20scale(-2.4%202.4)' d='M0%205.43H14.49L10.5%200H11.73L16.17%205.97L11.73%2011.94H10.5L14.49%206.51H0V5.43Z' fill='%23fff' stroke='%23131314' stroke-width='.35' stroke-linejoin='round'/%3E%3C/svg%3E") 8 23,w-resize}
+.hf[data-nav="next"] .hf__it[data-pos="0"]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='46' viewBox='0 0 50 46'%3E%3Cpath transform='translate(4%209)%20scale(2.4)' d='M0%205.43H14.49L10.5%200H11.73L16.17%205.97L11.73%2011.94H10.5L14.49%206.51H0V5.43Z' fill='%23fff' stroke='%23131314' stroke-width='.35' stroke-linejoin='round'/%3E%3C/svg%3E") 42 23,e-resize}
+.hf__cap{cursor:pointer;z-index:2}
+
+/* ===== Hero „film” jako główny baner (Przemek, 5.12.2026): dolne napisy na ciemniejszym pasie szarości; hasło, blok pod nim i dolne napisy zmieniają się razem z kadrem ===== */
+.hf__foot,.hf__nav,.hf__head,.hf__lock{z-index:1}
+.hf__foot{padding-top:6px}
+.hf__info p{white-space:nowrap;min-height:.94em}
+/* hasło: wymiana tekstu ostrym „zamknij–otwórz” od lewej */
+.hf__lock .hf__b{-webkit-clip-path:inset(0);clip-path:inset(0);transition:clip-path .42s cubic-bezier(.3,.7,.2,1),-webkit-clip-path .42s cubic-bezier(.3,.7,.2,1)}
+.hf__lock .hf__b.is-swap{-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0);transition-duration:.24s;transition-timing-function:cubic-bezier(.6,0,.8,.2)}
+.hf__lock .kv__bar--serif .hf__w{position:relative;top:.178em}
+.hf__lock .kv__bar--wide .hf__w{position:relative;top:-.025em}
+.hf__lock .kv__bar--serif{font-style:italic;padding-right:calc(var(--u) * .067 + 2px)}
+/* blok pod hasłem: oczy albo limonkowy przycisk „Sklep” tej samej wysokości */
+.hf__ox{width:auto;min-width:calc(var(--u) * 1.08);justify-self:start}
+.hf__ox svg{width:calc(var(--u) * .67)}
+.hf__shop{display:flex;align-items:center;gap:calc(var(--u) * .16);height:100%;padding:0 calc(var(--u) * .2);color:var(--ink);font-family:"ML Wide",var(--sans);font-style:italic;font-weight:900;font-size:calc(var(--u) * .2);letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;transition:color .2s}
+.hf__shop i{font-style:normal;font-family:var(--sans);font-weight:500}
+.hf__shop[hidden],.hf__ox svg[hidden]{display:none}
+.hf__ox{transition:background .2s,clip-path .42s cubic-bezier(.3,.7,.2,1)}
+.hf__ox:has(.hf__shop:not([hidden])):hover{background:var(--ink)}
+.hf__ox:has(.hf__shop:not([hidden])):hover .hf__shop{color:var(--lime)}
+/* glitch glifów: znak zostaje na miejscu (przezroczysty), na nim rysuje się element sygnetu — szerokość i rozstaw znaków się nie zmieniają */
+.hf__c{position:relative;display:inline-block;white-space:pre}
+.hf__c.g-o,.hf__c.g-x,.hf__c.g-t{-webkit-text-fill-color:transparent}
+.hf__c.g-o::after,.hf__c.g-x::after,.hf__c.g-t::after{content:"";position:absolute;left:50%;top:50%;background:currentColor;transform:translate(-50%,-50%)}
+.hf__c.g-o::after{width:.6em;height:.6em;border-radius:50%}
+.hf__c.g-x::after{width:.62em;height:.62em;-webkit-clip-path:polygon(0 13%,13% 0,50% 37%,87% 0,100% 13%,63% 50%,100% 87%,87% 100%,50% 63%,13% 100%,0 87%,37% 50%);clip-path:polygon(0 13%,13% 0,50% 37%,87% 0,100% 13%,63% 50%,100% 87%,87% 100%,50% 63%,13% 100%,0 87%,37% 50%)}
+.hf__c.g-t::after{width:.15em;height:.68em}
+
+/* ===== Kursor-strzałka nad dużym kadrem hero (Przemek, 5.12.2026): biały wektor z odwróceniem tła, wysokość 16 px, obrys o 1 px grubszy ===== */
+.hf[data-nav] .hf__it[data-pos="0"]{cursor:none}
+.hf__cur{position:fixed;z-index:60;left:0;top:0;width:0;height:0;pointer-events:none;mix-blend-mode:difference;opacity:0}
+.hf[data-nav] .hf__cur{opacity:1}
+.hf__cur svg{position:absolute;left:-11px;top:-8px;height:16px;width:auto;aspect-ratio:18.17/13.94;fill:#fff;stroke:#fff;stroke-width:.75;stroke-linejoin:miter;overflow:visible}
+.hf[data-nav="prev"] .hf__cur svg{transform:scaleX(-1)}
+@media (hover:none){.hf__cur{display:none}}
+
+/* ===== Menu przypięte do lewego górnego rogu; konto i koszyk na czarnej apli w prawym górnym rogu (Przemek, 5.12.2026) ===== */
+.tag[data-open="false"]{left:0;transform:none;border-radius:0 0 4px 0}
+body.hf-on .tag[data-open="false"]{opacity:1;pointer-events:auto}
+.tag[data-open="false"] .tag__cart{display:none}
+.tag[data-open="false"] .tag__row{grid-template-columns:1fr 1fr 40px}
+body.ml-menu-k .tag[data-open="false"] .tag__head,body.ml-menu-3 .tag .tag__head{background:#CBCBCB}
+body.ml-menu-k .tag[data-open="false"] .tag__row{grid-template-columns:72px 1fr 1fr 40px}
+body.ml-menu-k .tag[data-open="false"] .tag__row a:nth-of-type(1){grid-column:2}
+.ubar{position:fixed;z-index:49;top:0;right:0;display:flex;background:#0A0A0B;color:#fff}
+.ubar__b{position:relative;width:44px;height:40px;display:grid;place-items:center;color:inherit;transition:background .2s,color .2s}
+.ubar__b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4}
+.ubar__b:hover{background:var(--lime);color:var(--ink)}
+.ubar__cart b{position:absolute;top:6px;right:6px;min-width:14px;height:14px;padding:0 3px;border-radius:7px;display:none;place-items:center;background:var(--lime);color:var(--ink);font-size:9px;font-weight:600;line-height:1}
+.ubar__cart.has b{display:grid}
+.ubar__cart:hover b{background:var(--ink);color:var(--lime)}
+@media (min-width:901px){
+  .vsw{right:calc(88px + 10px)}
+  .msw{right:calc(88px + 10px + 62px)}
+}
+@media (max-width:1440px) and (min-width:901px){.msw{right:calc(88px + 10px)}}
+/* w hero „film” nagłówek w nawiasie odsuwa się od menu w rogu */
+.hf__head{left:39%}
+
+/* Hero „film”: szary pas pod dolnymi napisami idzie przez całą szerokość ekranu; duży kadr kończy się na jego górnej krawędzi (film na pełnym ekranie nadal zajmuje całość) */
+.hf__left::after{content:none}
+.hf::after{content:"";position:absolute;left:0;right:0;bottom:0;height:19%;background:#B6B6B7;z-index:0;pointer-events:none}
+.hf__it[data-pos="0"]{height:81%}
+.hf.is-play .hf__it--film{height:100%}
+@media (max-width:900px){.hf::after{content:none}.hf__it[data-pos="0"]{height:100%}}
+
+/* ===== Hero „film”: przycisk „Sklep” pod hasłem w zwykłej formie przycisku (mały napis, kwadrat ze strzałką, animacja po najechaniu), w wersji limonkowej i o wysokości pola z oczami ===== */
+.hf__ox:has(.hf__shop:not([hidden])),.hf__ox:has(.hf__shop:not([hidden])):hover{background:none}
+.ml .hf__ox .btn.hf__shop{--bh:calc(var(--u) * .66);--sq:var(--ink);display:inline-flex;height:var(--bh);padding:0 0 0 18px;gap:0;font-size:10px;letter-spacing:.02em;color:var(--ink);background:linear-gradient(var(--sq),var(--sq)) right center/var(--bh) 100% no-repeat var(--lime)}
+.ml .hf__ox .btn.hf__shop[hidden]{display:none}
+.ml .hf__ox .btn.hf__shop::before,.ml .hf__ox .btn.hf__shop[data-l]::before{background:#fff;color:var(--ink)}
+.ml .hf__ox .btn.hf__shop i{font-size:0}
+@media (hover:hover){
+  .ml .hf__ox .btn.hf__shop:hover,.ml .hf__ox .btn.hf__shop[data-l]:hover,.ml .hf__ox:hover .btn.hf__shop{color:var(--ink)}
+  .ml .hf__ox .btn.hf__shop:hover i::after{background:#fff}
+}
+/* dolne napisy nieco mniejsze, żeby oba bloki mieściły się obok siebie przy dłuższych danych produktu */
+.hf__info{font-size:clamp(15px,1.42vw,28px)}
+
+/* ===== Menu „pasek” (wersja 3, wybrana przez Przemka 5.12.2026 jako docelowa) — otwieranie: czarna apla z logotypem rośnie do pełnego ekranu, zostawiając z prawej i u dołu margines równy szerokości apli z oczami (82 px; z lewej zostaje sama apla z oczami); burger zamienia się w X. „Kluby” są w rozwiniętym menu. ===== */
+body.ml-menu-3 .tag{--tb:#0A0A0B;--tf:#fff;left:0;transform:none;border-radius:0;background:linear-gradient(#0A0A0B,#0A0A0B) 82px 0/calc(100% - 82px) 100% no-repeat}
+body.ml-menu-3 .tag[data-open="true"]{width:calc(100% - 82px);height:calc(100dvh - 82px);color:#fff}
+body.ml-menu-3 .tag .tag__cart{display:none}
+body.ml-menu-3 .tag .tag__head{background:none}
+body.ml-menu-3 .tag[data-open="false"] .tag__head{background:#CBCBCB}
+body.ml-menu-3 .tag .tag__menu{left:82px;transform:none;width:calc(100vw - 164px);max-width:calc(100% - 82px);height:calc(100dvh - 82px);color:#fff;--purple:var(--lime)}
+body.ml-menu-3 .tag[data-open="true"] .tag__burger{width:auto;height:auto;justify-self:stretch;border-radius:0;background:var(--lime);color:var(--ink)}
+body.ml-menu-3 .tag[data-open="true"] .tag__row a:nth-of-type(1){background:#fff;color:var(--ink)}
+
+/* Hero „film”: pod nagłówkiem w nawiasie cienki biały pasek z zapętlonym, przewijanym napisem (zapowiedzi, nadchodzące dropy) */
+.hf__head{justify-items:stretch}
+.hf__head b,.hf__head>span:not(.hf__tick){justify-self:end}
+.hf__tick{display:block;margin-top:8px;height:1.35em;overflow:hidden;background:#fff;font-stretch:112.5%;font-weight:500;font-size:clamp(8px,.56vw,11px);letter-spacing:0;line-height:1.35;text-transform:uppercase;white-space:nowrap}
+.hf__tick-t{display:inline-flex;animation:hf-tick 22s linear infinite;will-change:transform}
+.hf__tick-t i{font-style:normal;padding-right:.6em}
+@keyframes hf-tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.hf__tick-t{animation:none}}
+.hf__tick{width:0;min-width:100%}
+
+/* ===== Menu, układ 4 (Przemek, 5.12.2026 — szkic: oczy na bieli, czarna apla z logotypem przechodząca w niższy czarny pasek „FIGHTWEAR EST. 2019” + burger, pod logotypem biały „Sklep” z limonkowym kwadratem ze strzałką).
+   Otwieranie: apla z logotypem rośnie do pełnego ekranu (margines = szerokość apli z oczami) i zmienia kolor na jasnoszary, logotyp robi się czarny. Klasa body.ml-menu-3.ml-menu-4 (bazuje na regułach wersji 3). ===== */
+body.ml-menu-3.ml-menu-4 .tag{--tb:#E2E2E3;--tf:var(--ink);height:89px;background:none;color:var(--ink);overflow:hidden}
+body.ml-menu-3.ml-menu-4 .tag[data-open="true"]{width:calc(100% - 82px);height:calc(100dvh - 82px);color:var(--ink)}
+body.ml-menu-3.ml-menu-4 .tag::before{content:"";position:absolute;z-index:0;left:82px;top:0;width:196px;height:56px;background:#0A0A0B;transition:width .8s var(--ease),height .8s var(--ease),background-color .5s .15s}
+body.ml-menu-3.ml-menu-4 .tag[data-open="true"]::before{width:calc(100% - 82px);height:100%;background:#E2E2E3}
+body.ml-menu-3.ml-menu-4 .tag .tag__head{grid-template-rows:31px 25px 33px;background:none}
+body.ml-menu-3.ml-menu-4 .tag .tag__logo{background:none;color:#fff;transition:color .4s .2s}
+body.ml-menu-3.ml-menu-4 .tag[data-open="true"] .tag__logo{color:var(--ink)}
+body.ml-menu-3.ml-menu-4 .tag .tag__burger,body.ml-menu-3.ml-menu-4 .tag[data-open="true"] .tag__burger{grid-column:4;grid-row:1;width:auto;height:auto;justify-self:stretch;border-radius:0;background:#0A0A0B;color:#fff}
+body.ml-menu-3.ml-menu-4 .tag .tag__row a:nth-of-type(1),body.ml-menu-3.ml-menu-4 .tag[data-open="true"] .tag__row a:nth-of-type(1){grid-column:2;grid-row:3;justify-self:start;position:relative;width:100px;height:33px;padding-right:33px;display:grid;place-items:center;background:linear-gradient(var(--lime),var(--lime)) right center/33px 100% no-repeat #fff;color:var(--ink)}
+body.ml-menu-3.ml-menu-4 .tag .tag__row a:nth-of-type(1)::after{content:"";position:absolute;right:10px;top:50%;width:13px;height:9.6px;transform:translateY(-50%);background:var(--ink);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16.17 11.94'%3E%3Cpath d='M0 5.43H14.49L10.5 0H11.73L16.17 5.97L11.73 11.94H10.5L14.49 6.51H0V5.43Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16.17 11.94'%3E%3Cpath d='M0 5.43H14.49L10.5 0H11.73L16.17 5.97L11.73 11.94H10.5L14.49 6.51H0V5.43Z'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .3s}
+body.ml-menu-3.ml-menu-4 .tag .tag__menu{color:var(--ink);--purple:#7234A0;z-index:1}
+@media (hover:hover){
+  body.ml-menu-3.ml-menu-4 .tag .tag__row a:nth-of-type(1):hover{background:linear-gradient(var(--ink),var(--ink)) right center/33px 100% no-repeat var(--lime);color:var(--ink)}
+  body.ml-menu-3.ml-menu-4 .tag .tag__row a:nth-of-type(1):hover::after{background:var(--lime);transform:translate(3px,-50%)}
+  body.ml-menu-3.ml-menu-4 .tag .tag__burger:hover{background:var(--lime);color:var(--ink)}
+}
+
+/* Rozwinięte menu: Instagram / Facebook / TikTok jako linki — bez podkreślenia, po najechaniu zmienia się tylko kolor tekstu */
+.menu__soc a{color:inherit;text-decoration:none;border:0;transition:color .2s}
+.menu__soc a:hover,.menu__soc a:focus-visible{color:var(--purple,#7234A0)}
+/* otwarte menu w kolorach jak pierwotnie: szara apla #CBCBCB, czarny tekst, limonkowy znak przy najechanej pozycji (na jaśniejszym szarym limonka ginęła) */
+body.ml-menu-3.ml-menu-4 .tag{--tb:var(--grey)}
+body.ml-menu-3.ml-menu-4 .tag[data-open="true"]::before{background:var(--grey)}
+body.ml-menu-3.ml-menu-4 .tag .tag__menu{--purple:var(--lime)}
+/* Menu, stan otwarty (Przemek, 5.12.2026): apla z oczami robi się czarna z białymi oczami; apla MATLIFE nie rośnie — zostaje na miejscu, robi się biała z czarnym logotypem; do pełnego menu rośnie osobna szara apla spod niej; „Sklep” robi się czarny */
+body.ml-menu-3.ml-menu-4 .tag::before{background:var(--grey);transition:width .8s var(--ease),height .8s var(--ease)}
+body.ml-menu-3.ml-menu-4 .tag .tag__logo{position:relative;z-index:1;background:#0A0A0B;color:#fff;transition:background-color .4s,color .4s}
+body.ml-menu-3.ml-menu-4 .tag[data-open="true"] .tag__logo{background:#fff;color:#0A0A0B}
+body.ml-menu-3.ml-menu-4 .tag .tag__eyes{transition:background-color .4s,color .4s}
+body.ml-menu-3.ml-menu-4 .tag[data-open="true"] .tag__eyes{background:#0A0A0B;color:#fff}
+body.ml-menu-3.ml-menu-4 .tag[data-open="true"] .tag__row a:nth-of-type(1){background:linear-gradient(var(--lime),var(--lime)) right center/33px 100% no-repeat #0A0A0B;color:#fff}
+/* Hero: nagłówek w nawiasie z paskiem zapowiedzi przypięty przy dużym zdjęciu — 20 px od górnej krawędzi i 20 px od lewej krawędzi zdjęcia */
+@media (min-width:901px){.hf__head{left:auto;right:20px;top:20px}}
+/* Menu otwarte (Przemek, 5.12.2026): hasło „FIGHTWEAR EST. 2019” na limonce z czarnym tekstem; oczy zamieniają się na wersję minimalistyczną (koło + krzyżyk) */
+body.ml-menu-3.ml-menu-4 .tag .tag__head::after{transition:background-color .4s,color .4s}
+body.ml-menu-3.ml-menu-4 .tag[data-open="true"] .tag__head::after{background:var(--lime);color:var(--ink)}
+.tag[data-open="true"] .e-full{opacity:0;transform:scale(.8)}
+.tag[data-open="true"] .e-o{opacity:1;transform:none;transition-delay:.08s}
+.tag[data-open="true"] .e-x{opacity:1;transform:none;transition-delay:.22s}
+/* Menu: jasne aple w popielatym kolorze tła zdjęć produktowych zamiast czystej bieli (Przemek, 5.12.2026) */
+body.ml-menu-3.ml-menu-4 .tag .tag__eyes{background:var(--photo)}
+body.ml-menu-3.ml-menu-4 .tag[data-open="true"] .tag__eyes{background:#0A0A0B}
+body.ml-menu-3.ml-menu-4 .tag[data-open="true"] .tag__logo{background:var(--photo)}
+body.ml-menu-3.ml-menu-4 .tag[data-open="false"] .tag__row a:nth-of-type(1){background:linear-gradient(var(--lime),var(--lime)) right center/33px 100% no-repeat var(--photo)}
+/* Hero: duży kadr zawsze na całą wysokość ekranu — przykrywa szary pas na dole (Przemek, 5.12.2026) */
+.hf__it[data-pos="0"]{height:100%}
+/* Hero: pasek zapowiedzi nad nagłówkiem, przypięty do górnej krawędzi ekranu; typografia jak drobny napis na białym tle nad szarym pasem */
+.hf__tick{order:-1;margin:0 0 12px;height:auto;font-size:clamp(8px,.56vw,11px);line-height:1.1;letter-spacing:0}
+@media (min-width:901px){.hf__head{top:0}}
+.hf__head .hf__tick{font-size:clamp(8px,.56vw,11px);letter-spacing:0;line-height:1.1}
+.hf__head .hf__tick span{font-size:inherit;letter-spacing:inherit;line-height:inherit}
+
+/* glitch: słowo jako całość, żeby litery nie łamały się między wierszami */
+.hf__wd{white-space:nowrap}
+/* Rozwinięte menu: blok słów „MATLIFE SPORTSWEAR … EST. 2019” na białym pasku (Przemek, 5.12.2026) */
+.menu__lock{background:#fff;color:var(--ink);padding:5px 8px 4px}
+
+/* ===== Jedna strzałka w całym motywie (Przemek, 5.12.2026): kształt z podstawowego przycisku (z obrysem 0,4), używana też w małym „Sklep” w menu i w wierszach-linkach zamiast znaku „→” ===== */
+:root{--ml-arw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-0.2 -0.2 16.57 12.34'%3E%3Cpath stroke='%23000' stroke-width='.4' stroke-linejoin='miter' d='M0 5.43H14.49L10.5 0H11.73L16.17 5.97L11.73 11.94H10.5L14.49 6.51H0V5.43Z'/%3E%3C/svg%3E")}
+.strip>span:last-child{flex:none;display:inline-block;width:17px;height:auto;aspect-ratio:16.57/12.34;font-size:0;background:currentColor;-webkit-mask:var(--ml-arw) center/contain no-repeat;mask:var(--ml-arw) center/contain no-repeat}
+/* Menu: kwadrat przy „Sklep” czarny z białą strzałką; po najechaniu kwadrat robi się limonkowy. Apla z oczami po najechaniu też limonkowa; oczy są klikalne (góra strony) */
+body.ml-menu-3.ml-menu-4 .tag .tag__row a:nth-of-type(1),body.ml-menu-3.ml-menu-4 .tag[data-open="false"] .tag__row a:nth-of-type(1){background:linear-gradient(#0A0A0B,#0A0A0B) right center/33px 100% no-repeat var(--photo);color:var(--ink);transition:background .2s,color .2s}
+body.ml-menu-3.ml-menu-4 .tag[data-open="true"] .tag__row a:nth-of-type(1){background:linear-gradient(#0A0A0B,#0A0A0B) right center/33px 100% no-repeat #0A0A0B;color:#fff}
+body.ml-menu-3.ml-menu-4 .tag .tag__row a:nth-of-type(1)::after{right:10.5px;width:12px;height:auto;aspect-ratio:16.57/12.34;background:#fff;-webkit-mask:var(--ml-arw) center/contain no-repeat;mask:var(--ml-arw) center/contain no-repeat;transition:background .2s}
+body.ml-menu-3.ml-menu-4 .tag .tag__eyes{cursor:pointer}
+@media (hover:hover){
+  body.ml-menu-3.ml-menu-4 .tag .tag__row a:nth-of-type(1):hover,body.ml-menu-3.ml-menu-4 .tag[data-open="false"] .tag__row a:nth-of-type(1):hover{background:linear-gradient(var(--lime),var(--lime)) right center/33px 100% no-repeat var(--photo);color:var(--ink)}
+  body.ml-menu-3.ml-menu-4 .tag[data-open="true"] .tag__row a:nth-of-type(1):hover{background:linear-gradient(var(--lime),var(--lime)) right center/33px 100% no-repeat #0A0A0B;color:#fff}
+  body.ml-menu-3.ml-menu-4 .tag .tag__row a:nth-of-type(1):hover::after{background:var(--ink);transform:translateY(-50%)}
+  body.ml-menu-3.ml-menu-4 .tag .tag__eyes:hover,body.ml-menu-3.ml-menu-4 .tag[data-open="true"] .tag__eyes:hover{background:var(--lime);color:var(--ink)}
+}
+/* Hero: blok haseł zaczyna się na lewej krawędzi apli MATLIFE z menu (82 px od krawędzi ekranu) */
+@media (min-width:901px){.hf__lock{left:82px}}
+/* Kategorie: tło w ciemniejszym szarym, tym samym co pas odcinający na dole hero (Przemek, 5.12.2026) */
+.sec.cat.cat--under{background:#B6B6B7}
+/* Pionowe linie siatki zaczynają się na wysokości znacznika sekcji — nie wystają nad niego (Przemek, 5.12.2026) */
+.sec:not(.kv)::before{top:clamp(64px,5vw,96px)}
+.sec.cat::before{top:clamp(40px,3.4vw,64px)}
+.sec.kv::before{top:clamp(72px,7vw,136px)}
+/* Tytuł sekcji zaczyna się w tym samym miejscu co napis w znaczniku sekcji (10 px wcięcia znacznika) — Przemek, 5.12.2026 */
+.sec .title{padding-left:10px}
+/* Znacznik sekcji: pozioma linia siatki także nad nim (druga linia rysowana cieniem linii dolnej); tło znacznika w tym samym kolorze co linie siatki */
+.lbl::after{box-shadow:0 -27px 0 var(--ln)}
+.lbl span{background:var(--ln)}
+/* Nagłówek sekcji i tekst obok zaczynają się na wspólnej wysokości: oba wyrównane do góry, a pierwszy wiersz przycięty do wysokości wersalików (Przemek, 5.12.2026 — poprawka globalna dla głów sekcji z tekstem obok tytułu) */
+.cat__head,.about__top{align-items:start}
+.cat__head>.title,.cat__head>p,.about__top>.title,.about__top>p{text-box:trim-start cap alphabetic}
+
+/* ===== Magazyn MatLife (blog) — układ magazynowy: tytuły szeryfem, wąska kolumna tekstu, zdjęcia szersze niż tekst, na dole autor (Przemek, 5.12.2026) ===== */
+.mag{background:var(--photo)}
+.mag__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);align-items:end;padding:clamp(72px,8vw,150px) 0 clamp(28px,3vw,56px)}
+.mag__title{font-family:var(--serif);font-style:italic;font-weight:400;font-synthesis:none;font-size:clamp(64px,10vw,190px);line-height:.86;letter-spacing:-.03em}
+.mag__lead{max-width:34ch;font-size:clamp(17px,1.25vw,24px);line-height:1.25;color:#3E3F42}
+.mag__tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;margin-top:clamp(20px,2vw,36px)}
+.mag__tags a{height:28px;padding:0 10px;display:inline-flex;align-items:center;background:rgba(19,19,20,.07);color:var(--ink);transition:background .2s,color .2s}
+.mag__tags a:hover,.mag__tags a[aria-current]{background:var(--ink);color:#fff}
+.mag__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,3.6vw,68px) var(--g)}
+.mag__it{display:grid;gap:16px;align-content:start}
+.mag__it--lead{grid-column:1/-1;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,3vw,56px);align-items:end;padding-bottom:clamp(36px,3.6vw,68px);border-bottom:1px solid var(--ln)}
+.mag__ph{display:block;aspect-ratio:4/3;overflow:hidden;background:#E4E4E5}
+.mag__it--lead .mag__ph{aspect-ratio:16/10}
+.mag__ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.mag__ph .ph{width:100%;height:100%;display:grid;place-items:center;color:#8a8b8e}
+.mag__it:hover .mag__ph img{transform:scale(1.03)}
+.mag__txt{display:grid;gap:10px;align-content:start}
+.mag__meta{display:flex;gap:12px;color:#707174}
+.mag__meta span{color:var(--ink)}
+.mag__h{font-family:var(--serif);font-style:italic;font-weight:400;font-synthesis:none;font-size:clamp(26px,2.1vw,40px);line-height:1.02;letter-spacing:-.015em}
+.mag__it--lead .mag__h{font-size:clamp(38px,4.2vw,80px);line-height:.96}
+.mag__h a{color:inherit;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s}
+.mag__h a:hover{background-size:100% 1px}
+.mag__ex{max-width:46ch;font-size:16px;line-height:1.45;color:#3E3F42}
+.mag__by{color:#707174}
+.mag__pg{display:flex;justify-content:space-between;align-items:center;margin-top:clamp(40px,4vw,72px);padding-top:16px;border-top:1px solid var(--ln)}
+.mag__pg a{color:var(--ink)}
+.mag__empty{padding:60px 0;font-size:20px}
+.art{background:var(--photo);color:var(--ink);padding:clamp(120px,11vw,200px) var(--m) clamp(64px,6vw,120px)}
+.art__head{max-width:1160px;margin:0 auto clamp(32px,3.4vw,64px);display:grid;gap:clamp(18px,1.8vw,32px)}
+.art__meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:#707174}
+.art__meta a{color:var(--ink);border-bottom:1px solid currentColor}
+.art__title{font-family:var(--serif);font-style:italic;font-weight:400;font-synthesis:none;font-size:clamp(44px,6.4vw,122px);line-height:.94;letter-spacing:-.025em;max-width:16ch;text-wrap:balance}
+.art__lead{max-width:34ch;font-size:clamp(20px,1.7vw,32px);line-height:1.22;letter-spacing:-.015em;color:#3E3F42}
+.art__by{color:#707174}
+.art__hero{max-width:1160px;margin:0 auto clamp(40px,4.4vw,84px)}
+.art__hero img{display:block;width:100%;height:auto;max-height:78vh;object-fit:cover}
+.art__body{max-width:680px;margin:0 auto;font-size:clamp(18px,1.2vw,21px);line-height:1.62;letter-spacing:-.005em}
+.art__body>*{margin:0 0 1.15em}
+.art__body>p:first-child::first-letter{float:left;font-family:var(--serif);font-style:italic;font-size:4.6em;line-height:.8;padding:.06em .08em 0 0}
+.art__body h2{margin:1.9em 0 .55em;font-family:var(--serif);font-style:italic;font-weight:400;font-synthesis:none;font-size:clamp(30px,2.5vw,46px);line-height:1.04;letter-spacing:-.015em}
+.art__body h3{margin:1.6em 0 .4em;font-stretch:112.5%;font-weight:500;font-size:1.1em;letter-spacing:-.02em}
+.art__body a{color:inherit;border-bottom:1px solid currentColor}
+.art__body ul,.art__body ol{padding-left:1.2em}
+.art__body ul{list-style:square}.art__body ol{list-style:decimal}
+.art__body li{margin-bottom:.4em}
+.art__body blockquote{margin:1.6em 0;padding:0 0 0 20px;border-left:2px solid var(--ink);font-family:var(--serif);font-style:italic;font-size:1.5em;line-height:1.18}
+.art__body img,.art__body figure{display:block;width:min(1000px,calc(100vw - 2*var(--m)));max-width:none;height:auto;margin:1.8em 0 1.8em 50%;transform:translateX(-50%)}
+.art__body figure img{width:100%;margin:0;transform:none}
+.art__body figcaption{margin-top:8px;font-family:var(--cap);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#707174}
+.art__foot{max-width:680px;margin:clamp(48px,5vw,96px) auto 0;padding-top:24px;border-top:1px solid var(--ink);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.art__author{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start;max-width:440px}
+.art__av{aspect-ratio:4/5;overflow:hidden;background:#E4E4E5}
+.art__av img{width:100%;height:100%;object-fit:cover;display:block}
+.art__av .ph{width:100%;height:100%;display:grid;place-items:center;color:#8a8b8e}
+.art__an{margin:6px 0;font-family:var(--serif);font-style:italic;font-size:26px;line-height:1}
+.art__ab{font-size:14px;line-height:1.45;color:#3E3F42}
+.art__more{max-width:1160px;margin:clamp(64px,6.4vw,120px) auto 0;padding-top:20px;border-top:1px solid var(--ln);display:grid;gap:24px}
+@media (max-width:900px){
+  .mag__head,.mag__it--lead{grid-template-columns:1fr}
+  .mag__grid{grid-template-columns:1fr}
+  .art__author{grid-template-columns:72px 1fr}
+}
+/* magazyn: tytuły szeryfem (wyższy priorytet niż ogólna reguła nagłówków) */
+.ml .mag .mag__title,.ml .mag__h,.ml .art .art__title,.ml .art__body h2{font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;font-synthesis:none}
+.ml .mag .mag__title{font-size:clamp(64px,10vw,190px);line-height:.86;letter-spacing:-.03em}
+.ml .mag__h{font-size:clamp(26px,2.1vw,40px);line-height:1.02;letter-spacing:-.015em}
+.ml .mag__it--lead .mag__h{font-size:clamp(38px,4.2vw,80px);line-height:.96}
+.ml .art .art__title{font-size:clamp(44px,6.4vw,122px);line-height:.94;letter-spacing:-.025em}
+.ml .art__body h2{font-size:clamp(30px,2.5vw,46px);line-height:1.04;letter-spacing:-.015em}
+
+/* ===== Strona oferty (sekcja ml-oferta) — spokojny, merytoryczny układ dla „Dla klubów” i „Zawodnicy”: bez sekcji pełnoekranowych, tekst w kolumnach, cienkie linie, akcent szeryfowy (Przemek, 5.12.2026) ===== */
+.of{background:var(--photo);color:var(--ink);padding:clamp(140px,12vw,220px) var(--m) clamp(48px,5vw,96px)}
+.of>*{max-width:1280px;margin-left:auto;margin-right:auto}
+.of__lbl{display:inline-flex;height:24px;padding:0 10px;align-items:center;background:var(--ln);color:var(--ink);margin-bottom:clamp(18px,1.8vw,30px)}
+.of__intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--g);align-items:start}
+.of__intro .of__lbl{grid-column:1/-1;justify-self:start}
+.ml .of__title{grid-column:1/-1;max-width:20ch;font-family:var(--sans);font-stretch:112.5%;font-weight:500;font-size:clamp(38px,4.6vw,86px);line-height:1;letter-spacing:-.04em;text-wrap:balance}
+.ml .of__title em,.ml .of__h em,.of__st em{font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;font-synthesis:none;letter-spacing:-.02em}
+.of__lead{grid-column:1;margin-top:clamp(24px,2.6vw,48px);max-width:40ch;font-size:clamp(18px,1.35vw,25px);line-height:1.3;letter-spacing:-.01em;color:#3E3F42}
+.of__cta{grid-column:1;display:flex;align-items:center;gap:22px;margin-top:clamp(24px,2.4vw,40px)}
+.of__lnk{font-family:var(--cap);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid currentColor;padding-bottom:2px}
+.of__facts{grid-column:2;grid-row:3/5;align-self:end;display:grid;grid-template-columns:1fr 1fr;gap:0 var(--g);border-top:1px solid var(--ink)}
+.of__facts div{padding:14px 0 16px;border-bottom:1px solid var(--ln)}
+.of__facts dt{color:#707174;margin-bottom:6px}
+.of__facts dd{font-stretch:112.5%;font-weight:500;font-size:clamp(17px,1.3vw,24px);line-height:1.1;letter-spacing:-.03em}
+.of__st{max-width:22ch;margin-top:clamp(96px,10vw,190px);margin-bottom:clamp(40px,4.4vw,80px);font-stretch:112.5%;font-weight:500;font-size:clamp(30px,3.3vw,62px);line-height:1.04;letter-spacing:-.04em;text-align:center;text-wrap:balance}
+.of__g--lead{max-width:880px;display:grid;gap:clamp(14px,1.4vw,24px)}
+.of__p{font-size:clamp(18px,1.35vw,25px);line-height:1.3;letter-spacing:-.01em;color:#77787B}
+.of__p b{font-weight:500;color:var(--ink)}
+.of__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--g);align-items:end;margin-top:clamp(96px,10vw,190px);padding-bottom:clamp(20px,2vw,36px);border-bottom:1px solid var(--ink);scroll-margin-top:120px}
+.of__head .of__lbl{grid-column:1/-1;justify-self:start}
+.ml .of__h{font-family:var(--sans);font-stretch:112.5%;font-weight:500;font-size:clamp(28px,2.7vw,50px);line-height:1.02;letter-spacing:-.04em;max-width:16ch;text-wrap:balance}
+.of__ht{max-width:42ch;font-size:16px;line-height:1.45;color:#3E3F42}
+.of__row{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.4fr) minmax(120px,auto);gap:0 var(--g);align-items:baseline;padding:clamp(18px,1.7vw,30px) 0;border-bottom:1px solid var(--ln);transition:background .2s}
+.of__row:hover{background:rgba(19,19,20,.03)}
+.of__n{color:#707174}
+.of__row h3,.of__step h3{font-stretch:112.5%;font-weight:500;font-size:clamp(19px,1.5vw,27px);line-height:1.1;letter-spacing:-.03em}
+.of__row p,.of__step p{font-size:16px;line-height:1.45;color:#3E3F42;max-width:52ch}
+.of__m{justify-self:end;text-align:right;color:var(--ink)}
+.of__g--step{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--g)}
+.of__step{display:grid;gap:10px;align-content:start;padding:clamp(18px,1.7vw,30px) 0 clamp(24px,2.4vw,44px);border-bottom:1px solid var(--ln)}
+.of__g--faq{max-width:880px;margin-left:auto;margin-right:0}
+.of>.of__g--faq{margin-left:auto;margin-right:auto;max-width:1280px;padding-left:calc(50% + var(--g) / 2 - 0px)}
+.of__g--faq details{border-bottom:1px solid var(--ln);box-shadow:none;background:none!important}
+.of__g--faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:0;font-stretch:112.5%;font-weight:500;font-size:clamp(17px,1.25vw,22px);letter-spacing:-.02em;cursor:pointer}
+.of__g--faq details p{padding:0 0 20px;max-width:56ch;font-size:16px;line-height:1.5;color:#3E3F42}
+@media (max-width:900px){
+  .of__intro,.of__head{grid-template-columns:1fr}
+  .of__facts{grid-column:1;grid-row:auto;margin-top:32px}
+  .of__row{grid-template-columns:40px 1fr;row-gap:6px}
+  .of__row p,.of__m{grid-column:2;justify-self:start;text-align:left}
+  .of__g--step{grid-template-columns:1fr}
+  .of>.of__g--faq{padding-left:0}
+}
+.of__step{padding-right:clamp(16px,2vw,40px)}
+
+
+/* ===== 6.12.2026 — strona główna: porządek i funkcje sekcji (bez powtórzeń) ===== */
+/* Marka: hasło + konkret + liczby w jednej sekcji */
+@media (min-width:901px){
+  .kv--marka .kv__txt p.body-l{grid-column:1/6;max-width:42ch}
+  .kv--marka .kv__txt .mi{grid-column:6/8}
+}
+.kv__facts{display:flex;align-items:flex-end;gap:clamp(28px,4vw,80px);margin-top:clamp(36px,3.6vw,68px)}
+.kv__facts .btn{margin-left:clamp(0px,1.5vw,28px)}
+@media (max-width:900px){.kv__facts{flex-wrap:wrap;gap:24px 40px}.kv__facts .btn{margin-left:0}}
+/* Sklep: zakładki dociągają karty z kolekcji */
+.cards{transition:opacity .25s}
+.cards.is-load{opacity:.35;pointer-events:none}
+/* Ludzie z maty: kolaż zamiast równej siatki (Przemek, 6.12.2026: „mozaika musi być bardziej zróżnicowana w formie”).
+   Kolumny różnej szerokości, z różnym przesunięciem od góry; w kolumnie kafle o różnych proporcjach, także po dwa obok siebie;
+   obok zdjęć kafle z tekstem (linki). Każde zdjęcie prowadzi do produktu. Zdjęcia w kolorze („Tak foty kolorowe”). */
+.magh .cat__head .lnk{grid-column:10/13;justify-self:end;align-self:start}
+.lzm{container-type:inline-size}
+.lzm__kol{--stp:clamp(18px,2.25cqw,40px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:start}
+.lzm__lane{grid-column:span var(--w,3);display:flex;flex-wrap:wrap;align-content:flex-start;gap:var(--g);min-width:0;margin-top:calc(var(--off,0) * var(--stp))}
+.lzm__k{position:relative;display:block;flex:0 0 100%;min-width:0;aspect-ratio:4/5;overflow:hidden;background:#161617;color:#fff}
+.lzm__k--half{flex-basis:calc(50% - var(--g) / 2)}
+.lzm__k--r-wysoki{aspect-ratio:2/3}
+.lzm__k--r-kwadrat{aspect-ratio:1/1}
+.lzm__k--r-poziomy{aspect-ratio:3/2}
+.lzm__k--r-panorama{aspect-ratio:2/1}
+.lzm__k--r-pasek{aspect-ratio:4/1}
+.lzm__k img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--out)}
+.lzm__cap{position:absolute;left:0;bottom:0;max-width:100%;display:flex;gap:10px;align-items:center;padding:7px 10px 6px;background:#0A0A0B;color:#EDEDED;white-space:nowrap;-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0);transition:clip-path .45s var(--out),-webkit-clip-path .45s var(--out)}
+.lzm__cap span{overflow:hidden;text-overflow:ellipsis}
+/* kafel z tekstem: mały napis u góry, duży na dole, strzałka w rogu */
+.lzm__k--txt{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(12px,1.1cqw,20px);background:var(--ink);color:#fff;transition:opacity .9s var(--out),transform .9s var(--out),background .3s,color .3s}
+.lzm__k--jasny{background:#F7F7F7;color:var(--ink)}
+.lzm__k--over{z-index:2;margin-top:calc(-1 * clamp(36px,4.6cqw,84px));box-shadow:0 0 0 var(--g) var(--beige,#EFEDE8)}
+.lzm__kl{display:flex;align-items:center;gap:8px}
+.lzm__kl::before{content:"";flex:none;width:6px;height:6px;background:var(--lime)}
+.lzm__kt{display:block;padding-right:1.5em;font-stretch:112.5%;font-weight:500;font-size:clamp(17px,1.75cqw,30px);line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere}
+.lzm__kt em{font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;font-synthesis:none;letter-spacing:-.02em}
+.lzm__ka{position:absolute;right:clamp(12px,1.1cqw,20px);bottom:clamp(12px,1.1cqw,20px);font-style:normal;font-size:clamp(16px,1.3cqw,22px);line-height:1;transition:transform .35s var(--out),color .2s}
+@media (hover:hover){
+  .lzm__k--ph:hover img,.lzm__k--ph:focus-visible img{transform:scale(1.04)}
+  .lzm__k--ph:hover .lzm__cap,.lzm__k--ph:focus-visible .lzm__cap{-webkit-clip-path:inset(0);clip-path:inset(0)}
+  .lzm__k--txt:hover .lzm__ka{transform:translate3d(5px,0,0);color:var(--lime)}
+  .lzm__k--jasny:hover{background:var(--ink);color:#fff}
+}
+@media (hover:none){.lzm__cap{-webkit-clip-path:none;clip-path:none}}
+@media (max-width:900px){
+  .magh .cat__head .lnk{grid-column:1/-1;justify-self:start}
+  /* tablet: dwie kolumny kolażu w rzędzie */
+  .lzm__lane--w2{grid-column:span 4}
+  .lzm__lane--w3{grid-column:span 6}
+  .lzm__lane--w4{grid-column:span 8}
+  .lzm__lane--w5,.lzm__lane--w6{grid-column:span 12}
+}
+@media (max-width:560px){
+  /* telefon: kolumny znikają, kafle układają się w dwóch rzędach — duże na całą szerokość, pozostałe parami */
+  .lzm__kol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lzm__lane{display:contents}
+  .lzm__k{grid-column:span 2}
+  .lzm__k--m1{grid-column:span 1;aspect-ratio:4/5}
+  .lzm__k--over{margin-top:0;box-shadow:none}
+  .lzm__kt{font-size:clamp(16px,4.6cqw,20px)}
+}
+
+/* karty: białe tło starych zdjęć produktowych zlewa się z kaflem */
+.card figure>img{mix-blend-mode:multiply}
+/* kategorie: zdjęcia produktów linii LIFE na jasnym kaflu; na czarnym (hover) znikają */
+.cat--under .cat__tile--life .cat__media{mix-blend-mode:multiply}
+.cat__tile .cat__media>img.cat__blend{object-fit:contain;object-position:50% 50%;padding:13% 20% 27%}
+.cat__tile:hover .cat__media>img.cat__blend,.cat__tile:focus-within .cat__media>img.cat__blend{opacity:0!important}
+/* kategorie: zdjęcia na całą kafel (po najechaniu na kategorię) w czerni i bieli, przyciemnione — lista zostaje czytelna */
+.cat__tile .cat__media>img.is-cover{filter:brightness(.58) contrast(1.08)}
+
+/* ===== 6.12.2026 — telefon: hero „film” i menu (układ 4) ===== */
+@media (max-width:900px){
+  /* hero: kadr na górze na całą szerokość, hasło na zdjęciu, pod spodem szary blok z danymi */
+  .hf{display:flex;flex-direction:column;height:auto;min-height:0}
+  .hf__stack{order:1;position:relative;height:74svh;min-height:420px}
+  .hf__it[data-pos="0"]{left:0;top:0;width:100%;height:100%}
+  .hf__left{order:2;position:relative;inset:auto;min-height:0;display:grid;gap:16px;padding:0 var(--m) 24px;background:#B6B6B7;transform:none!important;opacity:1!important}
+  .hf__lock{position:absolute;left:var(--m);top:auto;bottom:100%;transform:none;margin-bottom:18px;--u:11vw}
+  .hf__head{position:static;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline;justify-items:start;padding-top:14px}
+  .hf__head b,.hf__head>span:not(.hf__tick){justify-self:start}
+  .hf__head b{font-size:20px}
+  .hf__head>span:not(.hf__tick){font-size:12px}
+  .hf__head .hf__tick{grid-column:1/-1;order:3;width:auto;min-width:0;margin:10px calc(var(--m) * -1) 0;padding:0 var(--m);font-size:10px;line-height:1.6}
+  .hf__foot{position:static;height:auto;padding:0}
+  .hf__tiny{position:static;margin:0 0 10px;font-size:9px}
+  .hf__info{display:grid;gap:10px;font-size:clamp(15px,4.6vw,22px);line-height:1}
+  .hf__info p{white-space:normal}
+  .hf__sign{text-align:left}
+  .hf__play,.hf__cap,.hf__ctl{display:none}
+  /* menu otwarte: cały ekran */
+  body.ml-menu-3.ml-menu-4 .tag[data-open="true"]{width:100%;height:100dvh}
+  body.ml-menu-3.ml-menu-4 .tag[data-open="true"]::before{left:0;width:100%;height:100%}
+}
+@media (max-width:560px){
+  /* metka: bez dopisku „Fightwear Est. 2019”, całość pomniejszona tak, żeby mieściła się obok konta i koszyka */
+  body.ml-menu-3.ml-menu-4{--tz:.86}
+  body.ml-menu-3.ml-menu-4 .tag .tag__head::after{display:none}
+  body.ml-menu-3.ml-menu-4 .tag .tag__head{zoom:var(--tz)}
+  body.ml-menu-3.ml-menu-4 .tag[data-open="false"]{height:calc(89px * var(--tz))}
+  body.ml-menu-3.ml-menu-4 .tag[data-open="false"]::before{left:calc(82px * var(--tz));width:calc(196px * var(--tz));height:calc(56px * var(--tz))}
+}
+@media (max-width:374px){body.ml-menu-3.ml-menu-4{--tz:.8}}
+@media (max-width:345px){body.ml-menu-3.ml-menu-4{--tz:.7}}
+@media (max-width:900px){
+  html,body{overflow-x:clip}
+  .hf__left{z-index:6}
+  .hf__lock{--u:10.4vw}
+  .hf__info{font-size:3.45vw}
+  .hf__info p{white-space:nowrap}
+  .tri{zoom:.62}
+}
+@media (max-width:560px){
+  body.ml-menu-3.ml-menu-4 .tag .tag__head{grid-template-columns:82px 196px 0 44px}
+}
+@media (max-width:900px){
+  body.ml-menu-3.ml-menu-4 .tag .tag__menu{left:0;right:0;width:auto;padding:150px var(--m) 24px}
+}
+@media (max-width:900px){
+  body.ml-menu-3.ml-menu-4 .tag .tag__menu{max-width:none;height:100dvh}
+}
+@media (max-width:900px){
+  /* konto i koszyk zostają dostępne także nad otwartym menu */
+  .ubar{z-index:51}
+}
+
+/* widok zwężony: hero „film” zostaje na całą szerokość ekranu (kadr przy krawędzi, jak pasek przewijany) */
+body.ml-narrow .ml-nw > .hf:not(script):not(style){max-width:none}
+body.ml-narrow .hf .hf__lock{--u:calc(clamp(44px,5.7vw,112px) * var(--us,1))}
+@media (max-width:900px){body.ml-narrow .hf .hf__lock{--u:10.4vw}}
+/* marka: przycisk pod liczbami (nie wjeżdża w pasy zdjęcia, także w widoku zwężonym) */
+.kv__facts{flex-wrap:wrap}
+.kv__facts .btn{margin-left:0;margin-top:4px}
+.kv__facts::after{content:"";order:1;flex-basis:100%;height:0}
+.kv__facts .btn{order:2}
+
+/* ===== WZ-START: strony wizerunkowe — Dla klubów i Zawodnicy (sekcje ml-wz-*), 6.12.2026 ===== */
+.wz{container-type:inline-size}
+.wz .title em,.wz__st em{font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;font-synthesis:none;letter-spacing:-.02em}
+.wz .cat__head{margin-bottom:clamp(32px,3.6cqw,64px)}
+@media (min-width:900px){
+  .wz .cat__head h2{grid-column:1/6}
+  .wz .cat__head p{grid-column:7/11}
+}
+.wz .cat__head p{color:#55565A}
+.wz.dark .cat__head p{color:#9A9BA0}
+.wz__ph{position:relative;display:block;margin:0;overflow:hidden;background:rgba(19,19,20,.08)}
+/* zdjęcia w kolorze (Przemek, 6.12.2026: czarno-białe wyglądały „jak pogrzebowe”, a to ma być reklama) */
+.wz__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--out)}
+@media (hover:hover){.wz__ph:hover img{transform:scale(1.03)}}
+.wz__cap{position:absolute;left:0;bottom:0;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:26px;padding:0 10px;background:var(--ink);color:#fff;font-family:var(--cap);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
+.wz__cap::before{content:"";flex:none;width:6px;height:6px;background:var(--lime)}
+
+/* hero: czarna plansza, tytuł, zdjęcie na całą wysokość, fakty w stopce */
+.wzh{--ln:rgba(255,255,255,.12);position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto;column-gap:var(--g);min-height:100svh;padding:0 var(--gx);background:var(--black);color:#EDEDED;isolation:isolate;overflow:clip}
+.wzh::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(var(--ln),var(--ln)) var(--gx) 0/1px 100% no-repeat}
+.wzh__ph{grid-column:8/13;grid-row:1/3;position:relative;margin:0 calc(var(--gx) * -1) 0 0;overflow:hidden;background:#141415}
+.wzh__ph.rv{opacity:1;transform:none}
+.wzh__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transition:transform 2.4s var(--out)}
+.wzh__ph.in img{transform:none}
+.wzh__ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,10,11,.6) 0,rgba(10,10,11,0) 30%),linear-gradient(0deg,rgba(10,10,11,.35) 0,rgba(10,10,11,0) 24%)}
+.wzh__ph .wz__cap{left:auto;right:var(--gx);bottom:clamp(22px,2.4cqw,40px);background:#fff;color:var(--ink)}
+.wzh__in{grid-column:1/11;grid-row:1;position:relative;z-index:1;align-self:end;padding:clamp(150px,12cqw,210px) 0 clamp(28px,3.4cqw,64px)}
+.wzh__lbl{display:inline-flex;align-items:center;height:26px;padding:0 10px;margin-bottom:clamp(20px,2.3cqw,42px);background:rgba(255,255,255,.14);font-stretch:112.5%;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;line-height:26px;white-space:nowrap}
+.ml .wzh__h{font-size:min(5.2cqw,calc(65cqw / var(--w,12)));line-height:.95;letter-spacing:-.04em;text-transform:uppercase}
+.wzh__h.rv{opacity:1;transform:none}
+.wzh__ln{display:block;overflow:hidden;padding:.22em .1em .14em 0;margin:-.22em 0 -.14em}
+.wzh__ln>span{display:inline-block;transform:translate3d(0,115%,0);transition:transform 1.15s var(--out);transition-delay:calc(var(--i,0) * 90ms + 140ms)}
+.wzh__h.in .wzh__ln>span{transform:none}
+/* pierwsze wejście w sesji: tytuł i zdjęcie ruszają, gdy preloader zaczyna odsłaniać stronę */
+.pl-on .wzh__h.in .wzh__ln>span{transition-delay:calc(var(--i,0) * 90ms + 3s)}
+.pl-on .wzh__ph.in img{transition-delay:2.8s}
+.wzh__ln--s{font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;font-synthesis:none;text-transform:none;letter-spacing:-.03em}
+.wzh__row{display:grid;grid-template-columns:minmax(0,30em) auto;justify-content:start;align-items:end;gap:clamp(24px,3.4cqw,64px);margin-top:clamp(24px,2.8cqw,52px)}
+.wzh__lead{font-size:clamp(16px,1.12cqw,20px);line-height:1.45;color:rgba(237,237,237,.82)}
+.wzh__cta{display:flex;align-items:center;flex-wrap:wrap;gap:16px 22px}
+.wzh__facts{grid-column:1/8;grid-row:2;position:relative;z-index:1;display:grid;grid-template-columns:repeat(var(--f,4),minmax(0,1fr));border-top:1px solid var(--ln)}
+.wzh__facts>div{padding:14px 14px clamp(22px,2.4cqw,40px);border-left:1px solid var(--ln)}
+.wzh__facts>div:first-child{padding-left:10px;border-left:0}
+.wzh__facts dt{font-family:var(--cap);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8E8F93}
+.wzh__facts dd{margin-top:12px;font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;font-synthesis:none;font-size:clamp(26px,2.7cqw,50px);line-height:.98;letter-spacing:-.03em;text-wrap:balance}
+
+/* manifest: duże zdanie, wysokie zdjęcie, akapity */
+.wzm__in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr;gap:clamp(36px,4.6cqw,84px) var(--g)}
+.ml .wz__st{font-size:clamp(28px,3.5cqw,66px);line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
+.wzm__st{grid-column:7/13;grid-row:1}
+.wzm__ph{grid-column:1/6;grid-row:1/3;aspect-ratio:4/5}
+.wzm__leads{grid-column:7/13;grid-row:2;align-self:end;display:grid;grid-template-columns:repeat(var(--k,3),minmax(0,1fr));gap:0 var(--g)}
+.wzm--r .wzm__st,.wzm--r .wzm__leads{grid-column:1/7}
+.wzm--r .wzm__ph{grid-column:8/13}
+.wzm__lead{padding:14px 12px 0 0;border-top:1px solid currentColor}
+.wzm__lead .mi{display:block;margin-bottom:clamp(14px,1.6cqw,28px);color:var(--mute)}
+.ml .wzm__lead h3{font-size:clamp(17px,1.25cqw,22px);line-height:1.15;letter-spacing:-.02em}
+.wzm__lead p{margin-top:8px;font-size:15px;line-height:1.45;color:#3E3F42}
+.dark .wzm__lead p{color:#9A9BA0}
+
+/* oferta: plansza ze zdjęciem + lista pozycji */
+.wzo__in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:start}
+.wzo__stage{display:none}
+.wzo__list{grid-column:1/-1;list-style:none}
+.wzo__row{position:relative;display:grid;grid-template-columns:clamp(40px,4.2cqw,72px) minmax(0,1fr) auto;gap:0 var(--g);align-items:start;padding:clamp(22px,2.3cqw,42px) 0;border-top:1px solid var(--ln)}
+.wzo__row:last-child{border-bottom:1px solid var(--ln)}
+.wzo__row>.wzo__ph{grid-column:1/-1;position:relative;margin:0 0 18px;aspect-ratio:5/4;overflow:hidden;background:rgba(19,19,20,.08)}
+.wzo__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wzo__n{padding-top:.5em}
+.ml .wzo__row h3{font-size:clamp(21px,1.9cqw,34px);line-height:1.05;letter-spacing:-.03em}
+.wzo__row p{margin-top:10px;max-width:46ch;font-size:16px;line-height:1.45;color:#3E3F42}
+.dark .wzo__row p{color:#9A9BA0}
+.wzo__m{margin-top:.35em;padding:5px 9px 4px;border:1px solid rgba(19,19,20,.32);font-family:var(--cap);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
+.dark .wzo__m{border-color:rgba(255,255,255,.3)}
+.wzo__foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:clamp(24px,2.6cqw,48px)}
+.wzo__foot p{max-width:52ch;font-size:15px;line-height:1.45;color:#55565A}
+@media (min-width:900px){
+  .wzo--js .wzo__stage{display:block;grid-column:1/6;position:sticky;top:clamp(100px,7cqw,124px);aspect-ratio:4/5;max-height:calc(100svh - 148px);overflow:hidden;background:rgba(19,19,20,.08)}
+  .wzo--js .wzo__list{grid-column:7/13}
+  .wzo__stage .wzo__ph{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .7s var(--out)}
+  .wzo__stage .wzo__ph.is-on{opacity:1;z-index:1}
+  .wzo__stage .wzo__ph img{transform:scale(1.06);transition:transform 1.5s var(--out)}
+  .wzo__stage .wzo__ph.is-on img{transform:none}
+  .wzo__count{position:absolute;z-index:2;left:0;bottom:0;display:flex;align-items:center;height:26px;padding:0 10px;background:var(--ink);color:#fff}
+  .wzo__count b{font-weight:inherit;color:var(--lime)}
+  .wzo--js .wzo__row::before{content:"";position:absolute;left:0;top:-1px;width:0;height:1px;background:currentColor;transition:width .8s var(--out)}
+  .wzo--js .wzo__row.is-on::before{width:100%}
+  .wzo--js .wzo__row.is-on .wzo__m{background:var(--ink);border-color:var(--ink);color:#fff}
+  .wzo--js.dark .wzo__row.is-on .wzo__m{background:#fff;border-color:#fff;color:var(--ink)}
+  .wzo--js .wzo__row .wzo__n::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;background:var(--lime);outline:1px solid rgba(19,19,20,.5);opacity:0;transform:scale(.4);transition:opacity .3s,transform .4s var(--out)}
+  .wzo--js .wzo__row.is-on .wzo__n::before{opacity:1;transform:none}
+}
+
+/* kroki: rząd numerów szeryfem */
+.wzk__list{display:grid;grid-template-columns:repeat(var(--k,6),minmax(0,1fr));list-style:none;border-top:1px solid var(--ln)}
+@media (min-width:1101px){
+  /* wysoka plansza: numer u góry komórki, tytuł i zdanie na dole (jak siatka „Co dostajesz” na stronie głównej) */
+  .wzk{display:flex;flex-direction:column}
+  .wzk__list{flex:1;min-height:clamp(300px,24cqw,440px);border-bottom:1px solid var(--ln)}
+  .wzk__s{display:flex;flex-direction:column;padding-bottom:clamp(16px,1.6cqw,28px)}
+  .wzk__s .wzk__n{margin-bottom:auto;padding-bottom:clamp(40px,4cqw,72px)}
+  .wzk__s p{min-height:calc(3 * 1.45em)}
+}
+.wzk__s{position:relative;padding:clamp(18px,1.7cqw,30px) clamp(12px,1.3cqw,24px) 0;border-left:1px solid var(--ln)}
+.wzk__s:first-child{padding-left:10px;border-left:0}
+.wzk__s::before{content:"";position:absolute;left:-1px;top:-5px;width:1px;height:9px;background:currentColor}
+.wzk__s:first-child::before{left:0}
+.wzk__n{display:block;margin-bottom:clamp(30px,4.4cqw,84px);font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;font-synthesis:none;font-size:clamp(48px,4.7cqw,90px);line-height:.9;letter-spacing:-.03em;transition:color .3s}
+.ml .wzk__s h3{font-size:clamp(18px,1.35cqw,24px);line-height:1.1;letter-spacing:-.02em}
+.wzk__s p{margin-top:10px;font-size:15px;line-height:1.45;color:#3E3F42}
+.dark .wzk__s p{color:#9A9BA0}
+@media (hover:hover){.dark .wzk__s:hover .wzk__n{color:var(--lime)}}
+
+/* kroki jako kafle (Przemek, 6.12.2026: „6 kroków — kafle”): kafel ze zdjęciem albo gładki, numer u góry, tytuł i zdanie na dole */
+.wzk__tiles{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:var(--g);list-style:none}
+.wzk__t{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(48px,6cqw,110px);min-height:clamp(250px,21cqw,370px);padding:clamp(14px,1.25cqw,22px);overflow:hidden;isolation:isolate;background:rgba(19,19,20,.06);transition:background .35s,color .35s}
+.dark .wzk__t{background:#1B1B1D}
+@media (min-width:1101px){
+  /* jeden rząd kafli (do czterech kroków): wyższe kafle, tytuły na jednej linii */
+  .wzk--few .wzk__t{min-height:clamp(300px,27cqw,470px)}
+  .wzk__tb p{min-height:calc(2 * 1.45em)}
+}
+.wzk__tn{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;font-synthesis:none;font-size:clamp(44px,4.2cqw,80px);line-height:.86;letter-spacing:-.03em;transition:color .3s}
+.ml .wzk__tb h3{font-size:clamp(20px,1.65cqw,29px);line-height:1.08;letter-spacing:-.03em}
+.wzk__tb p{margin-top:8px;max-width:34ch;font-size:15px;line-height:1.45;color:#3E3F42;transition:color .35s}
+.dark .wzk__tb p{color:#9A9BA0}
+.wzk__t--ph{background:#141415;color:#fff}
+.wzk__tph{position:absolute;inset:0;z-index:-2;margin:0}
+.wzk__tph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--out)}
+.wzk__t--ph::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,rgba(10,10,11,.92) 0,rgba(10,10,11,.5) 40%,rgba(10,10,11,0) 66%),linear-gradient(180deg,rgba(10,10,11,.62) 0,rgba(10,10,11,0) 40%)}
+.wzk__t--ph .wzk__tb p,.dark .wzk__t--ph .wzk__tb p{color:rgba(255,255,255,.86)}
+@media (hover:hover){
+  .wzk__t--ph:hover .wzk__tph img{transform:scale(1.05)}
+  .wzk__t--ph:hover .wzk__tn{color:var(--lime)}
+  .wzk__t:not(.wzk__t--ph):hover{background:var(--ink);color:#fff}
+  .wzk__t:not(.wzk__t--ph):hover .wzk__tn{color:var(--lime)}
+  .wzk__t:not(.wzk__t--ph):hover .wzk__tb p{color:rgba(255,255,255,.8)}
+  .dark .wzk__t:not(.wzk__t--ph):hover{background:#fff;color:var(--ink)}
+  .dark .wzk__t:not(.wzk__t--ph):hover .wzk__tn{color:var(--ink)}
+  .dark .wzk__t:not(.wzk__t--ph):hover .wzk__tb p{color:#3E3F42}
+}
+
+/* zestawy: karty z ubraniami obok siebie */
+.wzs__grid{display:grid;grid-template-columns:repeat(var(--k,3),minmax(0,1fr));gap:var(--g)}
+.wzs__c{display:flex;flex-direction:column;background:#F7F7F7;color:var(--ink)}
+.wzs__top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;padding:12px 16px}
+.wzs__badge{padding:4px 8px 3px;background:var(--lime);color:var(--ink);font-family:var(--cap);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+.wzs__ph{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;padding:0 7%;overflow:hidden}
+.wzs__ph img{flex:none;width:44%;height:auto;max-height:92%;object-fit:contain;mix-blend-mode:multiply;transition:transform .7s var(--out);transition-delay:calc(var(--j,0) * 40ms)}
+.wzs__ph img+img{margin-left:-4%}
+.wzs__ph--1 img{width:52%}
+.wzs__ph--3 img{width:38%}.wzs__ph--3 img+img{margin-left:-7%}
+.wzs__ph--4 img{width:33%}.wzs__ph--4 img+img{margin-left:-10.5%}
+.wzs__ph--5 img{width:29%}.wzs__ph--5 img+img{margin-left:-11.5%}
+.wzs__ph--6 img{width:26%}.wzs__ph--6 img+img{margin-left:-11.4%}
+@media (hover:hover){.wzs__c:hover .wzs__ph img{transform:translate3d(0,-6px,0)}}
+.wzs__b{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:18px 16px 18px;border-top:1px solid rgba(19,19,20,.1)}
+.ml .wzs__b h3{font-size:clamp(20px,1.6cqw,28px);line-height:1.08;letter-spacing:-.03em;max-width:18ch}
+.wzs__b p{margin:10px 0 22px;max-width:40ch;font-size:15px;line-height:1.45;color:#3E3F42}
+.wzs__b .lnk{margin-top:auto}
+.wzs__note,.wzt__note{margin-top:clamp(18px,1.8cqw,30px);max-width:60ch;font-size:14px;line-height:1.45;color:#6A6B70}
+.dark .wzs__note,.dark .wzt__note{color:#9A9BA0}
+
+/* kafle: wysokie zdjęcia z dużym tytułem */
+.wzt__grid{display:grid;grid-template-columns:repeat(var(--k,4),minmax(0,1fr));gap:var(--g)}
+.wzt__c{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/4.2;overflow:hidden;background:#141415;color:#fff;isolation:isolate}
+.wzt__c figure{position:absolute;inset:0;z-index:-2;margin:0}
+.wzt__c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--out)}
+.wzt__c::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,rgba(10,10,11,.92) 0,rgba(10,10,11,.35) 46%,rgba(10,10,11,0) 70%)}
+@media (hover:hover){.wzt__c:hover img{transform:scale(1.04)}}
+.wzt__n{position:absolute;left:0;top:0;display:flex;align-items:center;height:26px;padding:0 10px;background:var(--lime);color:var(--ink)}
+.wzt__b{padding:clamp(14px,1.2cqw,22px)}
+.ml .wzt__c h3{font-family:"ML Wide",var(--sans);font-style:italic;font-weight:900;font-stretch:normal;font-synthesis:none;font-size:clamp(20px,2.15cqw,42px);line-height:.94;letter-spacing:-.045em;text-transform:uppercase}
+.wzt__c p{margin-top:10px;max-width:28ch;font-size:15px;line-height:1.4;color:rgba(255,255,255,.84)}
+
+/* galeria: realizacje i team */
+.wzg__grid{display:grid;grid-template-columns:repeat(var(--k,3),minmax(0,1fr));gap:clamp(20px,2cqw,36px) var(--g)}
+.wzg__it{margin:0}
+.wzg__it .wz__ph{aspect-ratio:4/5}
+.wzg__it figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:12px}
+.wzg__it figcaption b{font-stretch:112.5%;font-weight:500;font-size:clamp(17px,1.25cqw,22px);letter-spacing:-.02em}
+.wzg__it figcaption .mi{color:var(--mute);text-align:right}
+
+/* pytania: tekst pod tytułem */
+.wzq .faq__l p{margin-top:14px;max-width:34ch;color:#55565A}
+
+@media (max-width:1200px){
+  /* manifest: akapity jeden pod drugim (tytuł po lewej, tekst po prawej), bo trzy wąskie kolumny źle się czytają */
+  .wzm__leads{grid-template-columns:minmax(0,1fr)}
+  .wzm__lead{display:grid;grid-template-columns:28px minmax(0,11em) minmax(0,1fr);gap:0 12px;align-items:baseline;padding:14px 0 16px}
+  .wzm__lead .mi{margin:0}
+  .wzm__lead p{margin:0}
+}
+@media (max-width:1100px){
+  /* kroki w kilku rzędach: każda komórka ma własną linię u góry */
+  .wzk__list{grid-template-columns:repeat(3,minmax(0,1fr));border-top:0}
+  .wzk .wzk__s{padding-bottom:clamp(24px,3.4cqw,44px);border-top:1px solid var(--ln)}
+  .wzk .wzk__s::before{display:none}
+  .wzk .wzk__s:nth-child(3n+1){padding-left:10px;border-left:0}
+  .wzk--few .wzk__list{grid-template-columns:repeat(var(--k,4),minmax(0,1fr))}
+  .wzk--few .wzk__s:nth-child(3n+1){padding-left:clamp(12px,1.3cqw,24px);border-left:1px solid var(--ln)}
+  .wzk--few .wzk__s:first-child{padding-left:10px;border-left:0}
+  .wzt__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wzk__tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:899px){
+  .wzh{display:flex;flex-direction:column;min-height:0}
+  .wzh__ph{order:0;flex:none;height:66svh;margin:0 calc(var(--gx) * -1)}
+  .wzh__ph::after{background:linear-gradient(0deg,#0A0A0B 0,rgba(10,10,11,.72) 26%,rgba(10,10,11,0) 62%)}
+  .wzh__ph .wz__cap{display:none}
+  .wzh__in{order:1;margin-top:-24svh;padding:0 0 30px}
+  .ml .wzh__h{font-size:min(13.5cqw,calc(88cqw / var(--w,12)))}
+  .wzh__row{grid-template-columns:minmax(0,1fr);gap:22px}
+  .wzh__facts{order:2;grid-template-columns:minmax(0,1fr);margin-bottom:6px}
+  .wzh__facts>div,.wzh__facts>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0 12px;border-left:0}
+  .wzh__facts>div+div{border-top:1px solid var(--ln)}
+  .wzh__facts dd{margin:0;font-size:clamp(24px,7.4cqw,34px);text-align:right}
+  .wz .cat__head p{padding-left:10px}
+  .wzm__in{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:28px}
+  .wzm__st,.wzm__ph,.wzm__leads,.wzm--r .wzm__st,.wzm--r .wzm__ph,.wzm--r .wzm__leads{grid-column:1;grid-row:auto}
+  .ml .wz__st{font-size:clamp(28px,8.6cqw,46px)}
+  .wzm__leads{grid-template-columns:minmax(0,1fr);gap:0}
+  .wzm__lead{grid-template-columns:28px minmax(0,1fr);padding:14px 0 20px}
+  .wzm__lead p{grid-column:2;margin-top:6px}
+  .wzk .wzk__list,.wzk--few .wzk__list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wzk .wzk__list .wzk__s{padding-left:clamp(12px,1.3cqw,24px);border-left:1px solid var(--ln)}
+  .wzk .wzk__list .wzk__s:nth-child(2n+1){padding-left:10px;border-left:0}
+  .wzs__grid{grid-template-columns:minmax(0,1fr)}
+  .wzg__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .wzk .wzk__list,.wzk--few .wzk__list{grid-template-columns:minmax(0,1fr)}
+  .wzk .wzk__list .wzk__s,.wzk .wzk__list .wzk__s:nth-child(2n+1){display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:12px;padding:16px 0 18px;border-left:0;border-top:1px solid var(--ln)}
+  .wzk__n{grid-row:1/3;margin:0;font-size:52px}
+  .wzk__s p{grid-column:2;margin-top:6px}
+  .wzk__tiles{grid-template-columns:minmax(0,1fr)}
+  .wzk__t{min-height:230px;gap:36px}
+  .wzk__t--ph{min-height:300px}
+  .wzo__row{grid-template-columns:34px minmax(0,1fr)}
+  .wzo__m{grid-column:2;justify-self:start;margin-top:14px}
+}
+@media (max-width:560px){
+  .wzt__grid{grid-template-columns:minmax(0,1fr)}
+  .wzt__c{aspect-ratio:4/4.4}
+  .ml .wzt__c h3{font-size:clamp(26px,8.4cqw,38px)}
+  .wzg__grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  .wzh__ln>span,.wzh__ph img{transform:none!important;transition:none!important}
+}
+/* ===== WZ-END ===== */
+
+/* hasło w hero i w sekcji marki: bloki nachodzą na siebie o 1 px (Przemek, 6.12.2026: „bez tych 1px odstępów”).
+   Bloki stoją na ułamkowych pozycjach pikseli (wysokości liczone z --u, hasło w hero wyśrodkowane przez transform),
+   więc na styku prześwitywało tło. */
+.kv__lock .kv__bar--wide{margin-top:-1px}
+.kv__lock .kv__est,.hf__lock .hf__ox{margin-top:-1px}
