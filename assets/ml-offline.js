@@ -32,3 +32,19 @@
   };
 })();
 ;(function(){document.addEventListener('submit',function(e){e.preventDefault();alert('Podgląd layoutu — formularze są nieaktywne.');},true);})();
+;/* warstwa cienia pod zdjęciem produktu: osobny plik <uchwyt>__cien.webp, czarny z alfą = mnożenie */
+(function(){
+  var RX=/assets\/produkty\/([^\/?#]+?)(@800)?\.webp/;
+  function sh(img){
+    if(img.__sh) return; var src=img.getAttribute('src')||''; var m=src.match(RX); if(!m) return; img.__sh=1;
+    var u='assets/produkty/'+m[1]+'__cien'+(m[2]||'')+'.webp';
+    var cs=getComputedStyle(img);
+    img.style.backgroundImage='url("'+u+'")'; img.style.backgroundRepeat='no-repeat';
+    img.style.backgroundOrigin='content-box'; img.style.backgroundClip='content-box';
+    img.style.backgroundSize=(cs.objectFit==='cover')?'cover':'contain';
+    img.style.backgroundPosition=cs.objectPosition||'50% 50%';
+  }
+  function all(root){ (root.querySelectorAll?root:document).querySelectorAll('img').forEach(sh); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){all(document)}); else all(document);
+  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes&&m.addedNodes.forEach(function(n){if(n.nodeType===1){ if(n.tagName==='IMG') sh(n); else all(n);}});});}).observe(document.documentElement,{childList:true,subtree:true});
+})();
