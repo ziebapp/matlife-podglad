@@ -178,7 +178,22 @@
 
 
 
-<meta name="shopify-y" content="00000000-0000-0000-5000-000000000000" data-expiration="1828197459000"><meta name="shopify-s" content="00000000-0000-0000-5000-000000000000" data-expiration="1796641659000"><meta name="request-id" content="8c9c3d35-5ea6-4a2b-b207-d498f8d689cc-1796639859"        ></head>
+<meta name="shopify-y" content="00000000-0000-0000-5000-000000000000" data-expiration="1828197459000"><meta name="shopify-s" content="00000000-0000-0000-5000-000000000000" data-expiration="1796641659000"><meta name="request-id" content="8c9c3d35-5ea6-4a2b-b207-d498f8d689cc-1796639859"        ><style>
+#top .door{background:var(--white);position:relative}
+.door--split .door__hit{position:absolute;inset:0;border-radius:inherit;z-index:1}
+.door__sub{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.door__mini{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:84px;padding:12px 14px;border-radius:var(--r);background:var(--paper);color:var(--ink);transition:background .3s,color .3s}
+.door__mini b{font-weight:500;font-size:clamp(17px,1.25vw,22px);line-height:1;letter-spacing:-.02em}
+.door--split:hover .door__mini{background:#1F1F1F;color:var(--white)}
+.door--split:has(.door__mini:hover){background:var(--white)!important;color:var(--ink)}
+.door--split:has(.door__mini:hover) p{color:var(--mute)}
+.door--split .door__mini:hover{background:var(--ink);color:var(--white)}
+#c1.is-set{outline:2px solid var(--lime);outline-offset:2px;transition:outline-color .6s}
+</style>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest('[data-temat]');if(!a)return;var sel=document.getElementById('c1');if(!sel)return;sel.value=a.getAttribute('data-temat');sel.dispatchEvent(new Event('change',{bubbles:true}));sel.classList.add('is-set');setTimeout(function(){sel.classList.remove('is-set')},1600);});
+</script>
+</head>
 
   <body class="ml tpl-page tpl-page-contact">
     <a class="vh" href="#main">Przejdź do treści</a>
@@ -260,8 +275,7 @@
       <div class="menu__promo" style="--i:1"><span class="mi" aria-hidden="true"></span><div><a href="sklep.html#kimona">Kimona</a><a href="sklep.html#rashguardy">Rashguardy</a><a href="sklep.html#bluzy">Bluzy</a><a href="sklep.html">Nowości</a></div></div>
       <a href="kluby.html" style="--i:2"><span class="mi">02</span>Kluby<em></em></a>
       <a href="zawodnicy.html" style="--i:3"><span class="mi">03</span>Zawodnicy<em></em></a>
-      <a href="o-nas.html" style="--i:4"><span class="mi">04</span>O nas<em></em></a>
-      <a href="kontakt.html" style="--i:5"><span class="mi">05</span>Kontakt<em></em></a>
+      <a href="kontakt.html" style="--i:4"><span class="mi">04</span>Kontakt<em></em></a>
     </div>
     <div class="menu__side">
       <div><h4><i class="mk mk-o"></i>On mat [MAT]</h4><ul><li><a href="sklep.html#kimona">Kimona</a></li><li><a href="sklep.html#rashguardy">Rashguardy</a></li><li><a href="sklep.html#spodenki">Spodenki</a></li><li><a href="sklep.html#pasy">Pasy</a></li></ul></div>
@@ -280,7 +294,7 @@
 
 </div>
 <!-- END sections: ml-header-group --><main id="main">
-      <div id="shopify-section-template--33364677853524__ml-kontakt-01-top" class="shopify-section"><header class="phero beige" id="top" data-tone="ink" style="min-height:auto;padding-bottom:var(--g)">
+      <div id="shopify-section-template--33364677853524__ml-kontakt-01-top" class="shopify-section"><header class="phero paper" id="top" data-tone="ink" style="min-height:auto;padding-bottom:var(--g)">
   <div class="phero__top mi"><span class="eyebrow"><i class="sq"></i>Kontakt</span><span>matlife.pl / kontakt</span></div>
   <div class="grid phero__main">
     <div class="phero__txt">
@@ -289,9 +303,9 @@
     </div>
   </div>
   <div class="doors">
-    <a class="door rv" href="#formularz"><div class="door__top mi"><span>01</span><span>↓</span></div><div><h3>Sklep i zamówienia</h3><p style="margin-top:10px">Rozmiar, dostawa, zwrot albo wymiana.</p></div></a>
-    <a class="door rv" href="kluby.html#formularz" style="--i:1"><div class="door__top mi"><span>02</span><span>→</span></div><div><h3>Kluby</h3><p style="margin-top:10px">Zapytanie o odzież, sprzęt i wizerunek dla klubu.</p></div></a>
-    <a class="door rv" href="zawodnicy.html#zgloszenie" style="--i:2"><div class="door__top mi"><span>03</span><span>→</span></div><div><h3>Zawodnicy</h3><p style="margin-top:10px">Zgłoszenie do teamu z nagraniem wideo.</p></div></a>
+    <div class="door door--split rv"><a class="door__hit" href="#formularz" data-temat="Zamówienie" aria-label="Sklep i zamówienia — napisz w sprawie zamówienia"></a><div class="door__top mi"><span>01</span><span>↓</span></div><div><h3>Sklep i zamówienia</h3><p style="margin-top:10px">Rozmiar, dostawa, status zamówienia.</p><div class="door__sub"><a class="door__mini" href="#formularz" data-temat="Zwrot lub wymiana"><span class="mi">01.1</span><b>Zwrot</b></a><a class="door__mini" href="#formularz" data-temat="Reklamacja"><span class="mi">01.2</span><b>Reklamacja</b></a></div></div></div>
+    <a class="door rv" href="#formularz" data-temat="Kluby" style="--i:1"><div class="door__top mi"><span>02</span><span>↓</span></div><div><h3>Kluby</h3><p style="margin-top:10px">Zapytanie o odzież, sprzęt i wizerunek dla klubu.</p></div></a>
+    <a class="door rv" href="#formularz" data-temat="Zawodnicy" style="--i:2"><div class="door__top mi"><span>03</span><span>↓</span></div><div><h3>Zawodnicy</h3><p style="margin-top:10px">Zgłoszenie do teamu z nagraniem wideo.</p></div></a>
   </div>
 </header>
 
@@ -305,7 +319,7 @@
     </div>
     <form method="post" action="#" id="ml-form-kontakt" accept-charset="UTF-8" class="form fwrap__r"><input type="hidden" name="form_type" value="contact" /><input type="hidden" name="utf8" value="✓" />
 <input type="hidden" name="contact[Formularz]" value="Kontakt">
-      <div class="fld fld--full"><label for="c1">Temat</label><select id="c1" name="contact[Temat]"><option>Zamówienie</option><option>Zwrot lub wymiana</option><option>Dobór rozmiaru</option><option>Współpraca</option><option>Inna sprawa</option></select></div>
+      <div class="fld fld--full"><label for="c1">Temat</label><select id="c1" name="contact[Temat]"><option>Zamówienie</option><option>Zwrot lub wymiana</option><option>Reklamacja</option><option>Dobór rozmiaru</option><option>Kluby</option><option>Zawodnicy</option><option>Współpraca</option><option>Inna sprawa</option></select></div>
       <div class="fld"><label for="c2">Imię</label><input id="c2" type="text" autocomplete="given-name" name="contact[name]"></div>
       <div class="fld"><label for="c3">E-mail</label><input id="c3" type="email" autocomplete="email" name="contact[email]" required></div>
       <div class="fld fld--full"><label for="c4">Numer zamówienia</label><input id="c4" type="text" name="contact[Numer zamówienia]"><small>Opcjonalnie.</small></div>
@@ -334,7 +348,7 @@
   <div class="grid foot__top">
     <div class="foot__say"><p>Zawsze tam, gdzie walczysz.</p><a class="lnk" href="kontakt.html">Napisz do nas</a></div>
     <div class="foot__col"><h4>Sklep</h4><a href="sklep.html#mat">On mat</a><a href="sklep.html#life">Off mat</a><a href="sklep.html#kimona">Kimona</a><a href="index.html#pytania">Pytania</a></div>
-    <div class="foot__col"><h4>Marka</h4><a href="o-nas.html">O nas</a><a href="zawodnicy.html">Zawodnicy</a><a href="kontakt.html">Kontakt</a></div>
+    <div class="foot__col"><h4>Marka</h4><a href="zawodnicy.html">Zawodnicy</a><a href="kontakt.html">Kontakt</a></div>
     <div class="foot__col"><h4>Współpraca</h4><a href="kluby.html">Dla klubów</a><a href="kluby.html#formularz">Zapytanie dla klubu</a><a href="zawodnicy.html#zgloszenie">Zgłoszenie zawodnika</a></div>
   </div>
   <div class="teeth" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
