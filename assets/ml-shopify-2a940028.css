@@ -1700,3 +1700,6 @@ body.ml-narrow .hf .hf__lock{--u:calc(clamp(44px,5.7vw,112px) * var(--us,1))}
    więc na styku prześwitywało tło. */
 .kv__lock .kv__bar--wide{margin-top:-1px}
 .kv__lock .kv__est,.hf__lock .hf__ox{margin-top:-1px}
+
+/* apla pod hasłem w hero: szerokość wg treści także w Safari (bez justify-self w bloku) */
+.hf__ox{width:fit-content}
