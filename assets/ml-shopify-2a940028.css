@@ -1703,3 +1703,9 @@ body.ml-narrow .hf .hf__lock{--u:calc(clamp(44px,5.7vw,112px) * var(--us,1))}
 
 /* apla pod hasłem w hero: szerokość wg treści także w Safari (bez justify-self w bloku) */
 .hf__ox{width:fit-content}
+
+/* przycisk SKLEP pod logo: cały zielony (napis i pole ze strzałką), strzałka czarna */
+body.ml-menu-3.ml-menu-4 .tag .tag__row a:nth-of-type(1),body.ml-menu-3.ml-menu-4 .tag[data-open="false"] .tag__row a:nth-of-type(1),body.ml-menu-3.ml-menu-4 .tag[data-open="true"] .tag__row a:nth-of-type(1){background:var(--lime);color:var(--ink)}
+body.ml-menu-3.ml-menu-4 .tag .tag__row a:nth-of-type(1)::after{background:var(--ink)}
+body.ml-menu-3.ml-menu-4 .tag .tag__row a:nth-of-type(1):hover,body.ml-menu-3.ml-menu-4 .tag[data-open="false"] .tag__row a:nth-of-type(1):hover,body.ml-menu-3.ml-menu-4 .tag[data-open="true"] .tag__row a:nth-of-type(1):hover{background:linear-gradient(var(--ink),var(--ink)) right center/33px 100% no-repeat var(--lime);color:var(--ink)}
+body.ml-menu-3.ml-menu-4 .tag .tag__row a:nth-of-type(1):hover::after{background:var(--lime)}
