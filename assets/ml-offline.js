@@ -48,3 +48,14 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){all(document)}); else all(document);
   new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes&&m.addedNodes.forEach(function(n){if(n.nodeType===1){ if(n.tagName==='IMG') sh(n); else all(n);}});});}).observe(document.documentElement,{childList:true,subtree:true});
 })();
+
+/* proxy zdjęć: gdy ramka urośnie (hover, pełny ekran, zmiana układu), sizes = realna szerokość,
+   więc przeglądarka dociąga większy plik z srcset tylko wtedy, kiedy jest potrzebny */
+(function(){
+  if(!('ResizeObserver' in window)) return;
+  var ro=new ResizeObserver(function(es){ es.forEach(function(e){ var im=e.target, w=Math.ceil(im.getBoundingClientRect().width);
+    if(w<2) return; var cur=parseInt(im.dataset.szw||'0',10); if(w>cur){ im.dataset.szw=w; im.sizes=w+'px'; } }); });
+  function watch(root){ (root.querySelectorAll?root:document).querySelectorAll('img[srcset]').forEach(function(im){ if(!im.__ro){ im.__ro=1; ro.observe(im); } }); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){watch(document)}); else watch(document);
+  new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType===1){ if(n.tagName==='IMG'&&n.srcset&&!n.__ro){n.__ro=1;ro.observe(n);} else watch(n); } }); }); }).observe(document.documentElement,{childList:true,subtree:true});
+})();
