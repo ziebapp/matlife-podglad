@@ -1764,3 +1764,60 @@ body.ml-menu-3.ml-menu-4 .tag .tag__row a:nth-of-type(1):hover::after{background
   .hf:has(.hfc:not([hidden])) .hf__lock{margin-bottom:calc(18px + var(--hfch) - var(--u) * .66)}
 }
 @media (prefers-reduced-motion:reduce){.hfc__img img{transition:none}}
+
+/* ===== HOME V2 · 01 — „O marce” + „Bez obietnic” jako jedna sekcja w dwóch częściach (11.12.2026) =====
+   Część 1: hasło RESPECT / THE GRIND przypięte po lewej zjeżdża na sam dół części, tekst po prawej przewija się,
+   na dole po prawej, w jednej linii z hasłem, odręczny podpis MatLife (rysuje się przy zjeździe w dół).
+   Część 2: zaraz pod hasłem, w tym samym lewym marginesie, „Bez obietnic” i jeden rząd czterech kafli A4 w poziomie.
+   Telefon: tekst, potem hasło z podpisem, potem kafle jeden pod drugim, zapalane po kolei. */
+.mz{--mzu:clamp(44px,5.8vw,112px);--mzt:112px;--mzsig:clamp(124px,9.72vw,152px)}
+.mz__a{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:start;min-height:max(440px,calc(75vh - 134px))}
+.mz__lock{grid-column:1/8;position:sticky;top:var(--mzt);z-index:2}
+.mz__r{grid-column:8/13;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--g);row-gap:clamp(28px,2.5vw,44px);align-content:start;padding-bottom:calc(var(--mzu) * 1.45)}
+.mz__flav{grid-column:1/4;margin:0;max-width:13em;color:var(--ink);text-align:justify;text-align-last:justify}
+.mz__copy{grid-column:1/6;margin:0;max-width:27ch;font-size:clamp(20px,1.75vw,32px);font-weight:500;line-height:1.22;letter-spacing:-.03em}
+.mz .num{grid-column:1/3;align-self:end}
+.mz .num span{color:#55565A}
+.mz__ph{grid-column:3/6;position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;background:var(--belt)}
+.mz__ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:grayscale(1) contrast(1.05)}
+.mz__ph figcaption{position:absolute;left:0;bottom:0;padding:5px 8px 4px;background:var(--black);color:#EDEDED}
+/* podpis: środek na wysokości belki THE GRIND, gdy hasło stoi już na dole części */
+.mz__sig{position:absolute;right:0;bottom:calc(var(--mzu) * .785 - var(--mzsig) * .2);width:var(--mzsig);color:var(--ink);pointer-events:none}
+.mz__sig svg{display:block;width:100%;height:auto;overflow:visible}
+.mz__sig path{stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1.02;stroke-dashoffset:1.02}
+.mz__sig.is-draw path{animation:mz-sig var(--t,1.2s) cubic-bezier(.45,.05,.3,1) var(--d,0s) forwards}
+.mz__sig.is-done path{stroke-dashoffset:0}
+@keyframes mz-sig{to{stroke-dashoffset:0}}
+.mz__b{position:relative;margin-top:clamp(28px,2.6vw,44px)}
+.mz .mz__h{margin:0;padding-left:0}
+.mz__sub{margin:14px 0 0;max-width:64ch;color:#55565A;font-size:clamp(15px,1.05vw,20px);line-height:1.4}
+.mz__tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);margin-top:clamp(22px,2vw,34px)}
+.mz__t{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;aspect-ratio:297/210;overflow:hidden;background:var(--black);color:#EDEDED}
+.mz__t img{position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1);opacity:.74;transform:scale(1.05);transition:opacity .7s var(--out),filter .7s var(--out),transform 1.3s var(--out)}
+.mz__t b{display:grid;place-items:center;min-width:clamp(48px,3.9vw,72px);height:clamp(44px,3.5vw,64px);padding:0 12px;background:var(--black);color:#EDEDED;font-family:"ML Serif",serif;font-style:italic;font-weight:400;font-synthesis:none;font-size:clamp(24px,1.9vw,36px);letter-spacing:-.02em;line-height:1;transition:background .35s,color .35s}
+.mz__t p{margin:0;font-size:clamp(12px,.95vw,17px);font-weight:500;line-height:1.2;text-transform:uppercase;letter-spacing:0}
+.mz__t p span{display:inline-block;padding:3px 9px 2px 8px;background:var(--black);white-space:nowrap}
+/* kafel zapalony: zdjęcie w kolorze, numer na limonce. Niezapalony zostaje w pełni czytelny (napisy stoją na czarnych aplach). */
+.mz__t.is-lit img{filter:none;opacity:1;transform:none}
+.mz__t.is-lit b{background:var(--lime);color:var(--ink)}
+@media (hover:hover) and (min-width:901px){
+  .mz__t:hover img,.mz__t:focus-within img{filter:none;opacity:1;transform:none}
+  .mz__t:hover b,.mz__t:focus-within b{background:var(--lime);color:var(--ink)}
+}
+@media (max-width:900px){
+  .mz__a{display:flex;flex-direction:column;min-height:0}
+  .mz__r{order:1;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px;padding-bottom:0}
+  .mz__flav{grid-column:1/3}
+  .mz__copy{grid-column:1/3;max-width:none;font-size:clamp(20px,5.6vw,26px)}
+  .mz .num{grid-column:1/2}
+  .mz__ph{grid-column:2/3;aspect-ratio:4/3}
+  .mz__lock{order:2;position:relative;top:auto;margin-top:44px}
+  .mz__sig{order:3;position:relative;right:auto;bottom:auto;align-self:flex-end;width:116px;margin-top:calc(var(--mzu) * -.42)}
+  .mz__b{margin-top:22px}
+  .mz__tiles{grid-template-columns:minmax(0,1fr)}
+  .mz__t{aspect-ratio:12/5}
+}
+@media (prefers-reduced-motion:reduce){
+  .mz__sig path{stroke-dashoffset:0;animation:none!important}
+  .mz__t img,.mz__t b{transition:none}
+}

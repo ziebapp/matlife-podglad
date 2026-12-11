@@ -1208,3 +1208,59 @@
   })();
   /* WZ-END */
 })();
+
+/* ===== HOME V2 · 01 — podpis MatLife i kafle „Bez obietnic” (11.12.2026) ===== */
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+
+  /* Podpis: rysuje się, gdy czytelnik zjeżdża w dół i dojeżdża do końca części o nas.
+     Przy powrocie od dołu stoi gotowy, bez animacji. Przy kolejnym zjeździe od góry rysuje się od nowa. */
+  var sig = document.querySelector('[data-mz-sig]');
+  if (sig){
+    if (reduce || !hasIO) sig.classList.add('is-done');
+    else {
+      var last = sig.querySelector('path:last-of-type');
+      if (last) last.addEventListener('animationend', function(){ sig.classList.remove('is-draw'); sig.classList.add('is-done'); });
+      /* widoczność: skąd podpis wjechał albo dokąd wyjechał */
+      new IntersectionObserver(function(es){
+        var e = es[es.length - 1], r = e.boundingClientRect, vh = window.innerHeight;
+        if (e.isIntersecting){
+          if (r.top < vh * .5 && !sig.classList.contains('is-draw')) sig.classList.add('is-done');   /* wjazd od góry ekranu = powrót od dołu strony */
+        } else if (r.top >= vh - 1){
+          sig.classList.remove('is-draw', 'is-done');                                               /* schował się pod ekranem: następny zjazd rysuje od nowa */
+        } else {
+          sig.classList.remove('is-draw'); sig.classList.add('is-done');                            /* został nad ekranem: przy powrocie stoi gotowy */
+        }
+      }, {threshold: 0}).observe(sig);
+      /* start rysowania: hasło dojeżdża do końca części, czyli podpis jest już w górnej części ekranu
+         (komputer: górne 55% ekranu, telefon: górne 78%) */
+      var wide = window.matchMedia && matchMedia('(min-width: 901px)').matches;
+      new IntersectionObserver(function(es){
+        var e = es[es.length - 1];
+        if (e.isIntersecting && !sig.classList.contains('is-done')) sig.classList.add('is-draw');
+      }, {threshold: 1, rootMargin: wide ? '0px 0px -45% 0px' : '0px 0px -22% 0px'}).observe(sig);
+    }
+  }
+
+  /* Kafle: na telefonie i na ekranach dotykowych zapalają się po kolei przy wejściu w sekcję i już nie gasną.
+     Na komputerze kafel zapala się po najechaniu (CSS). */
+  var box = document.querySelector('[data-mz-tiles]');
+  if (box){
+    var tiles = Array.prototype.slice.call(box.querySelectorAll('.mz__t'));
+    var touch = window.matchMedia && matchMedia('(hover: none), (max-width: 900px)').matches;
+    if (touch){
+      if (!hasIO) tiles.forEach(function(t){ t.classList.add('is-lit'); });
+      else {
+        var tio = new IntersectionObserver(function(es){
+          es.forEach(function(e){
+            if (!e.isIntersecting) return;
+            var k = tiles.indexOf(e.target);
+            for (var i = 0; i <= k; i++){ tiles[i].classList.add('is-lit'); tio.unobserve(tiles[i]); }
+          });
+        }, {threshold: .6, rootMargin: '0px 0px -8% 0px'});
+        tiles.forEach(function(t){ tio.observe(t); });
+      }
+    }
+  }
+})();
