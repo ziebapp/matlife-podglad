@@ -2063,3 +2063,31 @@ html.tm-lock{overflow:hidden}
   .cat--under .cat__tile--life .cat__links a:hover,.cat--under .cat__tile--life .cat__links a:hover>span{color:#fff}
   .cat__tile--life .cat__links a:hover>.mi:first-child{color:#fff;--purple:#fff}
 }
+
+/* ===== V2 ETAP 2 · B — podstrona „Zawodnicy” (11.12.2026): kafle zawodników z flagą, co dostajesz, zdanie zamykające, kogo szukamy, galeria, formularz ===== */
+.zt__grid .zt__c{aspect-ratio:3/3.9}
+.zt__c figure img{filter:grayscale(1) contrast(1.06)}
+/* flaga zawodnika: prosty, zwisający kształt z wycięciem V u dołu; czacha tej samej wielkości co na znaczku „do góry” */
+.zfl{position:absolute;right:clamp(12px,1.5vw,26px);top:0;z-index:1;display:flex;justify-content:center;width:38px;height:58px;padding-top:15px;background:var(--lime);color:var(--ink);-webkit-clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);transition:height .35s var(--out)}
+.zfl svg{display:block;width:19px;height:19.3px;fill:currentColor}
+@media (hover:hover){.zt__c:hover .zfl{height:72px}}
+.ztag{position:absolute;left:0;top:0;z-index:1;padding:5px 8px 4px;background:var(--black);color:#EDEDED;font-size:9px;line-height:1}
+.znote{display:inline-block;margin-top:14px;padding:6px 9px 5px;background:var(--lime);color:var(--ink);font-size:11px;line-height:1}
+.zp .zend{margin:clamp(64px,8cqw,150px) auto clamp(8px,2cqw,40px);max-width:21ch;text-align:center;font-size:clamp(30px,4.3cqw,82px);font-weight:600;line-height:.98;letter-spacing:-.04em}
+.zp .zend em{display:block;margin-top:.28em;font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;font-synthesis:none;letter-spacing:-.02em;color:#C9C9CB}
+.zk .zk__more{grid-column:1/-1;margin-top:clamp(20px,2.4cqw,40px);max-width:62ch;font-size:15px;line-height:1.45;color:#3E3F42}
+.zg__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)}
+.zg__grid figure{position:relative;margin:0;aspect-ratio:1;overflow:hidden;background:var(--dust)}
+.zg__grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--out)}
+@media (hover:hover){.zg__grid figure:hover img{transform:scale(1.04)}}
+.zg__more{display:flex;justify-content:center;margin-top:clamp(24px,2.6cqw,44px)}
+.zform__end{flex-wrap:wrap}
+.zform__end .check{flex:1 1 100%}
+@media (max-width:900px){
+  .zt__grid{grid-template-columns:minmax(0,1fr)!important}
+  .zt__grid .zt__c{aspect-ratio:4/4.4}
+  .zfl{width:30px;height:46px;padding-top:12px}
+  .zfl svg{width:14px;height:14.2px}
+  .zg__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .zg__more .btn{display:flex;width:100%;justify-content:space-between}
+}
