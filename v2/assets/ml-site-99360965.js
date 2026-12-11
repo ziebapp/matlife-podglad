@@ -1335,3 +1335,75 @@
   window.addEventListener('resize', function(){ if (!tick){ tick = true; requestAnimationFrame(check); } });
   check();
 })();
+
+/* ===== V2 ETAP 2 · A2 — znaczek „do góry”: pokazuje się po przewinięciu półtora ekranu, chowa się przy dolnym wierszu stopki
+   oraz na telefonie tam, gdzie stoi przypięty przycisk teamu ===== */
+(function(){
+  var t = document.querySelector('.tri'); if (!t) return;
+  var hold = {};
+  function upd(){ t.classList.toggle('is-on', (window.scrollY || window.pageYOffset) > window.innerHeight * 1.5); }
+  function setHold(k, v){ hold[k] = v; t.classList.toggle('is-hold', !!(hold.foot || hold.ride || hold.bar)); }
+  window.mlTriHold = setHold;
+  window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+  if (!('IntersectionObserver' in window)) return;
+  var base = document.querySelector('footer.foot .foot__base') || document.querySelector('footer.foot');
+  if (base) new IntersectionObserver(function(e){ setHold('foot', e[0].isIntersecting); }).observe(base);
+  var ride = document.querySelector('.tm__ride');
+  if (ride) new IntersectionObserver(function(e){ setHold('ride', e[0].isIntersecting && window.matchMedia('(max-width:900px)').matches); }).observe(ride);
+})();
+
+/* ===== V2 ETAP 2 · formularze w podglądzie: nic nie jest wysyłane, po „wyślij” pokazuje się podziękowanie ===== */
+(function(){
+  document.querySelectorAll('form.form, form.nl__form').forEach(function(f){
+    f.addEventListener('submit', function(e){
+      e.preventDefault(); f.classList.add('sent');
+      var ok = f.querySelector('.form__ok') || (f.parentNode && f.parentNode.querySelector('.nl__ok'));
+      if (ok){ ok.hidden = false; if (ok.focus) ok.focus(); }
+    });
+  });
+})();
+
+
+/* Kategorie na telefonie: z dwóch kafli sekcji powstają taby MAT / Life i jeden panel z czterema typami.
+   Treść (nazwy, linki, zdjęcia) bierze się z istniejących kafli, więc zmiana w sekcji zmienia też taby. */
+(function(){
+  var sec = document.querySelector('.cat'); if (!sec || sec.querySelector('.catm')) return;
+  var tiles = Array.prototype.slice.call(sec.querySelectorAll('.cat__tile')); if (tiles.length < 2) return;
+  var worlds = tiles.map(function(t){
+    var life = t.classList.contains('cat__tile--life'), big = t.querySelector('.cat__big'), cap = t.querySelector('.cat__top');
+    var m = /\[(MAT|LIFE)\]\s*\/?\s*(.*)$/.exec(cap ? cap.textContent.replace(/\s+/g, ' ').trim() : '');
+    return { key: life ? 'life' : 'mat', word: life ? 'Life' : 'MAT', href: big ? big.getAttribute('href') : '#', sub: m ? m[2] : '',
+      imgs: Array.prototype.slice.call(t.querySelectorAll('.cat__media img')), links: Array.prototype.slice.call(t.querySelectorAll('.cat__links a')) };
+  });
+  function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  var box = el('div', 'catm'), tabs = el('div', 'catm__tabs'), panel = el('div', 'catm__panel');
+  tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Linie MatLife');
+  panel.id = 'catm-panel'; panel.setAttribute('role', 'tabpanel');
+  worlds.forEach(function(w, i){
+    var b = el('button', 'catm__tab catm__tab--' + w.key); b.type = 'button'; b.id = 'catm-tab-' + w.key;
+    b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'catm-panel'); b.appendChild(el('span', 'catm__w', w.word));
+    b.addEventListener('click', function(){ show(i); }); w.tab = b; tabs.appendChild(b);
+  });
+  function show(n){
+    var w = worlds[n]; box.setAttribute('data-world', w.key); panel.setAttribute('aria-labelledby', w.tab.id); panel.textContent = '';
+    worlds.forEach(function(o, i){ o.tab.setAttribute('aria-selected', i === n ? 'true' : 'false'); o.tab.tabIndex = i === n ? 0 : -1; });
+    var cap = el('p', 'catm__cap mi has-mq'), l = el('span');
+    l.appendChild(el('i', 'mk ' + (w.key === 'life' ? 'mk-x' : 'mk-o'))); l.appendChild(el('b', 'mq', '[' + w.key.toUpperCase() + ']')); l.appendChild(el('em', 'ms', ' ' + w.sub));
+    cap.appendChild(l); cap.appendChild(el('small', '', w.links.length + ' typy')); panel.appendChild(cap);
+    var grid = el('div', 'catm__grid');
+    w.links.forEach(function(a, i){
+      var it = el('a', 'catm__it'), ph = el('span', 'catm__ph'), lb = el('span', 'catm__lb'), sp = a.querySelectorAll('span');
+      it.href = a.getAttribute('href');
+      if (w.imgs[i]){ var im = el('img'); im.src = w.imgs[i].getAttribute('src'); im.alt = ''; im.loading = 'lazy'; ph.appendChild(im); }
+      lb.appendChild(el('span', 'mi', sp[0] ? sp[0].textContent : '')); lb.appendChild(el('b', '', sp[1] ? sp[1].textContent : a.textContent));
+      var ar = el('i', '', '→'); ar.setAttribute('aria-hidden', 'true'); lb.appendChild(ar);
+      it.appendChild(ph); it.appendChild(lb); grid.appendChild(it);
+    });
+    panel.appendChild(grid);
+    var all = el('a', 'catm__all', 'Cała linia ' + w.key.toUpperCase() + ' '); all.href = w.href; var ai = el('i', '', '→'); ai.setAttribute('aria-hidden', 'true'); all.appendChild(ai); panel.appendChild(all);
+  }
+  tabs.addEventListener('keydown', function(e){ if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; var n = box.getAttribute('data-world') === worlds[0].key ? 1 : 0; show(n); worlds[n].tab.focus(); });
+  box.appendChild(tabs); box.appendChild(panel);
+  var pin = sec.querySelector('.cat__pin'); pin.parentNode.insertBefore(box, pin);
+  show(0);
+})();

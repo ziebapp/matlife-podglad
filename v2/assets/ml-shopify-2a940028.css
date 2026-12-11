@@ -1971,3 +1971,95 @@ html.tm-lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .foot--v2:hover .foot__sig{animation:none}
 }
+
+/* ===== V2 ETAP 2 · A1 — „Dla klubów” na stronie głównej: lewa kolumna pełna (tytuł, opis, trzy punkty, przycisk), zdjęcie po prawej na całą wysokość ===== */
+.clubs--v2b .clubs__l{gap:clamp(18px,2vw,32px)}
+.clubs--v2b .clubs__lead{max-width:40ch}
+.clubs--v2b .clubs__pts{display:grid;gap:4px;max-width:620px;margin-top:clamp(4px,.8vw,14px)}
+.clubs--v2b .clubs__k{margin:0 0 10px}
+.clubs--v2b .clubs__r{align-content:stretch}
+.clubs--v2b .clubs__ph{aspect-ratio:auto;height:100%;min-height:clamp(380px,36vw,660px);margin-bottom:0}
+@media (max-width:900px){
+  /* telefon: tytuł, opis, zdjęcie, trzy punkty, przycisk na całą szerokość */
+  .clubs--v2b .clubs__l{display:contents}
+  .clubs--v2b .clubs__l>h2,.clubs--v2b .clubs__lead,.clubs--v2b .clubs__pts,.clubs--v2b .clubs__r{grid-column:1/-1}
+  .clubs--v2b .clubs__lead{margin:18px 0 22px}
+  .clubs--v2b .clubs__r{order:3}
+  .clubs--v2b .clubs__pts{order:4;max-width:none;margin-top:18px}
+  .clubs--v2b .clubs__ph{height:auto;min-height:0;aspect-ratio:2/1}
+}
+
+/* ===== V2 ETAP 2 · A2 — znaczek „do góry”: prawy dolny róg, mniejszy, widoczny dopiero po dłuższym przewinięciu;
+   chowa się przy dolnym wierszu stopki i tam, gdzie na telefonie stoi przypięty przycisk albo dolny pasek ===== */
+.tri{left:auto;right:10px;bottom:10px;width:64px;height:58px;gap:6px;padding-bottom:7px;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .35s var(--out),background .25s,color .25s,visibility 0s .3s}
+.tri__skull{width:19px;height:19.3px}
+.tri__logo{width:32px;height:4.4px}
+.tri.is-on{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .3s,transform .35s var(--out),background .25s,color .25s,visibility 0s}
+.tri.is-on:hover{transform:translateY(-4px)}
+.tri.is-hold{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+@media (max-width:900px){
+  .tri{zoom:1;right:8px;bottom:8px;width:46px;height:42px;gap:3px;padding-bottom:5px}
+  .tri__skull{width:14px;height:14.2px}
+  .tri__logo{width:23px;height:3.2px}
+  /* znaczek nie stoi już w lewym dolnym rogu: przycisk teamu wraca na pełną szerokość, stopka bez zapasu na znaczek */
+  .tm__ride.is-open .tm__cta{left:16px}
+  .foot--v2{padding-bottom:28px}
+}
+
+/* ===== V2 ETAP 2 · A4 — pas z newsletterem: potwierdzenie zapisu (podgląd, nic nie jest wysyłane) ===== */
+.nl__ok{margin:12px 0 0;max-width:480px;padding:12px 14px;background:var(--ink);color:#EDEDED;font-size:14px;line-height:1.35}
+.nl__ok[hidden]{display:none}
+.nl__form.sent{display:none}
+
+/* ===== V2 ETAP 2 · A3 — kategorie MAT / LIFE: taby na telefonie (MAT ciemny z limonką, LIFE jasny z fioletem), kafel LIFE na komputerze jasny z fioletem ===== */
+
+
+/* ── Kategorie na telefonie: taby MAT / Life i panel z czterema typami ─────
+   Kolory wprost z projektu. MAT = stan „aktywny” kafla z desktopu (czerń, szeroki krój, limonka),
+   LIFE = stan spoczynkowy (jasny kafel, szeryf) z fioletem. Limonka tylko na czerni, fiolet tylko na jasnym. */
+.catm{display:none}
+@media (max-width:900px){
+  .cat:has(.catm) .cat__pin{display:none}
+  .catm{display:block}
+  .catm__tabs{display:grid;grid-template-columns:1fr 1fr;align-items:end;height:92px}
+  .catm__tab{position:relative;display:flex;align-items:center;height:92px;padding:0 14px;border-radius:var(--r) var(--r) 0 0;overflow:hidden;text-align:left;transition:height .35s var(--out)}
+  .catm__tab--mat{background:var(--black);color:#EDEDED}
+  .catm__tab--life{background:#F7F7F7;color:var(--ink)}
+  .catm__w{display:block;line-height:1;transform-origin:0 60%;transition:transform .35s var(--out),opacity .25s}
+  .catm__tab--mat .catm__w{font-family:"ML Wide",var(--sans);font-weight:900;font-style:italic;font-size:50px;letter-spacing:-.06em;text-transform:uppercase}
+  .catm__tab--life .catm__w{font-family:"ML Serif",serif;font-style:italic;font-weight:400;font-size:66px;letter-spacing:-.02em;margin-top:-6px}
+  /* nieaktywny tab: niższy, mniejszy napis, przygaszony; wysokość rzędu stała, więc nic pod spodem nie skacze */
+  .catm__tab[aria-selected="false"]{height:68px}
+  .catm__tab[aria-selected="false"] .catm__w{transform:scale(.72);opacity:.5}
+  .catm__tab:focus-visible{outline:2px solid var(--acc,var(--purple));outline-offset:-4px}
+  .catm__panel{padding:14px 10px 10px;border-radius:0 0 var(--r) var(--r);background:var(--sf);color:var(--tx);transition:background .3s,color .3s}
+  .catm[data-world="mat"]{--sf:var(--black);--tx:#EDEDED;--tile:var(--coal);--ph:var(--photo);--pos:50% 18%;--sub:var(--mute-d);--ln:rgba(255,255,255,.14);--acc:var(--lime);--acc-tx:var(--ink)}
+  .catm[data-world="life"]{--sf:#F7F7F7;--tx:var(--ink);--tile:#fff;--ph:var(--dust);--pos:50% 50%;--sub:var(--mute);--ln:rgba(19,19,20,.14);--acc:var(--purple);--acc-tx:#fff}
+  .catm[data-world="mat"] .catm__tab--mat,.catm[data-world="life"] .catm__tab--life{border-radius:var(--r) var(--r) 0 0}
+  .catm__cap{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 12px;font-size:13px}
+  .catm__cap .mk{color:var(--acc)}
+  .catm__cap small{font:inherit;color:var(--sub);letter-spacing:.08em}
+  .catm__grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
+  .catm__it{display:grid;grid-template-rows:auto auto;background:var(--tile);color:inherit;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--ln)}
+  .catm__ph{display:block;aspect-ratio:1/.9;background:var(--ph);overflow:hidden}
+  .catm__ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos);mix-blend-mode:multiply}
+  .catm__lb{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;min-height:46px;padding:0 10px 0 12px;font-size:16px;font-stretch:112.5%;font-weight:500;letter-spacing:-.02em}
+  .catm__lb .mi{color:var(--sub);font-size:11px}
+  .catm__lb b{font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .catm__lb i{font-style:normal;color:var(--sub)}
+  .catm__it:active{box-shadow:inset 0 0 0 2px var(--acc)}
+  .catm__it:active .catm__lb i{color:var(--acc)}
+  .catm__all{display:flex;align-items:center;justify-content:space-between;height:48px;margin-top:var(--g);padding:0 14px;border-radius:6px;background:var(--acc);color:var(--acc-tx);font-family:"ML Wide",var(--sans);font-style:italic;font-weight:900;font-size:11px;letter-spacing:.02em;text-transform:uppercase}
+  .catm__all i{font-family:var(--sans);font-style:normal;font-weight:500;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.catm__tab,.catm__w,.catm__panel{transition:none}}
+
+/* Wariant B (desktop): kafel LIFE po najechaniu zostaje jasny, akcentem jest fiolet.
+   MAT po najechaniu bez zmian: czerń i limonka. */
+@media (hover:hover){
+  .cat--under .cat__tile--life:hover,.cat--under .cat__tile--life:focus-within{background:#F7F7F7;color:var(--ink);--bul:var(--ink);--purple:#7234A0;--ln:rgba(19,19,20,.14);--dl:var(--ln);--accl:#7234A0;--pc:#7234A0}
+  .cat__tile--life:hover .cat__media>.cat__ph,.cat__tile--life:focus-within .cat__media>.cat__ph{background:#F7F7F7;color:var(--mute)}
+  .cat__tile--life:hover .cat__links a::before,.cat__tile--life:focus-within .cat__links a::before{background:#7234A0}
+  .cat--under .cat__tile--life .cat__links a:hover,.cat--under .cat__tile--life .cat__links a:hover>span{color:#fff}
+  .cat__tile--life .cat__links a:hover>.mi:first-child{color:#fff;--purple:#fff}
+}
