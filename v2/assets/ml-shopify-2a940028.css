@@ -2189,3 +2189,60 @@ html.tm-lock{overflow:hidden}
   .kf .kf__l,.kf .kf__r{grid-column:1/-1}
   .kf .kf__r{margin-top:22px}
 }
+
+/* ===== V2 ETAP 2 · E — sklep (11.12.2026): krótsza kolumna filtrów („Mój rozmiar” na górze, zwijany, rozmiary po kolei),
+   kategorie bez produktów znikają, kropki kolorów na kartach, „Powiadom mnie” przy wyprzedanych rozmiarach,
+   telefon: pasek na dole (filtry, sortowanie, koszyk), filtry i sortowanie jako panele ===== */
+.frows button[hidden],.fsw button[hidden],.fsz[hidden],.fsize[hidden]{display:none}
+.filters{display:block;top:112px;max-height:calc(100dvh - 124px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.filters__in{display:grid;gap:24px}
+.filters__top,.filters__bot{display:none}
+.filters #f-sub button{height:40px}
+.fhead{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:12px;text-align:left;color:var(--mute)}
+.fhead>.mi{font-family:var(--sans);font-stretch:112.5%}
+.fhead b{margin-left:auto;color:var(--ink);font-weight:500}
+.fhead i,.fsize__tog i{flex:none;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--out)}
+.fhead b+i{margin-left:0}
+.fhead[aria-expanded="true"] i,.fsize__tog[aria-expanded="true"] i{transform:translateY(2px) rotate(225deg)}
+.fhead[aria-expanded="false"]{margin-bottom:0}
+.fsize{display:grid;gap:4px}
+.fsize .fsz{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.fsize .fsz button{min-width:0;padding:0}
+.fsize .fsz[hidden]{display:none}
+.fsize__tog{display:flex;align-items:center;gap:8px;height:30px;margin-top:4px;font-size:13px;color:#3E3F42}
+.fsize__tog sup{font-size:10px;font-weight:600;color:var(--mute)}
+.fsize__tog i{margin-left:2px}
+.fsize__note{margin-top:6px;font-size:12px;line-height:1.3;color:var(--mute)}
+/* kropki kolorów na kartach: tylko tam, gdzie ten sam model występuje w kilku kolorach */
+.card__dots{grid-column:1/-1;display:flex;align-items:center;gap:0;margin:2px 0 0 -5px}
+.card__dots span{display:grid;place-items:center;width:24px;height:24px;cursor:pointer}
+.card__dots i{display:block;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(19,19,20,.28);transition:transform .25s var(--out)}
+.card__dots span:hover i{transform:scale(1.25)}
+.card__dots span.is-cur i{box-shadow:inset 0 0 0 1px rgba(19,19,20,.28),0 0 0 2px var(--white),0 0 0 3px var(--ink)}
+/* wyprzedany rozmiar na karcie: po najechaniu podpowiedź, klik prowadzi do „Powiadom mnie” na stronie produktu */
+.card__sizes span.off{cursor:pointer}
+.card__sizes span.off:hover{opacity:1;background:var(--ink);color:var(--white);text-decoration:none}
+.card__sizes[data-tip]::before{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 4px);padding:7px 9px;border-radius:4px;background:var(--ink);color:var(--white);font-family:var(--cap);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.sbar{display:none}
+@media (max-width:900px){
+  .filters:not(.drawer){display:none}
+  .filters.drawer{position:fixed;display:flex;flex-direction:column;top:auto;left:8px;right:8px;bottom:8px;width:auto;height:calc(100dvh - 90px);max-height:calc(100dvh - 16px);padding:0;overflow:hidden}
+  .filters.drawer .filters__top{display:flex}
+  .filters.drawer .filters__in{flex:1;min-height:0;overflow-y:auto;padding:20px;overscroll-behavior:contain;align-content:start}
+  .filters.drawer .filters__bot{display:grid;justify-items:stretch;padding:12px 14px 14px}
+  .filters.drawer .filters__bot .btn{width:100%;justify-content:space-between}
+  .filters.drawer #f-sub button{height:46px}
+  .drawer.sdrawer{height:auto}
+  .srows button{width:100%}
+  .toolbar .toolbar__r{display:none}
+  .sbar{position:fixed;left:8px;right:8px;bottom:8px;z-index:40;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:var(--r);overflow:hidden;background:var(--ink);color:var(--white);box-shadow:0 6px 24px rgba(10,10,11,.22);transform:translate3d(0,calc(100% + 16px),0);visibility:hidden;transition:transform .45s var(--out),visibility 0s .45s}
+  .sbar.on{transform:none;visibility:visible;transition:transform .45s var(--out),visibility 0s}
+  .sbar button{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;color:inherit;font-family:var(--cap);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+  .sbar button+button{border-left:1px solid rgba(255,255,255,.16)}
+  .sbar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4}
+  .sbar b{display:grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--lime);color:var(--ink);font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:0}
+  .sbar b[hidden]{display:none}
+  .shoplist{padding-bottom:84px}
+  /* siatka na telefonie: kolumny nie rozpychają się od długich oznaczeń (wcześniej karta wychodziła o 17 px poza ekran) */
+  .pgrid,.pgrid[data-cols="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
