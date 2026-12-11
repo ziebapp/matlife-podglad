@@ -1888,3 +1888,17 @@ html.tm-lock{overflow:hidden}
   .tm__p{opacity:1;transform:none;transition:none}
   .tm__cta,.tm__mask{transition:none!important}
 }
+
+/* ===== HOME V2 · 03 — współprace klubowe, wersja krótka (11.12.2026): tytuł, skrócony opis, trzy punkty zakresu, pod nimi przycisk ===== */
+.clubs--v2 .clubs__l{justify-content:flex-start;gap:clamp(24px,2.6vw,44px)}
+.clubs--v2 .clubs__l p{margin-bottom:0}
+.clubs--v2 .clubs__k{margin:4px 0 12px;color:var(--mute-d)}
+.clubs--v2 .clubs__btn{justify-self:start;margin-top:clamp(22px,2vw,32px)}
+@media (max-width:900px){
+  .clubs--v2 .clubs__btn{display:flex;width:100%;justify-content:space-between}
+}
+@media (max-width:600px){
+  .clubs--v2 .clubs__l h2{font-size:clamp(28px,8.9vw,38px)}
+}
+/* zdjęcie niższe, żeby trzy punkty i przycisk mieściły się w jednym ekranie */
+.clubs--v2 .clubs__ph{aspect-ratio:2/1}
