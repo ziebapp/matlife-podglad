@@ -1902,3 +1902,29 @@ html.tm-lock{overflow:hidden}
 }
 /* zdjęcie niższe, żeby trzy punkty i przycisk mieściły się w jednym ekranie */
 .clubs--v2 .clubs__ph{aspect-ratio:2/1}
+
+/* ===== HOME V2 · 04 — pas nad stopką, pół na pół (11.12.2026): zapis do newslettera + cztery płaskie kafle z szybkimi informacjami ===== */
+.sec.nl:not(.kv){min-height:0}
+.nl__in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4.4vw,84px);align-items:start}
+.nl .nl__l .title{margin:0;max-width:15ch;padding-left:0}
+.nl__form{display:flex;gap:6px;margin-top:clamp(22px,2.2vw,36px);max-width:480px}
+.nl__form .field{flex:1}
+.nl__form .btn{flex:none}
+.nl__l small{display:block;margin-top:12px;max-width:40ch;font-size:12px;line-height:1.4;color:#55565A}
+.nl__r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+.nl__t{display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(116px,10.4vw,168px);padding:16px 16px 14px;background:var(--paper);color:var(--ink);transition:background .25s,color .25s}
+.nl__t svg{display:block;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:color .25s}
+.nl__t span{display:flex;justify-content:space-between;align-items:baseline;font-size:clamp(15px,1.15vw,20px);font-weight:500;line-height:1.1;letter-spacing:-.02em}
+.nl__t span::after{content:"→";font-size:.9em;transition:transform .3s var(--out)}
+.nl__t:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+@media (hover:hover){
+  .nl__t:hover{background:var(--black);color:#EDEDED}
+  .nl__t:hover svg{color:var(--lime)}
+  .nl__t:hover span::after{transform:translateX(3px)}
+}
+@media (max-width:900px){
+  .nl__in{grid-template-columns:minmax(0,1fr)}
+  .nl__form{flex-direction:column;max-width:none}
+  .nl__form .btn{display:flex;width:100%;justify-content:space-between}
+  .nl__t{min-height:104px}
+}
