@@ -1541,3 +1541,49 @@
     if (window.mlTriHold) window.mlTriHold('bar', on && mq.matches);
   }).observe(list);
 })();
+
+/* ===== V2 ETAP 2 · F — karta produktu: „Powiadom mnie” przy wyprzedanym rozmiarze (w podglądzie nic nie jest wysyłane),
+   wejście z karty w sklepie (?powiadom=A2), panel „Rozmiary”, wysoka kolumna zakupu przykleja się dołem, znaczek „do góry” ustępuje paskowi zakupu ===== */
+(function(){
+  var buy = document.getElementById('p-buy'); if (!buy) return;
+  var sizes = document.getElementById('p-sizes'), opt = buy.querySelector('.pdp__opt'), nf = document.getElementById('p-notify');
+  var add = document.getElementById('p-add'), badd = document.getElementById('p-baradd'), bar = document.getElementById('p-bar');
+  function sel(){ return sizes ? sizes.querySelector('button[aria-pressed="true"]') : null; }
+  function isOff(){ var b = sel(); return !!(b && b.classList.contains('off')); }
+  if (nf && sizes && opt){
+    var ns = document.getElementById('p-notsize'), ok = document.getElementById('p-notok'), mail = document.getElementById('p-notmail');
+    var sync = function(){
+      var b = sel(), off = isOff();
+      if (off && nf.dataset.size !== b.dataset.size){ nf.classList.remove('sent'); ok.hidden = true; nf.dataset.size = b.dataset.size; ns.textContent = b.dataset.size; }
+      nf.hidden = !off; opt.classList.toggle('has-not', off);
+      var at = document.getElementById('p-addt'); if (off && at) at.textContent = 'Powiadom mnie';
+    };
+    sizes.addEventListener('click', sync); buy.querySelectorAll('.qty button').forEach(function(q){ q.addEventListener('click', sync); });
+    var toMail = function(){ if (!isOff() || nf.classList.contains('sent')) return; var r = nf.getBoundingClientRect(); if (r.top < 90 || r.bottom > window.innerHeight) nf.scrollIntoView({ block: 'center' }); mail.focus({ preventScroll: true }); };
+    if (add) add.addEventListener('click', toMail); if (badd) badd.addEventListener('click', toMail);
+    nf.addEventListener('submit', function(e){
+      e.preventDefault(); if (!mail.value || (mail.checkValidity && !mail.checkValidity())){ mail.focus(); return; }
+      nf.classList.add('sent'); ok.hidden = false; ok.focus();
+    });
+    try {
+      var want = new URLSearchParams(location.search).get('powiadom');
+      if (want){ var wb = [].filter.call(sizes.querySelectorAll('button'), function(x){ return x.dataset.size === want; })[0]; if (wb){ wb.click(); setTimeout(function(){ var r = buy.getBoundingClientRect(); if (r.top > window.innerHeight * .5) nf.scrollIntoView({ block: 'center' }); }, 700); } }
+    } catch (e) {}
+  }
+  /* panel „Rozmiary”: link do tabeli otwiera górę panelu, pytanie o dobór przewija do konfiguratora */
+  document.querySelectorAll('[data-drawer="psizes"][data-part]').forEach(function(a){
+    a.addEventListener('click', function(){ var t = document.getElementById('psz-' + a.dataset.part); if (t) setTimeout(function(){ var bd = t.closest('.drawer__body'); if (bd) bd.scrollTop = a.dataset.part === 'tabela' ? 0 : t.offsetTop - 12; }, 60); });
+  });
+  /* kolumna zakupu wyższa niż okno: przykleja się tak, żeby jej dół był w zasięgu */
+  function stick(){
+    buy.style.top = ''; var cs = getComputedStyle(buy); if (cs.position !== 'sticky') return;
+    var base = parseFloat(cs.top); if (isNaN(base)) base = 40;
+    buy.style.top = Math.min(base, window.innerHeight - buy.offsetHeight - 16) + 'px';
+  }
+  stick(); window.addEventListener('resize', stick); if ('ResizeObserver' in window) new ResizeObserver(stick).observe(buy);
+  /* telefon: pasek zakupu zajmuje dół ekranu, znaczek „do góry” chowa się na ten czas */
+  if (bar && 'MutationObserver' in window){
+    var mq = window.matchMedia('(max-width:900px)'), hold = function(){ if (window.mlTriHold) window.mlTriHold('bar', bar.classList.contains('on') && mq.matches); };
+    new MutationObserver(hold).observe(bar, { attributes: true, attributeFilter: ['class'] }); hold();
+  }
+})();
