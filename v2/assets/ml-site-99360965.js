@@ -1407,3 +1407,20 @@
   var pin = sec.querySelector('.cat__pin'); pin.parentNode.insertBefore(box, pin);
   show(0);
 })();
+
+/* ===== V2 ETAP 2 · C — Kluby: taby oferty na telefonie; „Wybierz i wyceń” zaznacza pakiet i zakres w formularzu ===== */
+(function(){
+  var ko = document.querySelector('.ko'); if (!ko) return;
+  ko.querySelectorAll('.ko__tabs button').forEach(function(b){
+    b.addEventListener('click', function(){
+      ko.setAttribute('data-tab', b.dataset.tab);
+      ko.querySelectorAll('.ko__tabs button').forEach(function(x){ x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+    });
+  });
+  ko.querySelectorAll('a[data-pakiet]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var sel = document.getElementById('k11'); if (sel) sel.value = a.dataset.pakiet;
+      document.querySelectorAll('#ml-form-kluby input[name="contact[Zakres]"]').forEach(function(r){ r.checked = r.value === a.dataset.zakres; });
+    });
+  });
+})();

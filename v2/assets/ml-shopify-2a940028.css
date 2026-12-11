@@ -2091,3 +2091,60 @@ html.tm-lock{overflow:hidden}
   .zg__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .zg__more .btn{display:flex;width:100%;justify-content:space-between}
 }
+
+/* ===== V2 ETAP 2 · C — podstrona „Kluby” (11.12.2026): oferta w dwóch kaflach (komputer: obok siebie, telefon: taby), testimoniale, realizacje, mikrosekcja dla twórców ===== */
+.ko__tabs{display:none}
+.ko__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g);align-items:stretch}
+.ko__tile{display:flex;flex-direction:column;padding:clamp(16px,1.7cqw,30px);background:var(--paper);color:var(--ink);--kln:rgba(19,19,20,.16);--ksub:#55565A}
+.ko__tile--b{background:var(--black);color:#EDEDED;--kln:rgba(255,255,255,.18);--ksub:#B4B5B9}
+.ko__h{display:flex;align-items:baseline;gap:14px}
+.ko__h .mi{color:var(--ksub)}
+.ko__h h3{font-size:clamp(28px,3.1cqw,58px);font-weight:600;line-height:.95;letter-spacing:-.04em}
+.ko__sub{margin:clamp(12px,1.2cqw,20px) 0 clamp(28px,3.4cqw,64px);max-width:46ch;font-size:15px;line-height:1.45;color:var(--ksub)}
+.ko__rows{list-style:none;margin:auto 0 0;padding:0;border-top:1px solid var(--kln)}
+.ko__row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px clamp(16px,2cqw,36px);align-items:center;padding:clamp(14px,1.3cqw,22px) 0;border-bottom:1px solid var(--kln)}
+.ko__row .mi{display:block;margin-bottom:8px;color:var(--ksub)}
+.ko__row b{display:block;font-size:clamp(17px,1.45cqw,26px);font-weight:500;line-height:1.1;letter-spacing:-.025em}
+.ko__row p{margin-top:6px;max-width:44ch;font-size:15px;line-height:1.4;color:var(--ksub)}
+.ko__row .lnk{white-space:nowrap}
+.ko__tile--b .lnk{color:var(--lime)}
+.ko__note{margin-top:14px;color:var(--ksub)}
+.kq__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+.kq__c{display:grid;grid-template-columns:clamp(110px,11cqw,190px) minmax(0,1fr);gap:clamp(14px,1.7cqw,30px);padding:clamp(14px,1.4cqw,24px);background:var(--paper)}
+.kq__ph{position:relative;aspect-ratio:4/5;background:repeating-linear-gradient(135deg,rgba(19,19,20,.07) 0 8px,rgba(19,19,20,.03) 8px 16px)}
+.kq__ph .ztag{position:absolute;left:0;top:auto;bottom:0;max-width:100%;line-height:1.25}
+.kq__top{display:flex;align-items:center;gap:14px}
+.kq__logo{flex:none;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border:1px dashed rgba(19,19,20,.4);font-size:9px;line-height:1.15;text-align:center;color:#55565A}
+.kq__top h3{font-size:clamp(18px,1.5cqw,26px);font-weight:600;line-height:1.05;letter-spacing:-.03em}
+.kq__scope{margin-top:6px;color:#55565A}
+.kq__q{margin:clamp(16px,1.8cqw,30px) 0 0;font-family:var(--serif);font-style:italic;font-weight:400;font-synthesis:none;font-size:clamp(18px,1.55cqw,28px);line-height:1.18;letter-spacing:-.01em;color:#55565A}
+.kq__who{margin-top:14px;color:#55565A}
+.kr__grid .kr__c{aspect-ratio:3/3.4}
+.kr__c--empty{background:repeating-linear-gradient(135deg,#1c1c1e 0 10px,#151516 10px 20px)}
+.kr__c--empty::after{display:none}
+.kr__c .wzt__n{position:absolute;left:clamp(12px,1.2cqw,20px);top:clamp(12px,1.2cqw,20px)}
+.kr__c--empty .ztag{left:auto;right:0}
+.sec.kt:not(.kv){min-height:0}
+.kt__in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g)}
+.kt__in .title{grid-column:1/6}
+.kt__b{grid-column:7/13;display:grid;gap:14px;justify-items:start}
+.kt__b p{max-width:56ch;font-size:clamp(15px,1.1cqw,18px);line-height:1.45;color:#2C2D30}
+.kt__b .btn{margin-top:10px}
+.kt__b small{font-size:12px;color:#55565A}
+.kt__proj[hidden]{display:none}
+@media (max-width:900px){
+  .ko__tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:var(--g)}
+  .ko__tabs button{height:48px;padding:0 12px;background:rgba(19,19,20,.08);color:var(--ink);font-size:15px;font-weight:500;letter-spacing:-.02em;text-align:left}
+  .ko__tabs button[aria-selected="true"]{background:var(--ink);color:#EDEDED}
+  .ko__grid{grid-template-columns:minmax(0,1fr)}
+  .ko[data-tab="a"] .ko__tile--b,.ko[data-tab="b"] .ko__tile--a{display:none}
+  .ko__h h3{font-size:34px}
+  .ko__row{grid-template-columns:minmax(0,1fr)}
+  .ko__row .lnk{justify-self:start;margin-top:4px}
+  .kq__grid{grid-template-columns:minmax(0,1fr)}
+  .kq__c{grid-template-columns:96px minmax(0,1fr)}
+  .kr__grid{grid-template-columns:minmax(0,1fr)!important}
+  .kt__in .title,.kt__b{grid-column:1/-1}
+  .kt .kt__in .title{padding-left:0}
+  .kt__b .btn{display:flex;width:100%;justify-content:space-between}
+}
