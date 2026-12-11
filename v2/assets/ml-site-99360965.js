@@ -1264,3 +1264,74 @@
     }
   }
 })();
+
+/* ===== HOME V2 · 02 — sekcja team: zdjęcia wlatujące wokół przycisku (komputer), odsłonięcie slidera jednym scrollem (telefon) ===== */
+(function(){
+  var ride = document.querySelector('[data-tm]'); if (!ride) return;
+  var photos = ride.querySelector('[data-tm-photos]');
+  var ps = Array.prototype.slice.call(ride.querySelectorAll('.tm__p'));
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var phone = window.matchMedia ? matchMedia('(max-width: 900px)') : { matches: false };
+  var touch = !!(window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches);
+
+  /* komputer: zdjęcia wlatują po bokach, gdy wchodzą w ekran */
+  if ('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold: .12, rootMargin: '0px 0px -6% 0px'});
+    ps.forEach(function(p){ io.observe(p); });
+  } else ps.forEach(function(p){ p.classList.add('in'); });
+
+  /* telefon: jeden scroll odpala całą animację (0,6 s): strona dojeżdża do przypięcia sceny, maska odsłania slider,
+     przycisk zjeżdża na dół ekranu. W tym czasie kolejne scrolle są ignorowane; potem nic nie jest blokowane. */
+  var DUR = 600, open = false, busy = false, lastY = window.pageYOffset, tick = false;
+  function instant(v){
+    ride.classList.add('is-instant'); open = v; ride.classList.toggle('is-open', v);
+    void ride.offsetWidth; ride.classList.remove('is-instant');
+  }
+  function block(e){ if (busy && e.cancelable) e.preventDefault(); }
+  window.addEventListener('wheel', block, {passive: false});
+  window.addEventListener('touchmove', block, {passive: false});
+  window.addEventListener('keydown', function(e){ if (busy && /^(ArrowDown|ArrowUp|PageDown|PageUp|Home|End| |Spacebar)$/.test(e.key)) e.preventDefault(); });
+  function nudge(){
+    /* krótka wskazówka, że zdjęcia da się przesuwać: slider wychyla się i wraca */
+    if (!photos || !photos.scrollTo || photos.scrollLeft > 2) return;
+    photos.scrollTo({left: 64, behavior: 'smooth'});
+    setTimeout(function(){ photos.scrollTo({left: 0, behavior: 'smooth'}); }, 420);
+  }
+  function reveal(){
+    busy = true; open = true;
+    var from = window.pageYOffset, to = Math.round(from + ride.getBoundingClientRect().top), t0 = null;
+    if (touch) document.documentElement.classList.add('tm-lock');
+    document.body.setAttribute('data-lenis-prevent', '');   /* płynne przewijanie (Lenis) nie zbiera w tym czasie kółka myszy */
+    ride.classList.add('is-open');
+    (function step(t){
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / DUR), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      if (touch) window.scrollTo(0, from + (to - from) * e);
+      if (k < 1) requestAnimationFrame(step);
+      else {
+        document.documentElement.classList.remove('tm-lock');
+        document.body.removeAttribute('data-lenis-prevent');
+        busy = false; lastY = window.pageYOffset;
+        setTimeout(nudge, 180);
+      }
+    })(performance.now());
+  }
+  function check(){
+    tick = false;
+    var y = window.pageYOffset, dy = y - lastY; lastY = y;
+    if (!phone.matches){ if (open) instant(false); return; }
+    if (busy) return;
+    var top = ride.getBoundingClientRect().top, vh = window.innerHeight;
+    if (!open){
+      if (top <= vh * .32){
+        if (!reduce && dy > 0 && top > -8) reveal();
+        else instant(true);                     /* wejście od dołu strony albo przeskok: scena od razu odsłonięta */
+      }
+    } else if (top > vh * .9) instant(false);   /* powrót nad sekcję: następny zjazd odsłania od nowa */
+  }
+  window.addEventListener('scroll', function(){ if (!tick){ tick = true; requestAnimationFrame(check); } }, {passive: true});
+  window.addEventListener('resize', function(){ if (!tick){ tick = true; requestAnimationFrame(check); } });
+  check();
+})();

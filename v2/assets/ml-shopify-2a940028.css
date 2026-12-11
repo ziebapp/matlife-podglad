@@ -1821,3 +1821,70 @@ body.ml-menu-3.ml-menu-4 .tag .tag__row a:nth-of-type(1):hover::after{background
   .mz__sig path{stroke-dashoffset:0;animation:none!important}
   .mz__t img,.mz__t b{transition:none}
 }
+
+/* ===== HOME V2 · 02 — sekcja team „Zawodnicy / Dołącz do teamu” (11.12.2026) =====
+   Lekka, wyśrodkowana sekcja: duży nagłówek, trzy kroki, przycisk. Pod nią połówkowa część ze zdjęciami zawodników.
+   Komputer: przycisk przypięty na środku ekranu wjeżdża między zdjęcia; środkowy pas sceny jest wolny, więc żadne zdjęcie nie wchodzi na przycisk.
+   Telefon: scena przypięta na cały ekran; jeden scroll odsłania slider spod maski w 0,6 s, a przycisk zjeżdża na dół ekranu. */
+.tm{background:var(--paper);text-align:center;overflow-x:clip}
+.tm__head{padding-top:clamp(4px,1.6vw,32px)}
+.tm__h{margin:0;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,.9vw,16px)}
+.tm__h1{font-family:"ML Wide",var(--sans);font-weight:900;font-style:italic;font-stretch:100%;font-synthesis:none;text-transform:uppercase;font-size:clamp(44px,8.6vw,166px);line-height:.84;letter-spacing:-.05em}
+.tm__h2{font-family:"ML Serif",serif;font-style:italic;font-weight:400;font-synthesis:none;font-size:clamp(26px,3.3vw,64px);line-height:1;letter-spacing:-.02em}
+.tm__steps{list-style:none;margin:clamp(36px,4vw,72px) auto 0;padding:0;max-width:1080px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tm__steps li{padding:0 clamp(12px,1.8vw,32px);border-left:1px solid var(--ln)}
+.tm__steps li:first-child{border-left:0}
+.tm__steps b{display:block;font-family:"ML Serif",serif;font-style:italic;font-weight:400;font-synthesis:none;font-size:clamp(28px,2.4vw,44px);line-height:1;letter-spacing:-.02em}
+.tm__steps h3{margin:12px 0 6px;font-size:clamp(15px,1.15vw,20px);font-weight:600;line-height:1.15;letter-spacing:-.02em}
+.tm__steps p{margin:0 auto;max-width:26ch;color:#55565A;font-size:clamp(14px,1vw,17px);line-height:1.4}
+.tm__ride{position:relative;margin-top:clamp(32px,3.4vw,60px)}
+.tm__stage{position:relative;height:clamp(480px,64vh,720px)}
+.tm__cta{position:sticky;top:calc(50vh - 24px);z-index:3;display:flex;justify-content:center;height:48px}
+.tm__photos{position:absolute;inset:0;pointer-events:none}
+.tm__p{position:absolute;left:var(--x);top:var(--y);width:var(--w);margin:0;aspect-ratio:var(--ar);overflow:hidden;background:var(--dust);opacity:0;transform:translate3d(var(--fx,0),var(--fy,64px),0) scale(.94);transition:opacity .9s var(--out),transform 1.25s var(--out);transition-delay:calc(var(--k,0) * 70ms)}
+.tm__p.in{opacity:1;transform:none}
+.tm__p img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06)}
+.tm__p figcaption{position:absolute;left:0;bottom:0;padding:4px 7px 3px;background:var(--black);color:#EDEDED;font-size:9px}
+/* rozrzucona siatka z dużymi odstępami; pas 33–67% szerokości zostaje pusty dla przycisku */
+.tm__p--1{--x:0%;--y:6%;--w:15%;--fx:-70px}
+.tm__p--2{--x:20.5%;--y:44%;--w:12.5%;--fx:-40px}
+.tm__p--3{--x:67%;--y:2%;--w:12.5%;--fx:40px}
+.tm__p--4{--x:85%;--y:30%;--w:15%;--fx:70px}
+.tm__p--5{--x:6%;--y:71%;--w:10.5%;--fx:-50px}
+.tm__p--6{--x:71%;--y:59%;--w:11%;--fx:50px}
+.tm__mask{display:none}
+@media (min-width:901px) and (max-width:1200px){
+  /* węższy ekran: zdjęcia odsunięte od środka, żeby odstęp od przycisku został duży */
+  .tm__p--2{--x:17.5%;--w:12%}
+  .tm__p--3{--x:70.5%;--w:12%}
+  .tm__p--5{--x:5%}
+  .tm__p--6{--x:72%;--w:10.5%}
+}
+html.tm-lock{overflow:hidden}
+@media (max-width:900px){
+  .tm__steps{grid-template-columns:minmax(0,1fr);row-gap:22px;max-width:30em}
+  .tm__steps li{padding:22px 0 0;border-left:0;border-top:1px solid var(--ln)}
+  .tm__steps li:first-child{border-top:0;padding-top:0}
+  /* scena na cały ekran, przypięta na czas przewinięcia toru (55% wysokości ekranu) */
+  .tm__ride{margin:36px calc(var(--gx) * -1) 0;height:155vh;height:155svh}
+  .tm__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+  .tm__cta{position:absolute;left:16px;right:16px;top:84px;height:52px;z-index:4;display:block;transform:translate3d(0,0,0);transition:transform .6s cubic-bezier(.65,0,.35,1),left .6s cubic-bezier(.65,0,.35,1)}
+  .tm__cta .btn{display:flex;width:100%;height:52px;justify-content:space-between}
+  /* na dole ekranu przycisk zaczyna się za trójkątnym znaczkiem MatLife (lewy dolny róg), żeby go nie zasłaniał */
+  .tm__ride.is-open .tm__cta{left:64px;transform:translate3d(0,calc(100vh - 156px),0);transform:translate3d(0,calc(100svh - 156px),0)}
+  /* slider: każde zdjęcie na szerokość ekranu w swoich proporcjach, najwyższe ma 80% wysokości ekranu, wyrównanie do środka */
+  .tm__photos{left:0;right:0;top:64px;bottom:84px;inset:64px 0 84px 0;display:flex;align-items:center;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;pointer-events:auto}
+  .tm__photos::-webkit-scrollbar{display:none}
+  .tm__p{position:relative;left:auto;top:auto;flex:0 0 100%;width:100%;height:100%;aspect-ratio:auto;display:flex;align-items:center;justify-content:center;overflow:visible;background:none;scroll-snap-align:center;scroll-snap-stop:always;opacity:1;transform:none;transition:none}
+  .tm__p img{width:min(100vw,calc(80vh * var(--mar)));width:min(100vw,calc(80svh * var(--mar)));height:auto;aspect-ratio:var(--mar)}
+  .tm__p figcaption{left:50%;bottom:auto;top:50%;transform:translate(calc(min(100vw,80svh * var(--mar)) * -.5),calc(min(100vw,80svh * var(--mar)) / var(--mar) * .5 - 100%))}
+  /* maska: zasłania slider, dopóki przycisk nie ruszy; odsłania od góry w tempie przycisku */
+  .tm__mask{display:block;position:absolute;left:0;right:0;top:64px;bottom:0;z-index:3;background:var(--dust);-webkit-clip-path:inset(0);clip-path:inset(0);transition:clip-path .6s cubic-bezier(.65,0,.35,1),-webkit-clip-path .6s cubic-bezier(.65,0,.35,1)}
+  .tm__mask .teeth{position:absolute;left:16px;right:16px;top:0;color:var(--ink);opacity:.5}
+  .tm__ride.is-open .tm__mask{-webkit-clip-path:inset(100% 0 0 0);clip-path:inset(100% 0 0 0)}
+  .tm__ride.is-instant .tm__cta,.tm__ride.is-instant .tm__mask{transition:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .tm__p{opacity:1;transform:none;transition:none}
+  .tm__cta,.tm__mask{transition:none!important}
+}
