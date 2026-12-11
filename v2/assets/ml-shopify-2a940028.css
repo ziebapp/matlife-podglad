@@ -2148,3 +2148,44 @@ html.tm-lock{overflow:hidden}
   .kt .kt__in .title{padding-left:0}
   .kt__b .btn{display:flex;width:100%;justify-content:space-between}
 }
+
+/* ===== V2 ETAP 2 · D — podstrona „Kontakt” (11.12.2026): notka o marce, dwa adresy, formularz z tematem jako przyciski, dane firmy ===== */
+.kh .phero__main{align-items:end}
+.kh .phero__txt{grid-column:1/8}
+.kh__note{grid-column:8/13;padding-bottom:6px}
+.kh__note .mi{margin-bottom:14px;color:var(--mute)}
+.kh__note .lead{margin:0;max-width:44ch}
+.kad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+.kad__c{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(40px,5vw,96px);padding:20px;border-radius:var(--r);background:var(--white)}
+.kad__top{display:flex;justify-content:space-between;align-items:center}
+.kad__tag{padding:5px 9px;background:var(--ink);color:var(--white)}
+.kad__c:first-child .kad__tag{background:var(--lime);color:var(--ink)}
+.kad__b h2{color:var(--mute)}
+.kad__mail{display:inline-block;margin-top:10px;font-weight:500;font-size:clamp(26px,3.3vw,60px);line-height:1;letter-spacing:-.04em;text-decoration:none;color:inherit;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .35s var(--out);padding-bottom:4px}
+.kad__mail:hover,.kad__mail:focus-visible{background-size:100% 2px}
+.kad__b p{margin-top:14px;max-width:40ch;font-size:15px;line-height:1.45;color:var(--mute)}
+.kad__more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:20px;padding-top:14px;border-top:1px solid var(--ln)}
+.kad__ph{padding:5px 9px;border:1px dashed rgba(19,19,20,.45);color:#55565A}
+#ml-form-kontakt .ktip{display:none;margin-top:12px;font-size:14px;line-height:1.4;color:#3E3F42}
+#ml-form-kontakt [data-for]{display:none}
+#ml-form-kontakt[data-temat="zamowienie"] [data-for="zamowienie"],
+#ml-form-kontakt[data-temat="kluby"] [data-for="kluby"],
+#ml-form-kontakt[data-temat="zawodnicy"] [data-for="zawodnicy"],
+#ml-form-kontakt[data-temat="tworcy"] .fld[data-for="tworcy"]{display:flex}
+#ml-form-kontakt[data-temat="kluby"] .ktip[data-for="kluby"],
+#ml-form-kontakt[data-temat="zawodnicy"] .ktip[data-for="zawodnicy"],
+#ml-form-kontakt[data-temat="tworcy"] .ktip[data-for="tworcy"]{display:block}
+.sec.kf:not(.kv){min-height:0}
+.kf .kf__l{grid-column:1/5}
+.kf .kf__r{grid-column:5/13}
+.kf__ph{display:inline-block;margin-top:18px;padding:5px 9px;border:1px dashed rgba(19,19,20,.45);color:#55565A}
+.kf .data dd{color:var(--ink)}
+@media (max-width:900px){
+  .kh .phero__txt,.kh__note{grid-column:1/-1}
+  .kh__note{margin-top:22px;padding-bottom:0}
+  .kad{grid-template-columns:1fr}
+  .kad__c{gap:36px}
+  .kad__mail{font-size:clamp(26px,8vw,40px)}
+  .kf .kf__l,.kf .kf__r{grid-column:1/-1}
+  .kf .kf__r{margin-top:22px}
+}

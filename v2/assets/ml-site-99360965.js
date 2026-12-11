@@ -1424,3 +1424,16 @@
     });
   });
 })();
+
+/* ===== V2 ETAP 2 · D — Kontakt: temat formularza jako przyciski; temat z adresu (?temat=tworcy) i z linków [data-temat]; pola zależne od tematu ===== */
+(function(){
+  var f = document.getElementById('ml-form-kontakt'); if (!f) return;
+  var radios = [].slice.call(f.querySelectorAll('input[name="contact[Temat]"]'));
+  function set(key){
+    var r = radios.filter(function(x){ return x.dataset.key === key; })[0]; if (!r) return false;
+    r.checked = true; f.setAttribute('data-temat', key); return true;
+  }
+  radios.forEach(function(r){ r.addEventListener('change', function(){ if (r.checked) f.setAttribute('data-temat', r.dataset.key); }); });
+  document.querySelectorAll('a[data-temat]').forEach(function(a){ a.addEventListener('click', function(){ set(a.dataset.temat); }); });
+  try { var t = new URLSearchParams(location.search).get('temat'); if (t) set(t.toLowerCase()); } catch (e) {}
+})();
