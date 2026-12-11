@@ -1454,7 +1454,6 @@
     g.l.sort(by(L)); g.a.sort(by(A)); g.n.sort(function(x, y){ return (+x.dataset.size) - (+y.dataset.size); });
     var mk = function(list, cls){ var d = document.createElement('div'); d.className = 'fsz' + (cls ? ' ' + cls : ''); list.forEach(function(b){ d.appendChild(b); }); return d; };
     g.l.concat(g.o).forEach(function(b){ row1.appendChild(b); });
-    if (!row1.children.length) row1.hidden = true;
     if (g.a.length) panel.insertBefore(mk(g.a), note);
     if (g.n.length){
       var tog = document.createElement('button'); tog.type = 'button'; tog.className = 'fsize__tog'; tog.setAttribute('aria-expanded', 'false');
@@ -1463,6 +1462,7 @@
       tog.addEventListener('click', function(){ var on = tog.getAttribute('aria-expanded') !== 'true'; tog.setAttribute('aria-expanded', on); cm.hidden = !on; });
       panel.insertBefore(tog, note); panel.insertBefore(cm, note);
     }
+    if (!row1.children.length) row1.hidden = true;
     head.addEventListener('click', function(){ var on = head.getAttribute('aria-expanded') !== 'true'; head.setAttribute('aria-expanded', on); panel.hidden = !on; });
   }
 

@@ -316,7 +316,17 @@
 
 </div><div id="shopify-section-template--33364677656916__ml-sklep-02-produkty" class="shopify-section"><section data-lbl="Produkty" class="sec shoplist" id="produkty" data-tone="ink">
   <div class="grid shopx">
-    <aside class="filters" aria-label="Filtry">
+    <aside class="filters" id="filters" aria-label="Filtry">
+      <!-- V2 ETAP 2 · E — filtry: „Mój rozmiar” na górze (zwijany, rozmiary po kolei), kategorie bez pustych pozycji. Na telefonie cały blok otwiera się jako panel z paska na dole. -->
+      <div class="drawer__top filters__top"><h2 class="mi" id="filters-t">Filtry</h2><button type="button" class="drawer__x" data-drawer-close aria-label="Zamknij filtry">×</button></div>
+      <div class="filters__in" data-lenis-prevent>
+      <div class="fgroup fgroup--size" id="f-size">
+        <button type="button" class="fhead" id="f-size-head" aria-expanded="true" aria-controls="f-size-panel"><span class="mi">Mój rozmiar</span><b class="mi" id="f-size-sel"></b><i aria-hidden="true"></i></button>
+        <div class="fsize" id="f-size-panel">
+          <div class="fsz"><button type="button" aria-pressed="false">A0</button><button type="button" aria-pressed="false">A1</button><button type="button" aria-pressed="false">A2</button><button type="button" aria-pressed="false">A3</button><button type="button" aria-pressed="false">A4</button><button type="button" aria-pressed="false">S</button><button type="button" aria-pressed="false">M</button><button type="button" aria-pressed="false">L</button><button type="button" aria-pressed="false">XL</button></div>
+          <p class="fsize__note">Tylko produkty dostępne w tym rozmiarze.</p>
+        </div>
+      </div>
       <div class="fgroup">
         <h3 class="mi">Kategoria</h3>
         <div class="frows" id="f-sub">
@@ -341,12 +351,9 @@
           <button type="button" data-color="fiolet" style="--c:#7234A0" aria-label="Fioletowy" aria-pressed="false"><i></i></button>
         </div>
       </div>
-      <div class="fgroup">
-        <h3 class="mi">Rozmiar</h3>
-        <div class="fsz"><button type="button" aria-pressed="false">A0</button><button type="button" aria-pressed="false">A1</button><button type="button" aria-pressed="false">A2</button><button type="button" aria-pressed="false">A3</button><button type="button" aria-pressed="false">A4</button><button type="button" aria-pressed="false">S</button><button type="button" aria-pressed="false">M</button><button type="button" aria-pressed="false">L</button><button type="button" aria-pressed="false">XL</button></div>
-        
-      </div>
       <button type="button" class="lnk" id="f-reset">Wyczyść filtry</button>
+      </div>
+      <div class="drawer__bot filters__bot"><button type="button" class="btn" data-drawer-close><span id="f-show">Pokaż produkty</span> <i>→</i></button></div>
     </aside>
 
     <div class="plist">
@@ -354,7 +361,7 @@
         <span class="mi" id="p-count" aria-live="polite">10 produktów</span>
         <div class="toolbar__r">
           <label class="mi" for="p-sort">Sortuj</label>
-          <select id="p-sort"><option value="new">Nowości</option><option value="az">Nazwa A–Z</option></select>
+          <select id="p-sort"><option value="new">Nowości</option><option value="pa">Cena: od najniższej</option><option value="pd">Cena: od najwyższej</option><option value="az">Nazwa A–Z</option></select>
           <div class="dens" role="group" aria-label="Gęstość siatki"><button type="button" data-cols="3" aria-pressed="true" aria-label="Trzy kolumny"><i></i><i></i><i></i></button><button type="button" data-cols="4" aria-pressed="false" aria-label="Cztery kolumny"><i></i><i></i><i></i><i></i></button></div>
         </div>
       </div>
@@ -571,5 +578,20 @@
 </script><!-- END app snippet -->
 
 </div>
+<!-- V2 ETAP 2 · E — sklep na telefonie: pasek na dole ekranu (filtry, sortowanie, koszyk) i panel sortowania. Na komputerze niewidoczne. -->
+<nav class="sbar" id="sbar" aria-label="Sklep: filtry, sortowanie, koszyk">
+  <button type="button" data-drawer="filters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h12M4.5 8h7M6.5 11.5h3"/></svg><span>Filtry</span><b id="sbar-f" hidden>0</b></button>
+  <button type="button" data-drawer="sortsheet"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.5v11M5 13.5l-2.5-2.5M5 13.5l2.5-2.5M11 13.5v-11M11 2.5L8.5 5M11 2.5L13.5 5"/></svg><span>Sortuj</span></button>
+  <button type="button" data-drawer="cart"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.75 5.75h10.5v7.5H2.75z"/><path d="M5.5 5.5V4.25a2.5 2.5 0 0 1 5 0V5.5"/></svg><span>Koszyk</span><b data-cart-n>0</b></button>
+</nav>
+<aside class="drawer sdrawer" id="sortsheet" role="dialog" aria-modal="true" aria-labelledby="sort-t" aria-hidden="true" data-lenis-prevent>
+  <div class="drawer__top"><h2 class="mi" id="sort-t">Sortuj</h2><button type="button" class="drawer__x" data-drawer-close aria-label="Zamknij sortowanie">×</button></div>
+  <div class="drawer__body"><div class="frows srows" id="s-rows">
+    <button type="button" data-sort="new" aria-pressed="true" data-drawer-close><span class="mi">01</span><span>Nowości</span></button>
+    <button type="button" data-sort="pa" aria-pressed="false" data-drawer-close><span class="mi">02</span><span>Cena: od najniższej</span></button>
+    <button type="button" data-sort="pd" aria-pressed="false" data-drawer-close><span class="mi">03</span><span>Cena: od najwyższej</span></button>
+    <button type="button" data-sort="az" aria-pressed="false" data-drawer-close><span class="mi">04</span><span>Nazwa A–Z</span></button>
+  </div></div>
+</aside>
 </body>
 </html>
